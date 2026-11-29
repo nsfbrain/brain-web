@@ -1,6 +1,10 @@
-// src/app/intellectual-property/page.tsx
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import PageHeader from "@/app/components/PageHeader";
+import {
+  ExternalLinkIcon,
+  ExternalLinkNote,
+} from "@/app/components/ExternalLinkIcon";
 
 export const metadata: Metadata = {
   title: "Intellectual Property",
@@ -9,201 +13,222 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about/intellectual-property" },
 };
 
+const linkClass =
+  "font-medium text-teal-ink underline underline-offset-2 hover:text-teal-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2";
+
+type Step = { title: string; content: ReactNode };
+type Row = { label: string; content: ReactNode };
+
 /* ─── Data ─────────────────────────────────────────────────── */
 
-const steps = [
+const DISCLOSURE_ROWS: Row[] = [
   {
-    index: "01",
-    title: "Submit an invention disclosure form",
-    icon: (
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="12" y1="18" x2="12" y2="12" />
-        <line x1="9" y1="15" x2="15" y2="15" />
-      </svg>
+    label: "ASU inventors",
+    content: (
+      <a
+        href="https://www.skysonginnovations.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClass}
+      >
+        Skysong Innovations
+        <ExternalLinkIcon className="ml-1 inline h-3.5 w-3.5" />
+        <ExternalLinkNote />
+      </a>
     ),
+  },
+  {
+    label: "UH inventors",
+    content: (
+      <a
+        href="https://www.uh.edu/innovation/licensing/index.php"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClass}
+      >
+        UH Licensing
+        <ExternalLinkIcon className="ml-1 inline h-3.5 w-3.5" />
+        <ExternalLinkNote />
+      </a>
+    ),
+  },
+];
+
+const NOTIFY_ROWS: Row[] = [
+  {
+    label: "ASU",
+    content: (
+      <p>
+        <a href="mailto:marco.santello@asu.edu" className={linkClass}>
+          marco.santello@asu.edu
+        </a>
+        , CC&nbsp;
+        <a href="mailto:ip@skysonginnovations.com" className={linkClass}>
+          ip@skysonginnovations.com
+        </a>
+      </p>
+    ),
+  },
+  {
+    label: "UH",
+    content: (
+      <p>
+        <a href="mailto:jlcontr2@central.uh.edu" className={linkClass}>
+          jlcontr2@central.uh.edu
+        </a>
+      </p>
+    ),
+  },
+];
+
+const LICENSE_ROWS: Row[] = [
+  {
+    label: "Nonexclusive",
+    content: (
+      <p>
+        BRAIN Center company members have the ability to receive a
+        nonexclusive royalty-free license.
+      </p>
+    ),
+  },
+  {
+    label: "Exclusive",
+    content: (
+      <p>
+        If only one member seeks a license, that member may negotiate a
+        royalty-bearing exclusive license.
+      </p>
+    ),
+  },
+];
+
+const STEPS: Step[] = [
+  {
+    title: "Submit an invention disclosure form",
     content: (
       <>
-        <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+        <p>
           Complete and submit an invention disclosure form, making sure to
           reference the BRAIN Center in the funding section of the form.
         </p>
-        <div className="mt-4 space-y-3">
-          <div>
-            <p className="text-sm font-semibold text-slate-900">For ASU inventors:</p>
-            <a
-              href="https://www.skysonginnovations.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-[var(--deep-teal)] hover:underline"
-            >
-              skysonginnovations.com →
-            </a>
-          </div>
-          <div>
-            <p className="text-sm font-semibold text-slate-900">For UH inventors:</p>
-            <a
-              href="https://uh.edu/uh-energy-innovation/uh-innovation/technology-transfer/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-[var(--deep-teal)] hover:underline"
-            >
-              uh.edu / technology-transfer →
-            </a>
-          </div>
-        </div>
+        <DetailList rows={DISCLOSURE_ROWS} />
       </>
     ),
   },
   {
-    index: "02",
     title: "Notify the BRAIN Center",
-    icon: (
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-        <polyline points="22,6 12,13 2,6" />
-      </svg>
-    ),
     content: (
-      <ul className="mt-1 space-y-3 text-sm sm:text-base leading-relaxed text-slate-600">
-        <li className="flex gap-3">
-          <span aria-hidden="true" className="mt-[0.45em] shrink-0 w-1.5 h-1.5 rounded-full bg-[var(--deep-teal)]" />
-          <span>
-            For <span className="font-semibold text-slate-900">ASU</span>, email{" "}
-            <a href="mailto:Marco.Santello@asu.edu" className="font-medium text-[var(--deep-teal)] hover:underline">
-              Marco.Santello@asu.edu
-            </a>{" "}
-            and cc{" "}
-            <a href="mailto:IP@skysonginnovations.com" className="font-medium text-[var(--deep-teal)] hover:underline">
-              IP@skysonginnovations.com
-            </a>{" "}
-            stating that you are submitting an invention as part of the BRAIN Center.
-          </span>
-        </li>
-        <li className="flex gap-3">
-          <span aria-hidden="true" className="mt-[0.45em] shrink-0 w-1.5 h-1.5 rounded-full bg-[var(--deep-teal)]" />
-          <span>
-            For <span className="font-semibold text-slate-900">UH</span>, email{" "}
-            <a href="mailto:jlcontr2@Central.UH.EDU" className="font-medium text-[var(--deep-teal)] hover:underline">
-              jlcontr2@Central.UH.EDU
-            </a>{" "}
-            stating that you are submitting an invention as part of the BRAIN Center.
-          </span>
-        </li>
-      </ul>
+      <>
+        <p>
+          Email the contact for your university, stating that you are
+          submitting an invention as part of the BRAIN Center.
+        </p>
+        <DetailList rows={NOTIFY_ROWS} />
+      </>
     ),
   },
   {
-    index: "03",
     title: "Technology transfer office and IAB notification",
-    icon: (
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
-        <path d="M3 22V11M21 22V11M12 22V11" />
-        <path d="M2 11h20M12 2 2 7h20L12 2z" />
-      </svg>
-    ),
     content: (
-      <ul className="mt-1 space-y-3 text-sm sm:text-base leading-relaxed text-slate-600">
-        <li className="flex gap-3">
-          <span aria-hidden="true" className="mt-[0.45em] shrink-0 w-1.5 h-1.5 rounded-full bg-[var(--deep-teal)]" />
-          <span>
-            The Office of Technology Transfer and Innovation will notify Craig Mermel
-            and cc IAB co-chair Krishna Ika. Craig will email notification to the IAB
-            members (copying{" "}
-            <a href="mailto:oipm@central.uh.edu" className="font-medium text-[var(--deep-teal)] hover:underline">
-              oipm@central.uh.edu
-            </a>
-            ) about the new disclosure to ask if they are interested in a license to the IP.
-          </span>
-        </li>
-        <li className="flex gap-3">
-          <span aria-hidden="true" className="mt-[0.45em] shrink-0 w-1.5 h-1.5 rounded-full bg-[var(--deep-teal)]" />
-          <span>
-            IAB member companies have sixty (60) days to express their interest to
-            Skysong Innovations or the University of Houston Office of Technology
-            Transfer and Innovation.
-          </span>
-        </li>
-      </ul>
-    ),
-  },
-  {
-    index: "04",
-    title: "Licensing options for BRAIN Center member companies",
-    icon: (
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
-        <circle cx="8" cy="15" r="4" />
-        <line x1="10.85" y1="12.15" x2="19" y2="4" />
-        <line x1="18" y1="5" x2="20" y2="7" />
-        <line x1="15" y1="8" x2="17" y2="10" />
-      </svg>
-    ),
-    content: (
-      <div className="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600">
+      <>
         <p>
-          <span className="font-semibold text-slate-900">BRAIN Center company members</span>{" "}
-          have the ability to receive a nonexclusive royalty-free license. If only one
-          member seeks a license, that member may negotiate a royalty-bearing exclusive
-          license.
+          The Office of Technology Transfer and Innovation will notify Craig
+          Mermel and CC&nbsp;Industry Advisory Board (IAB) co-chair Krishna Ika.
         </p>
         <p>
-          Negotiations take place directly between Skysong Innovations or the University
-          of Houston Office of Technology Transfer and Innovation and BRAIN Center
-          Industry member companies.
+          Craig will email notification to the IAB members (CC&nbsp;
+          <a href="mailto:oipm@central.uh.edu" className={linkClass}>
+            oipm@central.uh.edu
+          </a>
+          ) about the new disclosure to ask if they are interested in a license
+          to the IP.
         </p>
-      </div>
+        <p>
+          IAB member companies have{" "}
+          <span className="font-semibold text-ink">60 days</span> to
+          express their interest to Skysong Innovations or the University of
+          Houston Office of Technology Transfer and Innovation.
+        </p>
+      </>
     ),
   },
 ];
+
+/* ─── Components ───────────────────────────────────────────── */
+
+function DetailList({ rows }: { rows: Row[] }) {
+  return (
+    <dl className="divide-y divide-slate-200 border-y border-slate-200">
+      {rows.map(({ label, content }) => (
+        <div
+          key={label}
+          className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4"
+        >
+          <dt className="font-semibold text-ink">{label}</dt>
+          <dd>{content}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function StepList({ steps }: { steps: Step[] }) {
+  return (
+    // role="list" keeps list semantics in Safari VoiceOver, which drops them when list styling is removed.
+    <ol role="list" className="space-y-8">
+      {steps.map((step, i) => (
+        <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-x-4">
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-sm font-semibold tabular-nums text-white"
+          >
+            {i + 1}
+          </span>
+          <h3 className="text-[1.0625rem] font-semibold leading-8 text-ink">
+            <span className="sr-only">Step {i + 1}: </span>
+            {step.title}
+          </h3>
+          {/* Full width on phones, aligned under the title from sm up. */}
+          <div className="col-span-2 mt-2 space-y-4 text-[0.9375rem] leading-[1.55] text-ink-muted sm:col-span-1 sm:col-start-2">
+            {step.content}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 /* ─── Page ──────────────────────────────────────────────────── */
 
 export default function IntellectualPropertyPage() {
   return (
-    <div className="bg-white">
+    <>
       <PageHeader
         eyebrow="About"
         title="Intellectual Property"
-        description="An overview of the invention disclosure and licensing process for BRAIN Center investigators and Industry Advisory Board member companies."
+        description="How to disclose and license inventions made through the BRAIN Center."
       />
-      <section className="py-12 md:py-16">
-        <div className="shell">
-          {steps.map((step, i) => (
-            <div
-              key={step.index}
-              className={`relative flex gap-6 sm:gap-8 ${i < steps.length - 1 ? "pb-10 mb-10" : ""}`}
-            >
-              {/* Spine: index + vertical connector */}
-              <div className="flex flex-col items-center shrink-0 w-10 sm:w-12">
-                <span
-                  aria-hidden="true"
-                  className="text-2xl sm:text-3xl font-extrabold leading-none select-none bg-gradient-to-b from-[#00A79D]/40 to-[#5EEAD4]/60 bg-clip-text text-transparent"
-                >
-                  {step.index}
-                </span>
-                {i < steps.length - 1 && (
-                  <div aria-hidden="true" className="mt-3 flex-1 w-px bg-slate-200" />
-                )}
-              </div>
-
-              {/* Content */}
-              <div className="flex-1 min-w-0 max-w-[65ch]">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="flex items-center justify-center w-10 h-10 rounded-xl shrink-0 bg-[var(--light-slate)] text-[var(--deep-teal)]">
-                    {step.icon}
-                  </span>
-                  <h2 className="text-lg sm:text-xl font-bold text-[var(--midnight-blue)] leading-tight">
-                    {step.title}
-                  </h2>
-                </div>
-                <div aria-hidden="true" className="h-0.5 w-12 rounded-full mb-5 bg-[var(--deep-teal)]" />
-                {step.content}
-              </div>
+      <section className="shell py-12 md:py-16">
+        <div className="max-w-[65ch] space-y-12">
+          <div>
+            <h2 className="sr-only">Invention disclosure steps</h2>
+            <StepList steps={STEPS} />
+          </div>
+          <div>
+            <h2 className="text-2xl font-semibold leading-tight text-ink">
+              Licensing options for BRAIN Center member companies
+            </h2>
+            <div className="mt-4 space-y-4 text-[0.9375rem] leading-[1.55] text-ink-muted">
+              <DetailList rows={LICENSE_ROWS} />
+              <p>
+                Negotiations take place directly between Skysong Innovations or
+                the University of Houston Office of Technology Transfer and
+                Innovation and BRAIN Center industry member companies.
+              </p>
             </div>
-          ))}
+          </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }
