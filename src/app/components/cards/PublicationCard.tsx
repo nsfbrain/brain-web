@@ -13,19 +13,14 @@ export default function PublicationCard({ publication }: { publication: Publicat
   const { title, authors, citation, type, href, institution } = publication;
   const hasLink = Boolean(href);
 
-  const cardClasses = [
-    "flex flex-col bg-white border border-slate-200 transition-colors",
-    hasLink && "hover:border-[var(--deep-teal)]",
-  ].filter(Boolean).join(" ");
-
   const titleClasses = [
     "text-base font-bold text-[var(--midnight-blue)] leading-snug mb-2 transition-colors",
     hasLink && "group-hover:text-[var(--deep-teal)]",
   ].filter(Boolean).join(" ");
 
   return (
-    <Card href={href} external={hasLink} className={cardClasses}>
-      <Card.Body className="flex-1 p-5 flex flex-col justify-start">
+    <Card href={href} external={hasLink} className="flex flex-col">
+      <Card.Body className="flex-1 flex flex-col justify-start">
 
         {/* Top row: type badge + institution tags */}
         <div className="flex items-center justify-between gap-3 mb-3">

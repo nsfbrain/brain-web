@@ -19,13 +19,7 @@ const MemberLogoCard: FC<MemberLogoCardProps> = ({
     <Card
       href={website}
       external={!!website}
-      className={[
-        "bg-white",                         // override transparent
-        "flex items-center justify-center",
-        "p-4 sm:p-5",
-        "border border-slate-100",
-        "hover:border-slate-200",
-      ].join(" ")}
+      className="flex items-center justify-center p-4 sm:p-5"
     >
       <div className="relative flex w-full items-center justify-center">
         <Image

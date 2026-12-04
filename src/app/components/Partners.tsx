@@ -56,9 +56,9 @@ function Logo({ site }: { site: Site }) {
     <Card
       href={site.link}
       external
-      className="flex w-[calc(50%-0.75rem)] items-center justify-center border border-slate-200 bg-white p-4 sm:w-56"
+      className="flex w-[calc(50%-0.75rem)] items-center justify-center p-4 sm:w-56"
     >
-      {/* bg-white above is required: partner marks always sit on white, never
+      {/* The Card primitive guarantees the white background: partner marks always sit on white, never
           a teal or navy panel. Hover feedback lives on the tile, not the image. */}
       <div className="relative h-24 w-full">
         <Image

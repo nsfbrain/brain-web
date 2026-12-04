@@ -37,7 +37,7 @@ export function NewsCard({
       as={as}
       href={href}
       external={isExternal}
-      className="h-full flex! flex-col overflow-hidden border border-slate-200 bg-white"
+      className="h-full flex! flex-col"
     >
       <Card.Media ratio={aspectRatio} className={hasImage ? "bg-slate-100" : "bg-[var(--midnight-blue)]"}>
         <Image
@@ -50,7 +50,7 @@ export function NewsCard({
         />
       </Card.Media>
 
-      <Card.Body className="flex flex-col flex-1 border-t border-slate-100 bg-white px-4 py-4">
+      <Card.Body className="flex flex-col flex-1 border-t border-slate-100">
         <p className="flex flex-wrap items-center gap-2 text-xs text-slate-600 font-medium leading-snug">
           {dateLabel}
           {upcoming && (
@@ -62,7 +62,7 @@ export function NewsCard({
 
         <Card.Title
           as="h3"
-          className="mt-2 text-base font-semibold leading-snug text-[var(--midnight-blue)] line-clamp-4 mb-3"
+          className="mt-2 font-semibold leading-snug text-[var(--midnight-blue)] line-clamp-4 mb-3"
         >
           {title}
         </Card.Title>
