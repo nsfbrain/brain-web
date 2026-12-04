@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const linkClass =
-  "font-medium text-teal-ink underline underline-offset-2 hover:text-teal-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2";
+  "font-medium text-teal-ink underline underline-offset-2 hover:text-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2";
 
 const listClass = "list-disc space-y-2 pl-5 marker:text-teal-ink";
 
@@ -268,7 +268,7 @@ const CONTACTS = [
 function FaqItem({ question, body }: Faq) {
   return (
     <details className="group border-b border-slate-200">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[1.0625rem] font-semibold leading-snug text-ink hover:text-teal-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[1.0625rem] font-semibold leading-snug text-ink hover:text-teal-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
         <span>{question}</span>
         <svg
           aria-hidden="true"

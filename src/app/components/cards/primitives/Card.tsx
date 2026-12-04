@@ -31,7 +31,7 @@ function CardRoot({
         "group block overflow-hidden rounded-2xl",
         "bg-transparent",
         "shadow-sm hover:shadow-md",
-        "transition-all duration-150 focus:outline-none",
+        "transition-all duration-150 focus:outline-hidden",
         // Teal, not --luminous-mint: cards sit on white/slate-50, where mint is
         // 1.48:1 and fails WCAG 1.4.11 (3:1 for non-text). Teal is 5.57:1.
         // Mint stays the focus colour on --midnight-blue surfaces (Header).

@@ -80,7 +80,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Header />
-        <main id="main" tabIndex={-1} className="w-full flex-grow focus:outline-none">
+        <main id="main" tabIndex={-1} className="w-full flex-grow focus:outline-hidden">
           {children}
         </main>
         <ScrollToTop />

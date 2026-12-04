@@ -53,7 +53,7 @@ export default async function NewsArticlePage({ params }: Props) {
         <div className="space-y-6">
           <Link
             href="/news"
-            className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-sm font-medium text-slate-700 hover:text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
+            className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-sm font-medium text-slate-700 hover:text-teal-ink hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
           >
             <span aria-hidden="true">&larr;</span> Back to news
           </Link>
@@ -108,7 +108,7 @@ export default async function NewsArticlePage({ params }: Props) {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-md bg-teal-ink px-5 py-3 font-semibold text-white hover:bg-teal-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 motion-safe:transition-colors motion-safe:duration-150"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-md bg-teal-ink px-5 py-3 font-semibold text-white hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 motion-safe:transition-colors motion-safe:duration-150"
                       >
                         {link.label}
                         <ExternalLinkIcon className="h-4 w-4" />

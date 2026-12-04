@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const linkClass =
-  "font-medium text-teal-ink underline underline-offset-2 hover:text-teal-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2";
+  "font-medium text-teal-ink underline underline-offset-2 hover:text-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2";
 
 type Step = { title: string; content: ReactNode };
 type Row = { label: string; content: ReactNode };

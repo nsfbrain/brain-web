@@ -14,7 +14,7 @@ export default function NewsCard({ title, src, href, alt, date }: NewsCardProps)
     <Link
       href={href}
       aria-label={title}
-      className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--luminous-mint)] rounded-2xl"
+      className="group block focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--luminous-mint)] rounded-2xl"
     >
       <article className="overflow-hidden rounded-2xl ring-1 ring-black/10 bg-white">
         {/* Image (top) */}

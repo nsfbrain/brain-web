@@ -40,7 +40,7 @@ export default function PeopleGrid({ people, variant = 'student', profileSlugs }
           placeholder="Search by name…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+          className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden"
           aria-label="Search by name"
         />
         {query && (
