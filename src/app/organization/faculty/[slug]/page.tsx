@@ -128,7 +128,7 @@ export default async function FacultyProfilePage({ params }: Props) {
 
               {/* Photo */}
               <div className="relative">
-                <div className="relative w-56 h-72 rounded-2xl overflow-hidden shadow-lg bg-slate-100 ring-1 ring-slate-200">
+                <div className="relative w-56 h-72 rounded-xl overflow-hidden bg-slate-100 ring-1 ring-slate-200">
                   {person.src ? (
                     <Image
                       src={person.src}

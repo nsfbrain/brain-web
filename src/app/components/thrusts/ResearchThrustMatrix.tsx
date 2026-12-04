@@ -28,7 +28,7 @@ export function ResearchThrustMatrix({
   labs,
 }: ResearchThrustMatrixProps) {
   return (
-    <div className="rounded-xl bg-white shadow-md border border-slate-200 overflow-hidden">
+    <div className="rounded-xl bg-white border border-slate-200 overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-6 py-4 bg-slate-50 border-b border-slate-200">
         <div className="flex items-center gap-4">

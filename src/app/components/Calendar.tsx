@@ -11,7 +11,7 @@ export default function CalendarEmbed() {
       <h2 className="text-xl font-semibold text-[var(--midnight-blue)] mb-6">
         Events Calendar
       </h2>
-      <div className="relative w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="relative w-full overflow-hidden rounded-xl border border-slate-200 bg-white">
         <iframe
           title="BRAIN Center Events Calendar"
           src={CALENDAR_SRC}

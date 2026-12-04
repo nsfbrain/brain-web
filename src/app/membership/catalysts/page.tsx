@@ -192,7 +192,7 @@ export default function CatalystsPage() {
           </section>
 
           {/* CTA */}
-          <div className="rounded-2xl bg-[var(--midnight-blue)] px-6 py-10 flex flex-col items-center text-center">
+          <div className="rounded-xl bg-[var(--midnight-blue)] px-6 py-10 flex flex-col items-center text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--deep-teal)] mb-3">
               Ready to Join?
             </p>
