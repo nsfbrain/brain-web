@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import DetailList, { type DetailRow } from "@/app/components/DetailList";
 import PageHeader from "@/app/components/PageHeader";
 import {
   ExternalLinkIcon,
@@ -17,11 +18,10 @@ const linkClass =
   "font-medium text-teal-ink underline underline-offset-2 hover:text-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2";
 
 type Step = { title: string; content: ReactNode };
-type Row = { label: string; content: ReactNode };
 
 /* ─── Data ─────────────────────────────────────────────────── */
 
-const DISCLOSURE_ROWS: Row[] = [
+const DISCLOSURE_ROWS: DetailRow[] = [
   {
     label: "ASU inventors",
     content: (
@@ -54,7 +54,7 @@ const DISCLOSURE_ROWS: Row[] = [
   },
 ];
 
-const NOTIFY_ROWS: Row[] = [
+const NOTIFY_ROWS: DetailRow[] = [
   {
     label: "ASU",
     content: (
@@ -62,7 +62,7 @@ const NOTIFY_ROWS: Row[] = [
         <a href="mailto:marco.santello@asu.edu" className={linkClass}>
           marco.santello@asu.edu
         </a>
-        , CC&nbsp;
+        , with a copy to{" "}
         <a href="mailto:ip@skysonginnovations.com" className={linkClass}>
           ip@skysonginnovations.com
         </a>
@@ -81,7 +81,7 @@ const NOTIFY_ROWS: Row[] = [
   },
 ];
 
-const LICENSE_ROWS: Row[] = [
+const LICENSE_ROWS: DetailRow[] = [
   {
     label: "Nonexclusive",
     content: (
@@ -128,20 +128,21 @@ const STEPS: Step[] = [
     ),
   },
   {
-    title: "Technology transfer office and IAB notification",
+    title:
+      "Technology transfer office and Industry Advisory Board (IAB) notification",
     content: (
       <>
         <p>
           The Office of Technology Transfer and Innovation will notify Craig
-          Mermel and CC&nbsp;Industry Advisory Board (IAB) co-chair Krishna Ika.
+          Mermel, with a copy to IAB co-chair Krishna Ika.
         </p>
         <p>
-          Craig will email notification to the IAB members (CC&nbsp;
+          Craig Mermel will email the IAB members about the new disclosure,
+          with a copy to{" "}
           <a href="mailto:oipm@central.uh.edu" className={linkClass}>
             oipm@central.uh.edu
           </a>
-          ) about the new disclosure to ask if they are interested in a license
-          to the IP.
+          , to ask if they are interested in a license to the IP.
         </p>
         <p>
           IAB member companies have{" "}
@@ -156,25 +157,8 @@ const STEPS: Step[] = [
 
 /* ─── Components ───────────────────────────────────────────── */
 
-function DetailList({ rows }: { rows: Row[] }) {
-  return (
-    <dl className="divide-y divide-slate-200 border-y border-slate-200">
-      {rows.map(({ label, content }) => (
-        <div
-          key={label}
-          className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4"
-        >
-          <dt className="font-semibold text-ink">{label}</dt>
-          <dd>{content}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 function StepList({ steps }: { steps: Step[] }) {
   return (
-    // role="list" keeps list semantics in Safari VoiceOver, which drops them when list styling is removed.
     <ol role="list" className="space-y-8">
       {steps.map((step, i) => (
         <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-x-4">
