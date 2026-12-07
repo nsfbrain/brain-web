@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   title: "NSF IUCRC",
   description:
-    "Learn about the U.S. National Science Foundation Industry–University Cooperative Research Centers (IUCRC) Program.",
+    "Learn about the U.S. National Science Foundation Industry-University Cooperative Research Centers (IUCRC) Program.",
   alternates: { canonical: "/about/iucrc" },
 };
 
@@ -27,7 +27,7 @@ export default function IucrcPage() {
       <PageHeader
         eyebrow="About"
         title="NSF IUCRC"
-        description="The BRAIN Center is one of the centers funded through the U.S. National Science Foundation (NSF) Industry–University Cooperative Research Centers (IUCRC) program, which brings together universities, industry, and government for long-term research."
+        description="The BRAIN Center is one of the centers funded through the U.S. National Science Foundation (NSF) Industry-University Cooperative Research Centers (IUCRC) program, which brings together universities, industry, and government for long-term research."
       />
 
       <section className="shell space-y-12 py-12 md:py-16">
@@ -46,7 +46,7 @@ export default function IucrcPage() {
           <h2 className="text-2xl font-semibold leading-tight text-ink mb-6">
             Program objectives
           </h2>
-          <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+          <ul role="list" className="grid gap-x-12 gap-y-8 md:grid-cols-2">
             <li className="flex gap-4">
               <CheckIcon />
               <div>

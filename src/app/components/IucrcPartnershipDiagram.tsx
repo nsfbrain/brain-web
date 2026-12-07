@@ -38,7 +38,7 @@ export default function IucrcPartnershipDiagram() {
       </figcaption>
 
       <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_20rem] lg:grid-cols-[minmax(0,34rem)_minmax(17.5rem,1fr)] lg:gap-16">
-        <ul className="space-y-8">
+        <ul role="list" className="space-y-8">
           {partnershipRoles.map((role) => (
             <li key={role.name} className="flex gap-4">
               <div
