@@ -3,6 +3,15 @@ export type SiteCategory =
   | "External Collaborating Site" 
   | "International Affiliate Site";
 
+// A Record rather than an array: adding a SiteCategory is then a type error
+// wherever these labels are used, instead of a category silently vanishing
+// from a page. Key order is the render order.
+export const SITE_CATEGORY_LABELS: Record<SiteCategory, string> = {
+  "BRAIN Site": "BRAIN sites",
+  "External Collaborating Site": "External collaborating sites",
+  "International Affiliate Site": "International affiliate sites",
+};
+
 export interface Site {
   id: string;
   name: string;

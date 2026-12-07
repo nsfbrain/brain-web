@@ -1,62 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import type {
-  ElementType,
-  ReactNode,
-  ComponentPropsWithoutRef,
-} from "react";
 import { people, type Person, INSTITUTION_NAMES } from "../../../data/people"; // Note the extra ../ to find the data
 import PageHeader from "@/app/components/PageHeader";
+import Card from "@/app/components/cards/primitives/Card";
 
 export const metadata: Metadata = {
   title: "Staff",
   description: "Meet the BRAIN Center staff supporting our mission and operations.",
   alternates: { canonical: "/organization/staff" },
 };
-
-type BaseCardProps<E extends ElementType = "article"> = {
-  as?: E;
-  href?: string;
-  external?: boolean;
-  className?: string;
-  children: ReactNode;
-} & Omit<
-  ComponentPropsWithoutRef<E>,
-  "as" | "children" | "className" | "href" | "target" | "rel"
->;
-
-export function CardRoot<E extends ElementType = "article">({
-  as = "article" as E,
-  href,
-  external,
-  className = "",
-  children,
-  ...rest
-}: BaseCardProps<E>) {
-  const Cmp = href ? "a" : as;
-  const attrs = href
-    ? {
-        href,
-        target: external ? "_blank" : undefined,
-        rel: external ? "noopener noreferrer" : undefined,
-      }
-    : {};
-
-  return (
-    <Cmp
-      {...attrs}
-      {...rest}
-      className={[
-        "block rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-md group",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      {children}
-    </Cmp>
-  );
-}
 
 // CHANGE: This now filters for "Staff"
 const staffMembers = people
@@ -75,23 +27,23 @@ export default function StaffPage() {
       <section className="shell py-12 md:py-16">
         <div className="grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {staffMembers.map((person: Person) => (
-            <CardRoot
+            <Card
               key={person.href ?? person.name}
               href={person.href}
-              className="flex flex-col overflow-hidden"
+              className="flex flex-col"
             >
               {person.src ? (
-                <div className="relative w-full aspect-[4/5] bg-white">
+                <Card.Media ratio="4/5" className="bg-white">
                   <Image
                     src={person.src}
                     alt={person.name}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover motion-safe:transition-transform duration-300 group-hover:scale-[1.03]"
                     sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw"
                   />
-                </div>
+                </Card.Media>
               ) : (
-                <div className="relative w-full aspect-[4/5] bg-slate-100 flex items-center justify-center text-slate-300">
+                <Card.Media ratio="4/5" className="bg-slate-100 flex items-center justify-center text-slate-300">
                   <svg
                     className="w-12 h-12"
                     fill="currentColor"
@@ -99,10 +51,10 @@ export default function StaffPage() {
                   >
                     <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
                   </svg>
-                </div>
+                </Card.Media>
               )}
-              <div className="p-4 flex flex-col flex-1">
-                <h2 className={`text-sm font-bold text-[var(--midnight-blue)] line-clamp-2 leading-tight transition-colors${person.href ? " group-hover:text-[var(--deep-teal)]" : ""}`}>
+              <Card.Body className="flex flex-col flex-1">
+                <h2 className="text-sm font-bold line-clamp-2 leading-tight group-hover:text-teal-ink motion-safe:transition-colors">
                   {person.name}
                 </h2>
                 {person.tags[0] && (
@@ -115,8 +67,8 @@ export default function StaffPage() {
                     {INSTITUTION_NAMES[person.affiliation[0]]}
                   </p>
                 )}
-              </div>
-            </CardRoot>
+              </Card.Body>
+            </Card>
           ))}
         </div>
       </section>

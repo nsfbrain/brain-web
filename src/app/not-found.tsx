@@ -21,7 +21,7 @@ export default function NotFound() {
 
           <Link
             href="/"
-            className="rounded-md bg-[var(--luminous-mint)] px-4 py-2 font-semibold text-[var(--midnight-blue)] hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)]"
+            className="rounded-md bg-[var(--luminous-mint)] px-4 py-2 font-semibold text-[var(--midnight-blue)] hover:brightness-110 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)]"
           >
             Go home
           </Link>

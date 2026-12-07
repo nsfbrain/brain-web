@@ -192,7 +192,7 @@ export default function CatalystsPage() {
           </section>
 
           {/* CTA */}
-          <div className="rounded-2xl bg-[var(--midnight-blue)] px-6 py-10 flex flex-col items-center text-center">
+          <div className="rounded-xl bg-[var(--midnight-blue)] px-6 py-10 flex flex-col items-center text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--deep-teal)] mb-3">
               Ready to Join?
             </p>
@@ -204,7 +204,7 @@ export default function CatalystsPage() {
             </p>
             <Link
               href="/join"
-              className="mt-6 inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-lg bg-[var(--teal-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
+              className="mt-6 inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-lg bg-[var(--teal-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
             >
               Join the Center
             </Link>

@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import PageHeader from "@/app/components/PageHeader";
+import IucrcPartnershipDiagram from "@/app/components/IucrcPartnershipDiagram";
+import {
+  ExternalLinkIcon,
+  ExternalLinkNote,
+} from "@/app/components/ExternalLinkIcon";
 
 export const metadata: Metadata = {
-  title: "NSF IUCRC Program",
+  title: "NSF IUCRC",
   description:
-    "Learn about the U.S. National Science Foundation Industry–University Cooperative Research Centers (IUCRC) Program.",
+    "Learn about the U.S. National Science Foundation Industry-University Cooperative Research Centers (IUCRC) Program.",
   alternates: { canonical: "/about/iucrc" },
 };
 
 function CheckIcon() {
   return (
-    <svg className="h-6 w-6 text-[var(--deep-teal)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+    <svg className="h-6 w-6 text-teal-ink shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
     </svg>
   );
@@ -23,86 +26,69 @@ export default function IucrcPage() {
     <div className="bg-white">
       <PageHeader
         eyebrow="About"
-        title="Industry–University Cooperative Research Centers Program"
-        description="The BRAIN Center is funded through the NSF IUCRC Program, which structures long-term partnerships between universities, industry, and government to advance applied research."
+        title="NSF IUCRC"
+        description="The BRAIN Center is one of the centers funded through the U.S. National Science Foundation (NSF) Industry-University Cooperative Research Centers (IUCRC) program, which brings together universities, industry, and government for long-term research."
       />
 
-      {/* MISSION: Editorial Layout */}
-      <section className="shell py-12 md:py-16">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
-          <div className="lg:col-span-5">
-            <h2 className="text-3xl font-bold text-[var(--midnight-blue)] mb-6">
-              Mission and History
-            </h2>
-            <p className="text-lg leading-relaxed text-slate-600">
-              The IUCRC program catalyzes high-impact, pre-competitive research
-              by forming sustained partnerships among industry innovators,
-              academic investigators, and government stakeholders. 
-            </p>
-            <div className="mt-8 p-6 bg-[var(--light-slate)] rounded-xl border-l-4 border-[var(--deep-teal)]">
-               <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--deep-teal)] mb-2">
-                BRAIN Center Context
-              </h3>
-              <p className="text-slate-700 leading-relaxed">
-                As an NSF IUCRC, we bring together universities, companies, and agencies to co-define research roadmaps in neurotechnology.
-              </p>
-            </div>
-          </div>
+      <section className="shell space-y-12 py-12 md:py-16">
+        <div>
+          <h2 className="text-2xl font-semibold leading-tight text-ink mb-6">
+            Mission
+          </h2>
+          <p className="max-w-[65ch] text-lg leading-relaxed text-slate-700">
+            The IUCRC program catalyzes high-impact, pre-competitive research
+            by forming sustained partnerships among industry innovators,
+            academic investigators, and government stakeholders.
+          </p>
+        </div>
 
-          <div className="lg:col-span-7">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-8 border-b border-slate-100 pb-4">
-              Program Objectives
-            </h3>
-            <ul className="space-y-8">
-              <li className="flex gap-4">
-                <CheckIcon />
-                <div>
-                  <strong className="block text-[var(--midnight-blue)] font-semibold mb-1">Use-Inspired Research</strong>
-                  <p className="text-slate-600 leading-relaxed">Support research aligned with industry needs to solve real-world problems.</p>
-                </div>
-              </li>
-              <li className="flex gap-4">
-                <CheckIcon />
-                <div>
-                   <strong className="block text-[var(--midnight-blue)] font-semibold mb-1">Shared Investment</strong>
-                  <p className="text-slate-600 leading-relaxed">Enable investment in fundamental science that is difficult for a single organization to support alone.</p>
-                </div>
-              </li>
-              <li className="flex gap-4">
-                <CheckIcon />
-                <div>
-                   <strong className="block text-[var(--midnight-blue)] font-semibold mb-1">Technology Transfer</strong>
-                  <p className="text-slate-600 leading-relaxed">Foster tech transfer and accelerate the commercialization of new ideas.</p>
-                </div>
-              </li>
-              <li className="flex gap-4">
-                <CheckIcon />
-                <div>
-                   <strong className="block text-[var(--midnight-blue)] font-semibold mb-1">Workforce Development</strong>
-                  <p className="text-slate-600 leading-relaxed">Develop a diverse, highly trained workforce with experience in industry-relevant research.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
+        <div>
+          <h2 className="text-2xl font-semibold leading-tight text-ink mb-6">
+            Program objectives
+          </h2>
+          <ul role="list" className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+            <li className="flex gap-4">
+              <CheckIcon />
+              <div>
+                <strong className="block text-navy font-semibold mb-1">Use-inspired research</strong>
+                <p className="text-slate-700 leading-relaxed">Support research aligned with industry needs to solve real-world problems.</p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <CheckIcon />
+              <div>
+                <strong className="block text-navy font-semibold mb-1">Shared investment</strong>
+                <p className="text-slate-700 leading-relaxed">Enable investment in fundamental science that is difficult for a single organization to support alone.</p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <CheckIcon />
+              <div>
+                <strong className="block text-navy font-semibold mb-1">Technology transfer</strong>
+                <p className="text-slate-700 leading-relaxed">Foster technology transfer and accelerate the commercialization of new ideas.</p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <CheckIcon />
+              <div>
+                <strong className="block text-navy font-semibold mb-1">Workforce development</strong>
+                <p className="text-slate-700 leading-relaxed">Develop a diverse, highly trained workforce with experience in industry-relevant research.</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* STRUCTURE: Full Bleed Background Band */}
-      {/* Emphasis band: py-16 md:py-24 */}
-      <section className="bg-[var(--midnight-blue)] text-white py-16 md:py-24 relative overflow-hidden">
-        {/* Subtle gradient overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-        
-        {/* .shell supplies the max width and horizontal padding */}
-        <div className="shell text-center relative z-10">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-white">
-            Program Structure
+      <section className="border-t border-slate-200">
+        <div className="shell py-12 md:py-16">
+          <h2 className="text-2xl font-semibold leading-tight text-ink mb-6">
+            Program structure
           </h2>
-          <div className="mx-auto max-w-[65ch] text-left opacity-90 leading-relaxed">
-            <p className="mb-6">
+          <div className="max-w-[65ch] text-slate-700 leading-relaxed">
+            <p className="mb-4">
               Each IUCRC operates as a consortium of academic sites and member
               organizations that collectively fund and guide a portfolio of
-              research projects. 
+              research projects.
             </p>
             <p>
               Industry and government members provide input
@@ -111,55 +97,21 @@ export default function IucrcPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-center border-t border-white/10 pt-12">
-            <div>
-               <div className="text-[var(--luminous-mint)] font-bold text-lg mb-2">Government</div>
-               <div className="text-sm text-white/60">Catalyzing Partnership</div>
-            </div>
-            <div>
-               <div className="text-[var(--luminous-mint)] font-bold text-lg mb-2">University</div>
-               <div className="text-sm text-white/60">Research Infrastructure</div>
-            </div>
-             <div>
-               <div className="text-[var(--luminous-mint)] font-bold text-lg mb-2">Industry</div>
-               <div className="text-sm text-white/60">Funding & Insight</div>
-            </div>
-          </div>
+          <a
+            href="https://iucrc.nsf.gov/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md font-medium text-teal-ink underline underline-offset-2 hover:text-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
+          >
+            View IUCRC program on NSF.gov
+            <ExternalLinkIcon className="h-3.5 w-3.5" />
+            <ExternalLinkNote />
+          </a>
 
-          <div className="mt-12">
-            <Link
-              href="https://iucrc.nsf.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[var(--luminous-mint)] hover:text-white font-semibold transition-colors border-b border-[var(--luminous-mint)] hover:border-white pb-0.5"
-            >
-              View IUCRC Program on NSF.gov 
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
+          <div className="mt-12 rounded-xl bg-navy p-4 text-white sm:p-8 lg:p-10">
+            <IucrcPartnershipDiagram />
           </div>
         </div>
-      </section>
-
-      {/* DIAGRAM: Clean & Centered */}
-      <section className="shell py-12 md:py-16">
-        <div className="text-center mb-12">
-           <span className="text-[var(--deep-teal)] font-bold tracking-widest uppercase text-xs mb-3 block">
-            Visualizing the Ecosystem
-          </span>
-          <h2 className="text-3xl font-bold text-[var(--midnight-blue)]">
-            The Partnership Model
-          </h2>
-        </div>
-        
-        <figure className="relative">
-          <Image
-            src="/images/iucrc-partnership.png"
-            alt="Diagram of the IUCRC partnership among government, university, and industry"
-            width={966}
-            height={773}
-            className="w-full h-auto object-contain mx-auto"
-          />
-        </figure>
       </section>
     </div>
   );

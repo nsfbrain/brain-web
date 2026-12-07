@@ -179,14 +179,14 @@ export default function BenefitsPage() {
               <a
                 href="/docs/brain-benefits-brochure.pdf"
                 download="BRAIN-Center-Membership-Benefits-Brochure.pdf"
-                className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+                className="group block overflow-hidden rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-md motion-safe:transition-shadow duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--teal-ink)]"
               >
                 <div className="relative w-full h-44 overflow-hidden bg-slate-100">
                   <Image
                     src="/images/brochure-cover.png"
                     alt="BRAIN Center Membership Benefits Brochure cover"
                     fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover motion-safe:transition-transform duration-300 group-hover:scale-[1.03]"
                     sizes="(max-width: 1024px) 100vw, 320px"
                   />
                 </div>
@@ -199,7 +199,7 @@ export default function BenefitsPage() {
               </a>
 
               {/* CTA card — dark band pattern */}
-              <div className="rounded-2xl bg-[var(--midnight-blue)] px-6 py-7">
+              <div className="rounded-xl bg-[var(--midnight-blue)] px-6 py-7">
                 <p className="text-xs font-semibold uppercase tracking-widest text-[var(--deep-teal)] mb-3">
                   Become a Member
                 </p>
@@ -211,7 +211,7 @@ export default function BenefitsPage() {
                 </p>
                 <Link
                   href="/join"
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--teal-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--teal-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
                 >
                   Join the Center
                 </Link>

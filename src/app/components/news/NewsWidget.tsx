@@ -69,6 +69,7 @@ export function NewsWidget() {
                 imageAlt={item.imageAlt}
                 href={item.href}
                 external={item.external}
+                source={item.source}
                 aspectRatio="16/9"
               />
             );

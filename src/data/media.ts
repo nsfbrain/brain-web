@@ -9,6 +9,7 @@ export type MediaItem = {
   imageAlt: string;
   href?: string;
   external?: boolean;
+  source: string;    // publication name, shown as "Read on {source}"
 };
 
 export const mediaItems: MediaItem[] = [
@@ -21,6 +22,7 @@ export const mediaItems: MediaItem[] = [
     imageAlt: "Child wearing the MyoStep soft exoskeleton developed by the UH BRAIN Center team",
     href: "https://houston.innovationmap.com/uh-soft-skeleton-myostep-2672365268.html",
     external: true,
+    source: "Houston Innovation Map",
   },
   {
     id: 2,
@@ -28,9 +30,10 @@ export const mediaItems: MediaItem[] = [
     date: "2025-04-01",
     dateLabel: "Apr 1, 2025",
     imageSrc: "/media/tech-review-bci.webp",
-    imageAlt: "MIT Technology Review coverage of brain-computer interfaces",
+    imageAlt: "Illustration of a brain with cursor and hourglass icons connected by glowing lines",
     href: "https://www.technologyreview.com/2025/04/01/1114009/brain-computer-interfaces-10-breakthrough-technologies-2025/",
     external: true,
+    source: "MIT Technology Review",
   },
   {
     id: 3,
@@ -41,6 +44,7 @@ export const mediaItems: MediaItem[] = [
     imageAlt: "Trophy graphic for the 2025 Houston Innovation Awards finalist announcement",
     href: "https://houston.innovationmap.com/2025-houston-innovation-awards-finalists-2674149025.html",
     external: true,
+    source: "Houston Innovation Map",
   },
 ];
 

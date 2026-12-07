@@ -51,7 +51,7 @@ export default function IABPage() {
             {iabMembers.map((member) => (
               <article
                 key={member.name}
-                className="overflow-hidden rounded-3xl ring-1 ring-black/5 bg-white shadow-sm flex flex-col md:flex-row"
+                className="overflow-hidden rounded-xl border border-slate-200 bg-white flex flex-col md:flex-row"
               >
                 {/* Photo */}
                 <div className="relative w-full aspect-[2/3] md:aspect-auto md:w-48 md:shrink-0 md:self-stretch bg-stone-100">

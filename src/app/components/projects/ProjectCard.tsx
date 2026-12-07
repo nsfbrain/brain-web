@@ -53,7 +53,7 @@ export default function ProjectCard({
   const baseClasses =
     "group h-full rounded-xl border border-slate-200 bg-white p-5 motion-safe:transition-shadow motion-safe:duration-150 hover:shadow-md";
   const linkedClasses = href
-    ? " cursor-pointer hover:border-teal-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
+    ? " cursor-pointer hover:border-teal-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
     : " cursor-default";
 
   // If href exists, wrap in <Link>; otherwise just a div

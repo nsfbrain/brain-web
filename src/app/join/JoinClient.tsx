@@ -42,7 +42,7 @@ export default function JoinClient() {
           </div>
 
           <div className="w-full">
-            <div className="bg-white rounded-2xl p-8 shadow-lg border-2 border-slate-200">
+            <div className="bg-white rounded-xl p-8 border border-slate-200">
               <h2 className="text-2xl font-bold text-[var(--midnight-blue)] mb-3">
                 Become an Industry Partner
               </h2>

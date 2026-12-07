@@ -95,27 +95,27 @@ function PersonGrid({ people }: { people: Person[] }) {
         <Card
           key={person.name}
           href={person.href}
-          className="flex flex-col overflow-hidden bg-white h-full border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all"
+          className="flex flex-col h-full"
         >
           {person.imageSrc ? (
-            <div className="relative w-full aspect-[4/5] bg-slate-100">
+            <Card.Media ratio="4/5" className="bg-slate-100">
               <Image
                 src={person.imageSrc}
                 alt={person.imageAlt || person.name}
                 fill
-                className="object-cover object-top transition-transform duration-500 hover:scale-105"
+                className="object-cover object-top motion-safe:transition-transform duration-300 group-hover:scale-[1.03]"
                 sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
               />
-            </div>
+            </Card.Media>
           ) : (
-            <div className="relative w-full aspect-[4/5] bg-slate-100 flex items-center justify-center text-slate-300">
+            <Card.Media ratio="4/5" className="bg-slate-100 flex items-center justify-center text-slate-300">
               <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
               </svg>
-            </div>
+            </Card.Media>
           )}
 
-          <div className="p-4 flex flex-col justify-start flex-1 border-t border-slate-100">
+          <Card.Body className="flex flex-col justify-start flex-1 border-t border-slate-100">
             <h3 className="text-sm font-bold text-slate-900 line-clamp-2 leading-tight mb-1">
               {person.name}
             </h3>
@@ -127,7 +127,7 @@ function PersonGrid({ people }: { people: Person[] }) {
                 {person.university}
               </p>
             )}
-          </div>
+          </Card.Body>
         </Card>
       ))}
     </div>

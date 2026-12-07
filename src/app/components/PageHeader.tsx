@@ -12,7 +12,7 @@ export default function PageHeader({ eyebrow, title, description }: PageHeaderPr
     <section className="bg-[var(--light-slate)] border-b border-slate-200">
       <div className="shell py-10 md:py-14">
         {eyebrow && (
-          <span className="block text-xs font-bold uppercase tracking-widest text-[var(--deep-teal)] mb-3">
+          <span className="block text-xs font-bold uppercase tracking-widest text-teal-ink mb-3">
             {eyebrow}
           </span>
         )}

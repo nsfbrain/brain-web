@@ -40,7 +40,7 @@ export default function PeopleGrid({ people, variant = 'student', profileSlugs }
           placeholder="Search by name…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+          className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden"
           aria-label="Search by name"
         />
         {query && (
@@ -145,15 +145,15 @@ function FacultyCard({ person, profileSlugs }: { person: Person; profileSlugs?: 
   // Prefer internal profile page; fall back to external href if set; otherwise non-linking card
   const href = hasProfile ? `/organization/faculty/${slug}` : person.href;
   return (
-    <Card href={href} className="group">
-      <Card.Media ratio="3/4" className="rounded-t-lg bg-slate-100">
+    <Card href={href}>
+      <Card.Media ratio="3/4" className="bg-slate-100">
         {person.src ? (
           <Image
             src={person.src}
             alt={person.name}
             fill
             sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover motion-safe:transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex items-center justify-center w-full h-full bg-slate-200">
@@ -181,7 +181,7 @@ function StudentCard({ person }: { person: Person }) {
   return (
     <Card
       href={person.href}
-      className="group flex flex-col overflow-hidden bg-white h-full border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all"
+      className="flex flex-col h-full"
     >
       <Card.Media ratio="4/5" className="bg-slate-100">
         {person.src ? (
@@ -189,7 +189,7 @@ function StudentCard({ person }: { person: Person }) {
             src={person.src}
             alt={person.name}
             fill
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            className="object-cover object-top motion-safe:transition-transform duration-300 group-hover:scale-[1.03]"
             sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
           />
         ) : (

@@ -7,21 +7,22 @@ import { sortedMediaItems as mediaItems } from "@/data/media";
 export const metadata: Metadata = {
   title: "Media",
   description:
-    "Photos, videos, and outreach materials from the BRAIN Center.",
+    "Press coverage of the BRAIN Center and its research.",
   alternates: { canonical: "/media" },
 };
 
 export default function MediaPage() {
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <>
       <PageHeader
-        eyebrow="Press & Media"
-        title="BRAIN Media"
-        description="Explore photos, videos, and outreach materials from the BRAIN Center."
+        eyebrow="About"
+        title="Media"
+        description="Press coverage of the BRAIN Center and its research."
       />
       <section className="shell py-12 md:py-16">
+        <h2 className="sr-only">Media coverage</h2>
         <MediaGrid items={mediaItems} />
       </section>
-    </div>
+    </>
   );
 }

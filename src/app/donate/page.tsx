@@ -37,7 +37,7 @@ export default function DonatePage() {
                 href={GIVING_PORTAL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-teal-ink px-5 py-2.5 text-[0.9375rem] font-semibold text-white motion-safe:transition-colors motion-safe:duration-150 hover:bg-teal-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 sm:w-auto"
+                className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-teal-ink px-5 py-2.5 text-[0.9375rem] font-semibold text-white motion-safe:transition-colors motion-safe:duration-150 hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 sm:w-auto"
               >
                 Give at giving.uh.edu
                 <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -85,7 +85,7 @@ export default function DonatePage() {
                 href={NSF_AWARD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-teal-ink underline underline-offset-2 hover:text-teal-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
+                className="font-medium text-teal-ink underline underline-offset-2 hover:text-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
               >
                 NSF Award No. 2137255
                 <ExternalLinkIcon className="ml-1 inline h-3.5 w-3.5" />

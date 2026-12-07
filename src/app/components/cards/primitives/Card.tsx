@@ -24,20 +24,28 @@ function CardRoot({
       }
     : {};
 
+  // Resting card: border, no shadow. Only linked cards react to hover and focus (design guide B5.2, B6.5).
+  const interactiveClasses = href
+    ? [
+        // Only linked cards carry `group`, so descendants' group-hover:* styles never fire on unlinked cards.
+        "group hover:shadow-md hover:border-slate-300 motion-safe:transition-[box-shadow,border-color] duration-150 focus:outline-hidden",
+        // Teal, not --luminous-mint: cards sit on white, where mint is
+        // 1.48:1 and fails WCAG 1.4.11 (3:1 for non-text). Teal is 5.57:1.
+        // Mint stays the focus colour on --midnight-blue surfaces (Header).
+        "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--teal-ink)]",
+      ].join(" ")
+    : "";
+
   return (
     <Cmp
       {...attrs}
       className={[
-        "group block overflow-hidden rounded-2xl",
-        "bg-transparent",
-        "shadow-sm hover:shadow-md",
-        "transition-all duration-150 focus:outline-none",
-        // Teal, not --luminous-mint: cards sit on white/slate-50, where mint is
-        // 1.48:1 and fails WCAG 1.4.11 (3:1 for non-text). Teal is 5.57:1.
-        // Mint stays the focus colour on --midnight-blue surfaces (Header).
-        "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--teal-ink)]",
+        "block overflow-hidden rounded-xl border border-slate-200 bg-white",
+        interactiveClasses,
         className,
-      ].join(" ")}
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       {children}
     </Cmp>
@@ -60,7 +68,7 @@ function CardMedia({ children, ratio = "16/9", className = "" }: MediaProps) {
 
 type BodyProps = { children: ReactNode; className?: string };
 function CardBody({ children, className = "" }: BodyProps) {
-  return <div className={["p-4 bg-white text-[var(--midnight-blue)]", className].join(" ")}>{children}</div>;
+  return <div className={["p-5 bg-white text-ink", className].join(" ")}>{children}</div>;
 }
 
 type TextProps = { children: ReactNode; className?: string; as?: ElementType };
@@ -69,10 +77,10 @@ function CardTitle({ children, className = "", as: T = "h3" }: TextProps) {
   return <TitleCmp className={["text-lg font-semibold", className].join(" ")}>{children}</TitleCmp>;
 }
 function CardMeta({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={["mt-1 text-sm text-[var(--midnight-blue)]/70", className].join(" ")}>{children}</p>;
+  return <p className={["mt-1 text-sm text-ink-subtle", className].join(" ")}>{children}</p>;
 }
 function CardSummary({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={["mt-2 text-[var(--midnight-blue)]/80 line-clamp-2", className].join(" ")}>{children}</p>;
+  return <p className={["mt-2 text-ink-muted line-clamp-3", className].join(" ")}>{children}</p>;
 }
 
 const Card = Object.assign(CardRoot, {

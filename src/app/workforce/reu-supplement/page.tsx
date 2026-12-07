@@ -46,7 +46,6 @@ export default function ReuSupplementPage() {
                 alt={`Portrait of ${student.name}`}
                 // Join tags with a bullet for the subtitle
                 subtitle={student.tags.join(" • ")}
-                disableHover={true}
               />
             ))}
           </div>

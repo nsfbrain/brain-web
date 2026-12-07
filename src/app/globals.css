@@ -16,6 +16,10 @@
    Keep new text/border/background neutrals on this scale rather than
    introducing new gray values. */
 
+/* Accessibility: Tailwind preflight removes list markers, and Safari
+   VoiceOver then drops the list semantics. Any <ul> or <ol> without visible
+   markers needs an explicit role="list". */
+
 :root {
   /* Guide names (design-guide B1.1). These hold the values; the older names below are
      aliases kept while call sites migrate, then deleted. */

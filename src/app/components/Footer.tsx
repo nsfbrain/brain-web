@@ -102,7 +102,7 @@ export default function Footer() {
               under Award No.{" "}
               <a
                 href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2137255"
-                className="rounded-md underline underline-offset-2 transition-colors hover:text-[var(--luminous-mint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)]"
+                className="rounded-md underline underline-offset-2 transition-colors hover:text-[var(--luminous-mint)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)]"
               >
                 2137255
               </a>

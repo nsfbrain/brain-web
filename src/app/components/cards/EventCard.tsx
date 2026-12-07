@@ -36,7 +36,7 @@ export function EventCard({
       as={as}
       href={href}
       external={external}
-      className="h-full overflow-hidden border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="h-full"
     >
       {/* Media Container:
         - If it's a photo (hasImage), use standard gray background for loading.
@@ -55,14 +55,14 @@ export function EventCard({
         />
       </Card.Media>
 
-      <Card.Body className="border-t border-[var(--deep-teal)]/20 bg-white px-4 py-4">
+      <Card.Body className="border-t border-[var(--deep-teal)]/20">
         <p className="text-xs font-semibold uppercase tracking-wide text-[var(--deep-teal)]">
           {dateLabel}
         </p>
 
         <Card.Title
           as="h3"
-          className="mt-1 text-base font-semibold leading-snug text-[var(--midnight-blue)] line-clamp-2"
+          className="mt-1 font-semibold leading-snug text-[var(--midnight-blue)] line-clamp-2"
         >
           {title}
         </Card.Title>
