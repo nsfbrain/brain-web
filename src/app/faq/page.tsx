@@ -28,7 +28,7 @@ const GROUPS: FaqGroup[] = [
         question: "What is an IUCRC?",
         body: (
           <p>
-            An Industry&ndash;University Cooperative Research Center (IUCRC) is
+            An Industry-University Cooperative Research Center (IUCRC) is
             a center funded by the U.S. National Science Foundation (NSF) that
             supports industry-relevant, pre-competitive research through
             long-term partnerships between universities, industry, and
@@ -141,8 +141,8 @@ const GROUPS: FaqGroup[] = [
             </p>
             <p>
               A current list of member organizations is maintained on our
-              Membership page.{" "}
-              <Link href="/membership" className={linkClass}>
+              Industry Members page.{" "}
+              <Link href="/organization/industry-members" className={linkClass}>
                 View current BRAIN Center members
               </Link>
             </p>
@@ -193,7 +193,7 @@ const GROUPS: FaqGroup[] = [
           <p>
             To explore membership, please contact the Center leadership team.
             They can discuss membership levels, benefits, and the process for
-            joining the IAB. Their{" "}
+            joining the Industry Advisory Board (IAB). Their{" "}
             <a href="#contact" className={linkClass}>
               contact details are at the bottom of this page
             </a>
@@ -268,7 +268,7 @@ const CONTACTS = [
 function FaqItem({ question, body }: Faq) {
   return (
     <details className="group border-b border-slate-200">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[1.0625rem] font-semibold leading-snug text-ink hover:text-teal-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+      <summary className="-mx-2 flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-md px-2 py-3 text-[1.0625rem] font-semibold leading-snug text-ink hover:text-teal-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
         <span>{question}</span>
         <svg
           aria-hidden="true"
@@ -317,14 +317,14 @@ export default function FaqPage() {
 
           <div
             id="contact"
-            className="scroll-mt-6 rounded-xl bg-surface-tint p-6"
+            className="scroll-mt-6 rounded-xl border border-slate-200 bg-surface-tint p-6"
           >
             <h2 className="text-2xl font-semibold leading-tight text-ink">
               Still have a question?
             </h2>
             <p className="mt-3 text-[0.9375rem] leading-[1.55] text-ink-muted">
               Contact the Center leadership team to discuss membership levels,
-              benefits, and the process for joining the IAB.
+              benefits, and the process for joining the Industry Advisory Board.
             </p>
             <dl className="mt-4 space-y-3 text-[0.9375rem] leading-[1.55]">
               {CONTACTS.map(({ label, detail, email }) => (
