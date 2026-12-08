@@ -183,7 +183,7 @@ export const members: MemberOrg[] = [
     id: "saraca",
     name: "Saraca",
     logoSrc: "/logos/members/saraca.png",
-    website: "https://www.saracasolutions.com/",
+    website: "https://www.saracasolutions.com/about-us",
     tier: "in-kind",
     alt: "Saraca logo",
   },
