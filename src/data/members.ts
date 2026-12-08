@@ -66,6 +66,22 @@ export const members: MemberOrg[] = [
     tier: "full",
     alt: "Scialiva logo",
   },
+  {
+    id: "cook-childrens",
+    name: "Cook Children's",
+    logoSrc: "/logos/members/cook-childrens.svg",
+    website: "https://www.cookchildrens.org/",
+    tier: "full",
+    alt: "Cook Children's logo",
+  },
+  {
+    id: "intellect-logic-systems",
+    name: "Intellect Logic Systems",
+    logoSrc: "/logos/members/intellect-logic-systems.png",
+    website: "https://intellect-ls.com/",
+    tier: "full",
+    alt: "Intellect Logic Systems logo",
+  },
 
   {
     id: "brain-products",
@@ -98,14 +114,6 @@ export const members: MemberOrg[] = [
     website: "https://seniorsrising.us/",
     tier: "associate",
     alt: "Seniors Rising logo",
-  },
-  {
-    id: "headsafe",
-    name: "Headsafe",
-    logoSrc: "/logos/members/headsafe.png",
-    website: "https://headsafe.com/",
-    tier: "associate",
-    alt: "Headsafe logo",
   },
   {
     id: "positive-impact",
@@ -175,7 +183,7 @@ export const members: MemberOrg[] = [
     id: "saraca",
     name: "Saraca",
     logoSrc: "/logos/members/saraca.png",
-    website: "https://www.saracasolutions.com/",
+    website: "https://www.saracasolutions.com/about-us",
     tier: "in-kind",
     alt: "Saraca logo",
   },
