@@ -263,22 +263,21 @@ function SubLink({
   item,
   pathname,
   className,
-  idleColor,
+  textColor,
   onClick,
 }: {
   item: NavSubItem;
   pathname: string;
   className: string;
-  idleColor: string;
+  textColor: string;
   onClick: () => void;
 }) {
   const external = isExternal(item.href);
-  const current = isCurrent(pathname, item.href);
   return (
     <Link
       href={item.href}
-      className={`${className} ${current ? "text-[var(--luminous-mint)] font-semibold" : idleColor}`}
-      aria-current={current ? "page" : undefined}
+      className={`${className} ${textColor}`}
+      aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       onClick={onClick}
@@ -457,7 +456,7 @@ export default function Header() {
                                   item={sub}
                                   pathname={pathname}
                                   className={panelLink}
-                                  idleColor="text-white/85"
+                                  textColor="text-white/85"
                                   onClick={closeDropdown}
                                 />
                               </li>
@@ -546,7 +545,7 @@ export default function Header() {
                                   item={sub}
                                   pathname={pathname}
                                   className={accordionLink}
-                                  idleColor="text-white/70"
+                                  textColor="text-white/70"
                                   onClick={() => setMobileOpen(false)}
                                 />
                               </li>
@@ -559,7 +558,7 @@ export default function Header() {
                 ) : (
                   <Link
                     href={item.href}
-                    className={`-mx-2 flex min-h-11 items-center gap-2 rounded-md px-2 py-2 sm:py-3 text-lg font-semibold ${focusRing} ${isCurrent(pathname, item.href) ? "text-[var(--luminous-mint)]" : "text-white/90"}`}
+                    className={`-mx-2 flex min-h-11 items-center gap-2 rounded-md px-2 py-2 sm:py-3 text-lg font-semibold text-white/90 ${focusRing}`}
                     aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     target={isExternal(item.href) ? "_blank" : undefined}
