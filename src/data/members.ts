@@ -100,14 +100,6 @@ export const members: MemberOrg[] = [
     alt: "Seniors Rising logo",
   },
   {
-    id: "headsafe",
-    name: "Headsafe",
-    logoSrc: "/logos/members/headsafe.png",
-    website: "https://headsafe.com/",
-    tier: "associate",
-    alt: "Headsafe logo",
-  },
-  {
     id: "positive-impact",
     name: "Positive Impact Alliance",
     logoSrc: "/logos/members/positive-impact-alliance.png",
