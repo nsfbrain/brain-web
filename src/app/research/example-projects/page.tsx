@@ -24,7 +24,7 @@ export default function ExampleProjectsPage() {
             <li key={project.title}>
               <Card>
                 <Card.Body>
-                  <Card.Title as="h2" className="text-base">
+                  <Card.Title as="h2">
                     {project.title}
                   </Card.Title>
                   <Card.Meta>
