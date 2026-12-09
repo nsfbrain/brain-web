@@ -3,9 +3,6 @@
 export type Project = {
   title: string;
   leaders: string;
-  imageSrc?: string;
-  imageAlt?: string;
-  href?: string;
 };
 
 export const exampleProjects: Project[] = [

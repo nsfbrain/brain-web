@@ -1,30 +1,44 @@
 import type { Metadata } from "next";
-import ProjectCard from "../../components/projects/ProjectCard";
+import Card from "@/app/components/cards/primitives/Card";
 import { exampleProjects } from "@/data/projects";
 import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Examples of IUCRC-funded Projects",
+  title: "Example projects",
   description:
-    "Examples of research projects funded through the BRAIN Center.",
+    "Examples of IUCRC-funded projects that contribute to the development of neurotechnologies and regulatory science through the BRAIN Center.",
   alternates: { canonical: "/research/example-projects" },
 };
 
 export default function ExampleProjectsPage() {
   return (
-    <div className="bg-white">
+    <>
       <PageHeader
         eyebrow="Research"
-        title="Examples of IUCRC-funded Projects"
-        description="Examples of projects that contribute to the development of neurotechnologies and regulatory science through the BRAIN Center."
+        title="Example projects"
+        description="Examples of IUCRC-funded projects that contribute to the development of neurotechnologies and regulatory science through the BRAIN Center."
       />
       <section className="shell py-12 md:py-16">
-        <div className="space-y-6">
+        <ul role="list" className="space-y-6">
           {exampleProjects.map((project) => (
-            <ProjectCard key={project.title} {...project} />
+            <li key={project.title}>
+              <Card>
+                <Card.Body>
+                  <Card.Title as="h2">
+                    {project.title}
+                  </Card.Title>
+                  <Card.Meta>
+                    <span className="font-semibold text-ink">
+                      Project leaders:
+                    </span>{" "}
+                    {project.leaders}
+                  </Card.Meta>
+                </Card.Body>
+              </Card>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
-    </div>
+    </>
   );
 }
