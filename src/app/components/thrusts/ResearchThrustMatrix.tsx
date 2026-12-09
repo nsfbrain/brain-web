@@ -49,9 +49,10 @@ export function ResearchThrustMatrix({
         <h2 className="text-xl font-semibold text-ink">{siteName}</h2>
       </div>
 
-      {/* Scrolls sideways on narrow screens, and is focusable so keyboard users can scroll it. */}
+      {/* Scrolls sideways on narrow screens, and is focusable so keyboard users can scroll it.
+          Positioned so the absolutely positioned sr-only spans stay clipped inside it. */}
       <div
-        className="overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-ink"
+        className="relative overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-ink"
         role="region"
         aria-label={`${siteName} laboratories and research thrusts`}
         tabIndex={0}
