@@ -53,17 +53,20 @@ export function ResearchThrustMatrix({
       <div
         className="overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-ink"
         role="region"
-        aria-label={`${siteName} laboratories by research thrust`}
+        aria-label={`${siteName} laboratories and research thrusts`}
         tabIndex={0}
       >
-        <table className="w-full min-w-[56rem] table-fixed border-collapse">
+        <table
+          className="w-full table-fixed border-collapse"
+          style={{ minWidth: `${16 + labs.length * 10}rem` }}
+        >
           <caption className="sr-only">
-            Research thrusts each laboratory at {siteName} works in
+            Laboratories at {siteName} and the research thrusts they work in
           </caption>
           <colgroup>
-            <col className="w-[18rem]" />
-            {columns.map((col) => (
-              <col key={col.slug} />
+            <col className="w-[16rem]" />
+            {labs.map((lab) => (
+              <col key={lab.name} />
             ))}
           </colgroup>
           <thead>
@@ -72,36 +75,34 @@ export function ResearchThrustMatrix({
                 scope="col"
                 className="border-b-2 border-slate-300 px-4 py-3 text-left align-bottom text-xs font-bold uppercase tracking-wide text-slate-700"
               >
-                Laboratory
+                Research thrust
               </th>
-              {columns.map((col) => (
+              {labs.map((lab) => (
                 <th
-                  key={col.slug}
+                  key={lab.name}
                   scope="col"
-                  className="border-b-2 border-l border-slate-300 border-l-slate-200 px-1 py-2 align-bottom font-medium"
+                  className="border-b-2 border-l border-slate-300 border-l-slate-200 px-3 py-3 text-left align-bottom text-sm font-semibold leading-snug text-ink"
                 >
-                  <span className="mx-auto block max-h-44 text-xs leading-tight text-slate-700 [writing-mode:vertical-rl] rotate-180">
-                    {col.title}
-                  </span>
+                  {lab.name}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {labs.map((lab) => (
-              <tr key={lab.name} className="border-t border-slate-200">
+            {columns.map((thrust) => (
+              <tr key={thrust.slug} className="border-t border-slate-200 odd:bg-slate-50">
                 <th
                   scope="row"
-                  className="px-4 py-3 text-left text-sm font-semibold leading-snug text-ink"
+                  className="px-4 py-3 text-left text-sm font-medium leading-snug text-slate-800"
                 >
-                  {lab.name}
+                  {thrust.title}
                 </th>
-                {columns.map((col) => (
+                {labs.map((lab) => (
                   <td
-                    key={col.slug}
-                    className="border-l border-slate-200 px-0 py-2 text-center"
+                    key={lab.name}
+                    className="border-l border-slate-200 px-3 py-3 text-center"
                   >
-                    {lab.thrusts.includes(col.slug) && (
+                    {lab.thrusts.includes(thrust.slug) && (
                       <>
                         <Checkmark />
                         <span className="sr-only">Yes</span>
