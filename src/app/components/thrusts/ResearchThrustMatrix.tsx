@@ -1,4 +1,5 @@
 // src/app/components/thrusts/ResearchThrustMatrix.tsx
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { Lab } from "@/data/labs";
 import type { ThrustSlug } from "@/data/thrusts";
@@ -7,14 +8,21 @@ import { isSvg } from "@/lib/image";
 type ResearchThrustMatrixProps = {
   siteName: string;
   logoSrc: string;
-  columns: readonly { slug: ThrustSlug; title: string }[];
-  labs: Lab[];
+  thrusts: readonly { slug: ThrustSlug; title: string }[];
+  labs: readonly Lab[];
 };
 
-// Thrust name column is 18rem. Each lab column needs at least 9.5rem, so a 6-lab table
-// is 75rem (1200px) and fits the 1214px inside the card at the 1440px desktop width.
-const THRUST_NAME_COLUMN_REM = 18;
-const MINIMUM_LAB_COLUMN_REM = 9.5;
+// The table is as wide as its pinned name column plus one minimum-width column per lab, and
+// never narrower than its card, so extra room is shared equally by the lab columns. Both
+// widths are CSS variables so each breakpoint sets them once. The name column is narrow on
+// phones so at least one lab column stays visible beside it while the rest scroll.
+const TABLE_WIDTHS =
+  "[--name-col:9rem] [--lab-col:8rem] md:[--name-col:18rem] md:[--lab-col:9.5rem]";
+
+// Applied to every pinned cell. The inset shadow draws the pinned edge, because borders
+// do not travel with a sticky cell under border-collapse.
+const PINNED_CELL =
+  "sticky left-0 z-10 px-3 md:px-4 text-left shadow-[inset_-1px_0_0_var(--color-slate-300)]";
 
 function Checkmark() {
   return (
@@ -36,7 +44,7 @@ function Checkmark() {
 export function ResearchThrustMatrix({
   siteName,
   logoSrc,
-  columns,
+  thrusts,
   labs,
 }: ResearchThrustMatrixProps) {
   return (
@@ -66,23 +74,23 @@ export function ResearchThrustMatrix({
         tabIndex={0}
       >
         <table
-          className="w-full table-fixed border-collapse"
-          style={{ minWidth: `${THRUST_NAME_COLUMN_REM + labs.length * MINIMUM_LAB_COLUMN_REM}rem` }}
+          className={`${TABLE_WIDTHS} w-full min-w-[calc(var(--name-col)+var(--lab-count)*var(--lab-col))] table-fixed border-collapse`}
+          style={{ "--lab-count": labs.length } as CSSProperties}
         >
           <caption className="sr-only">
             Laboratories at {siteName} and the research thrusts they work in
           </caption>
           <colgroup>
-            <col style={{ width: `${THRUST_NAME_COLUMN_REM}rem` }} />
+            <col className="w-(--name-col)" />
             {labs.map((lab) => (
               <col key={lab.name} />
             ))}
           </colgroup>
           <thead>
-            <tr>
+            <tr className="bg-white">
               <th
                 scope="col"
-                className="sticky left-0 z-10 border-b-2 border-slate-300 bg-white px-4 py-3 text-left align-bottom shadow-[inset_-1px_0_0_var(--color-slate-300)] text-xs font-bold uppercase tracking-wide text-slate-700"
+                className={`${PINNED_CELL} border-b-2 border-slate-300 bg-inherit py-3 align-bottom text-xs font-bold uppercase tracking-wide text-slate-700`}
               >
                 Research thrust
               </th>
@@ -98,11 +106,11 @@ export function ResearchThrustMatrix({
             </tr>
           </thead>
           <tbody>
-            {columns.map((thrust) => (
-              <tr key={thrust.slug} className="group border-t border-slate-200 odd:bg-slate-50">
+            {thrusts.map((thrust) => (
+              <tr key={thrust.slug} className="border-t border-slate-200 bg-white odd:bg-slate-50">
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 bg-white px-4 py-3 text-left text-sm font-medium leading-snug text-slate-800 shadow-[inset_-1px_0_0_var(--color-slate-300)] group-odd:bg-slate-50"
+                  className={`${PINNED_CELL} bg-inherit py-3 text-sm font-medium leading-snug text-slate-800`}
                 >
                   {thrust.title}
                 </th>
@@ -111,11 +119,13 @@ export function ResearchThrustMatrix({
                     key={lab.name}
                     className="border-l border-slate-200 px-3 py-3 text-center"
                   >
-                    {lab.thrusts.includes(thrust.slug) && (
+                    {lab.thrusts.includes(thrust.slug) ? (
                       <>
                         <Checkmark />
                         <span className="sr-only">Yes</span>
                       </>
+                    ) : (
+                      <span className="sr-only">No</span>
                     )}
                   </td>
                 ))}

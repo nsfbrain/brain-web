@@ -1,6 +1,6 @@
 // src/app/research/facilities/page.tsx
 import type { Metadata } from "next";
-import { ResearchThrustMatrix } from "../../components/thrusts/ResearchThrustMatrix";
+import { ResearchThrustMatrix } from "@/app/components/thrusts/ResearchThrustMatrix";
 import PageHeader from "@/app/components/PageHeader";
 import { siteLabs } from "@/data/labs";
 import { sites } from "@/data/sites";
@@ -38,7 +38,7 @@ export default function FacilitiesPage() {
               key={site.id}
               siteName={site.name}
               logoSrc={site.logos.small}
-              columns={researchThrusts}
+              thrusts={researchThrusts}
               labs={labs}
             />
           ))}
