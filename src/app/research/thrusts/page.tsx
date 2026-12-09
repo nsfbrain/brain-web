@@ -24,7 +24,7 @@ export default function ResearchThrustsPage() {
           {researchThrusts.map((thrust) => (
             <li key={thrust.slug}>
               <Card className="h-full">
-                <Card.Media ratio="16/9">
+                <Card.Media ratio="1/1">
                   <Image
                     src={thrust.imageSrc}
                     alt={thrust.imageAlt}
