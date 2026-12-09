@@ -2,6 +2,7 @@
 import Image from "next/image";
 import type { Lab } from "@/data/labs";
 import type { ThrustSlug } from "@/data/thrusts";
+import { isSvg } from "@/lib/image";
 
 type ResearchThrustMatrixProps = {
   siteName: string;
@@ -49,6 +50,7 @@ export function ResearchThrustMatrix({
             fill
             sizes="48px"
             className="object-contain"
+            unoptimized={isSvg(logoSrc)}
           />
         </div>
         <h2 className="text-xl font-semibold text-ink">{siteName}</h2>
