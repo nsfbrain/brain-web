@@ -6,7 +6,7 @@ import PageHeader from "@/app/components/PageHeader";
 export const metadata: Metadata = {
   title: "Example projects",
   description:
-    "Examples of research projects funded through the BRAIN Center.",
+    "Examples of IUCRC-funded projects that contribute to the development of neurotechnologies and regulatory science through the BRAIN Center.",
   alternates: { canonical: "/research/example-projects" },
 };
 
