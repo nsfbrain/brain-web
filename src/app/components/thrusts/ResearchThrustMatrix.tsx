@@ -50,9 +50,10 @@ export function ResearchThrustMatrix({
       </div>
 
       {/* Scrolls sideways on narrow screens, and is focusable so keyboard users can scroll it.
-          Positioned so the absolutely positioned sr-only spans stay clipped inside it. */}
+          Positioned so the absolutely positioned sr-only spans stay clipped inside it.
+          Isolated so the sticky cells (z-10) never stack above anything outside the card. */}
       <div
-        className="relative overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-ink"
+        className="relative isolate overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-ink"
         role="region"
         aria-label={`${siteName} laboratories and research thrusts`}
         tabIndex={0}
@@ -74,7 +75,7 @@ export function ResearchThrustMatrix({
             <tr>
               <th
                 scope="col"
-                className="border-b-2 border-slate-300 px-4 py-3 text-left align-bottom text-xs font-bold uppercase tracking-wide text-slate-700"
+                className="sticky left-0 z-10 border-b-2 border-slate-300 bg-white px-4 py-3 text-left align-bottom shadow-[inset_-1px_0_0_var(--color-slate-300)] text-xs font-bold uppercase tracking-wide text-slate-700"
               >
                 Research thrust
               </th>
@@ -91,10 +92,10 @@ export function ResearchThrustMatrix({
           </thead>
           <tbody>
             {columns.map((thrust) => (
-              <tr key={thrust.slug} className="border-t border-slate-200 odd:bg-slate-50">
+              <tr key={thrust.slug} className="group border-t border-slate-200 odd:bg-slate-50">
                 <th
                   scope="row"
-                  className="px-4 py-3 text-left text-sm font-medium leading-snug text-slate-800"
+                  className="sticky left-0 z-10 bg-white px-4 py-3 text-left text-sm font-medium leading-snug text-slate-800 shadow-[inset_-1px_0_0_var(--color-slate-300)] group-odd:bg-slate-50"
                 >
                   {thrust.title}
                 </th>
