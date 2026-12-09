@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Card from "../../components/cards/primitives/Card";
+import Card from "@/app/components/cards/primitives/Card";
 import { researchThrusts } from "@/data/thrusts";
 import PageHeader from "@/app/components/PageHeader";
 

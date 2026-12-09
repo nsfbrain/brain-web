@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Card from "../../components/cards/primitives/Card";
+import Card from "@/app/components/cards/primitives/Card";
 import { exampleProjects } from "@/data/projects";
 import PageHeader from "@/app/components/PageHeader";
 
