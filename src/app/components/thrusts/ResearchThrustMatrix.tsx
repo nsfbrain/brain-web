@@ -10,6 +10,11 @@ type ResearchThrustMatrixProps = {
   labs: Lab[];
 };
 
+// Thrust name column is 18rem. Each lab column needs at least 9.5rem, so a 6-lab table
+// is 75rem (1200px) and fits the 1214px inside the card at the 1440px desktop width.
+const THRUST_NAME_COLUMN_REM = 18;
+const MINIMUM_LAB_COLUMN_REM = 9.5;
+
 function Checkmark() {
   return (
     <svg
@@ -60,13 +65,13 @@ export function ResearchThrustMatrix({
       >
         <table
           className="w-full table-fixed border-collapse"
-          style={{ minWidth: `${16 + labs.length * 10}rem` }}
+          style={{ minWidth: `${THRUST_NAME_COLUMN_REM + labs.length * MINIMUM_LAB_COLUMN_REM}rem` }}
         >
           <caption className="sr-only">
             Laboratories at {siteName} and the research thrusts they work in
           </caption>
           <colgroup>
-            <col className="w-[16rem]" />
+            <col style={{ width: `${THRUST_NAME_COLUMN_REM}rem` }} />
             {labs.map((lab) => (
               <col key={lab.name} />
             ))}
