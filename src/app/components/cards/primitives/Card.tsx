@@ -74,7 +74,7 @@ function CardBody({ children, className = "" }: BodyProps) {
 type TextProps = { children: ReactNode; className?: string; as?: ElementType };
 function CardTitle({ children, className = "", as: T = "h3" }: TextProps) {
   const TitleCmp = T as ElementType;
-  return <TitleCmp className={["text-lg font-semibold", className].join(" ")}>{children}</TitleCmp>;
+  return <TitleCmp className={["text-lg font-semibold leading-[1.35]", className].join(" ")}>{children}</TitleCmp>;
 }
 function CardMeta({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <p className={["mt-1 text-sm text-ink-subtle", className].join(" ")}>{children}</p>;

@@ -62,7 +62,7 @@ export function EventCard({
 
         <Card.Title
           as="h3"
-          className="mt-1 font-semibold leading-snug text-[var(--midnight-blue)] line-clamp-2"
+          className="mt-1 font-semibold text-[var(--midnight-blue)] line-clamp-2"
         >
           {title}
         </Card.Title>

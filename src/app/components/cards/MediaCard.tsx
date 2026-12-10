@@ -52,7 +52,7 @@ export function MediaCard({
         )}
         <Card.Title
           as="h3"
-          className="mt-2 leading-snug line-clamp-3 mb-3"
+          className="mt-2 line-clamp-3 mb-3"
         >
           {title}
         </Card.Title>
