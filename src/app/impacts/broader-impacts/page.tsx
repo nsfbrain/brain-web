@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Broader Impacts",
+  title: "Broader impacts",
   description:
     "How the BRAIN Center advances education, innovation, and regulatory science through its broader impacts.",
   alternates: { canonical: "/impacts/broader-impacts" },
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function BroaderImpactsPage() {
   return (
     <div className="bg-white">
-      <PageHeader eyebrow="Impacts" title="Broader Impacts" description="BRAIN Center trains the next generation, expands institutional access, and bridges neurotechnology with entrepreneurial and regulatory ecosystems." />
+      <PageHeader eyebrow="Impacts" title="Broader impacts" description="BRAIN Center trains the next generation, expands institutional access, and bridges neurotechnology with entrepreneurial and regulatory ecosystems." />
 
       <section className="shell py-12 md:py-16">
         <div className="max-w-[65ch]">

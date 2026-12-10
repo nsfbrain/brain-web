@@ -3,7 +3,7 @@ import PageHeader from "@/app/components/PageHeader";
 import PortraitCard from "@/app/components/cards/PortraitCard";
 
 export const metadata: Metadata = {
-  title: "BRAIN Student Network",
+  title: "BRAIN student network",
   description:
     "The BRAIN Student Network fosters collaboration, leadership, and professional development across the BRAIN Center sites.",
   alternates: { canonical: "/workforce/brain-student-network" },
@@ -45,7 +45,7 @@ export default function StudentNetworkPage() {
     <div className="bg-white">
       <PageHeader
         eyebrow="Workforce"
-        title="BRAIN Student Network"
+        title="BRAIN student network"
         description="The BRAIN Student Network connects students across Center sites, supports student-led initiatives, and creates pathways to faculty, industry, and peer engagement for professional development."
       />
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Workforce Development",
+  title: "Workforce development",
   description:
     "How the BRAIN Center develops the next-generation neurotechnology workforce across K–12, undergraduate, graduate, and postdoctoral levels.",
   alternates: { canonical: "/workforce/information" },
@@ -15,7 +15,7 @@ export default function WorkforcePage() {
     <div className="bg-white">
       <PageHeader
         eyebrow="Workforce"
-        title="Workforce Development"
+        title="Workforce development"
         description="In addition to research initiatives, the BRAIN Center invests in workforce development through training and education. Our goal is to cultivate: (a) technical and scientific visionaries who will lead industry-driven neurotechnology initiatives, (b) R&D managers who can execute the technical vision, (c) engineers who analyze, design, and maintain neurotechnologies while understanding their broader impacts, and (d) future educators in neurotechnology innovation. We also collaborate with our Academic Advisory Board (AAB) on entrepreneurship programming from pre-college to postdoctoral levels."
       />
 

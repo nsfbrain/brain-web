@@ -8,7 +8,7 @@ import {
 } from "@/app/components/ExternalLinkIcon";
 
 export const metadata: Metadata = {
-  title: "Intellectual Property",
+  title: "Intellectual property",
   description:
     "Overview of the intellectual property and invention disclosure process for BRAIN Center investigators and member companies.",
   alternates: { canonical: "/about/intellectual-property" },
@@ -189,7 +189,7 @@ export default function IntellectualPropertyPage() {
     <>
       <PageHeader
         eyebrow="About"
-        title="Intellectual Property"
+        title="Intellectual property"
         description="How to disclose and license inventions made through the BRAIN Center."
       />
       <section className="shell py-12 md:py-16">

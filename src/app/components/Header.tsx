@@ -145,7 +145,7 @@ const MAIN_NAV: NavItem[] = [
           { label: "Media", href: "/media" },
           { label: "NSF IUCRC", href: "/about/iucrc" },
           { label: "Uniqueness", href: "/about/uniqueness" },
-          { label: "Intellectual Property", href: "/about/intellectual-property" },
+          { label: "Intellectual property", href: "/about/intellectual-property" },
           { label: "FAQ", href: "/faq" },
         ],
       },
@@ -157,7 +157,7 @@ const MAIN_NAV: NavItem[] = [
       {
         items: [
           { label: "Thrusts", href: "/research/thrusts" },
-          { label: "Example Projects", href: "/research/example-projects" },
+          { label: "Example projects", href: "/research/example-projects" },
           { label: "Facilities", href: "/research/facilities" },
         ],
       },
@@ -168,10 +168,10 @@ const MAIN_NAV: NavItem[] = [
     sections: [
       {
         items: [
-          { label: "Making an Impact", href: "/impacts/making-an-impact" },
-          { label: "Economic Impact", href: "/impacts/economic-impact" },
-          { label: "Broader Impacts", href: "/impacts/broader-impacts" },
-          { label: "Academic Assessments", href: "/impacts/academic-assessments" },
+          { label: "Making an impact", href: "/impacts/making-an-impact" },
+          { label: "Economic impact", href: "/impacts/economic-impact" },
+          { label: "Broader impacts", href: "/impacts/broader-impacts" },
+          { label: "Academic assessments", href: "/impacts/academic-assessments" },
           { label: "Publications", href: "/publications" },
         ],
       },
@@ -183,9 +183,9 @@ const MAIN_NAV: NavItem[] = [
       {
         heading: "Structure",
         items: [
-          { label: "BRAIN Sites", href: "/organization/sites" },
-          { label: "Industry Members", href: "/organization/industry-members" },
-          { label: "Industry Advisory Board (IAB)", href: "/organization/iab" },
+          { label: "BRAIN sites", href: "/organization/sites" },
+          { label: "Industry members", href: "/organization/industry-members" },
+          { label: "Industry advisory board (IAB)", href: "/organization/iab" },
         ],
       },
       {
@@ -206,24 +206,24 @@ const MAIN_NAV: NavItem[] = [
         heading: "Information",
         items: [
           { label: "Overview", href: "/workforce/information" },
-          { label: "REU Supplement", href: "/workforce/reu-supplement" },
+          { label: "REU supplement", href: "/workforce/reu-supplement" },
           {
-            label: "BRAIN Student Network",
+            label: "BRAIN student network",
             href: "/workforce/brain-student-network",
           },
           { label: "Training", href: "/workforce/training" },
         ],
       },
       {
-        heading: "External Programs",
+        heading: "External programs",
         items: [
-          { label: "REU Website", href: "https://reu.egr.uh.edu/overview" },
+          { label: "REU website", href: "https://reu.egr.uh.edu/overview" },
           {
-            label: "REU Regulatory Science",
+            label: "REU regulatory science",
             href: "https://reu.egr.uh.edu/regulatory-science",
           },
-          { label: "NSAP (Post-Bacc)", href: "https://www.egr.uh.edu/nsap/about" },
-          { label: "REM (Research Mentoring)", href: "https://reu.egr.uh.edu/rem" },
+          { label: "NSAP (post-bacc)", href: "https://www.egr.uh.edu/nsap/about" },
+          { label: "REM (research mentoring)", href: "https://reu.egr.uh.edu/rem" },
         ],
       },
     ],
@@ -233,7 +233,7 @@ const MAIN_NAV: NavItem[] = [
     sections: [
       {
         items: [
-          { label: "Innovation Catalysts", href: "/membership/catalysts" },
+          { label: "Innovation catalysts", href: "/membership/catalysts" },
           { label: "Benefits", href: "/membership/benefits" },
           { label: "Join", href: "/join" },
         ],
