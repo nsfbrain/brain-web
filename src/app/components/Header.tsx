@@ -256,7 +256,9 @@ const panelLinkFocus =
 const donateButton = `inline-flex h-11 items-center justify-center rounded-md bg-teal-ink px-5 text-[0.9375rem] font-semibold text-white hover:bg-teal-ink-hover motion-safe:transition-colors ${focusRing} focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]`;
 
 // Sub-link styles: desktop dropdown panels and the mobile accordion.
-const panelLink = `flex min-h-11 items-center justify-between gap-2 rounded-md px-3 text-[15px] motion-safe:transition-colors hover:bg-white/5 hover:text-white ${panelLinkFocus}`;
+// The link fills the whole row, highlight included, so there is no dead space beside it.
+// Section headings and dividers use the same 20px inset so they line up with the link text.
+const panelLink = `flex min-h-11 items-center justify-between gap-2 px-5 text-[15px] motion-safe:transition-colors hover:bg-white/5 hover:text-white ${panelLinkFocus}`;
 const accordionLink = `-mx-2 flex min-h-11 items-center gap-2 rounded-md px-2 text-[15px] hover:text-[var(--luminous-mint)] ${focusRing}`;
 
 function SubLink({
@@ -427,10 +429,11 @@ export default function Header() {
                       />
                     </button>
 
-                    {/* -left-5 cancels the panel and link padding so the first link's text lines up under the trigger. */}
+                    {/* No side or top padding, so every link runs edge to edge and the whole row is clickable.
+                        -left-5 cancels the link's own padding so its text lines up under the trigger. */}
                     <div
                       id={`nav-menu-${item.label.toLowerCase()}`}
-                      className={`absolute -left-5 top-full w-64 rounded-b-xl border border-t-0 border-white/10 bg-[var(--midnight-blue)] p-2 shadow-2xl motion-safe:transition-[opacity,scale,translate,visibility] origin-top ${
+                      className={`absolute -left-5 top-full w-64 rounded-b-xl border border-t-0 border-white/10 bg-[var(--midnight-blue)] pb-2 shadow-2xl motion-safe:transition-[opacity,scale,translate,visibility] origin-top ${
                         openMenu === item.label
                           ? "motion-safe:duration-200 visible opacity-100 scale-100 translate-y-0"
                           : `invisible opacity-0 scale-95 -translate-y-2 pointer-events-none ${
@@ -443,9 +446,9 @@ export default function Header() {
                     >
                       {item.sections.map((section, sIdx) => (
                         <div key={sIdx}>
-                          {sIdx > 0 && <div className="mx-3 my-1 h-px bg-white/[0.15]" />}
+                          {sIdx > 0 && <div className="mx-5 my-1 h-px bg-white/[0.15]" />}
                           {section.heading && (
-                            <p className="px-3 pt-2 pb-1 text-xs uppercase tracking-widest font-semibold text-white/70">
+                            <p className="px-5 pt-2 pb-1 text-xs uppercase tracking-widest font-semibold text-white/70">
                               {section.heading}
                             </p>
                           )}
