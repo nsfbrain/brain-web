@@ -27,11 +27,7 @@ export default function FacilitiesPage() {
         title="Facilities"
         description="Laboratories and shared facilities across BRAIN Center partner institutions support neurotechnology research, clinical translation, and broader impacts activities."
       />
-      <section className="shell space-y-6 py-12 md:py-16">
-        <p className="max-w-[65ch] text-slate-700 leading-relaxed">
-          A checkmark means the laboratory works in that research thrust.
-        </p>
-
+      <section className="shell py-12 md:py-16">
         <div className="space-y-12">
           {matrices.map(({ site, labs }) => (
             <ResearchThrustMatrix

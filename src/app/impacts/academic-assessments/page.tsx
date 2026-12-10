@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Academic Assessments",
+  title: "Academic assessments",
   description:
     "Kirkpatrick-aligned assessment across Center sites: Reaction, Learning, and Outcomes, plus the Center's evaluation process.",
   alternates: { canonical: "/impacts/academic-assessments" },
@@ -13,7 +13,7 @@ export default function AcademicAssessmentsPage() {
     <div className="bg-white">
       <PageHeader
         eyebrow="Impacts"
-        title="Academic Assessments"
+        title="Academic assessments"
         description="Each Center site evaluates education plans and participant impact semi-annually using the Kirkpatrick Evaluation Model across three levels: Reaction, Learning, and Outcomes."
       />
 

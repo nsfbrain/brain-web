@@ -4,7 +4,7 @@ import Link from "next/link";
 import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Membership Benefits",
+  title: "Membership benefits",
   description:
     "What members gain through the BRAIN Center's NSF IUCRC model: collaboration, influence, access, and workforce pipelines.",
   alternates: { canonical: "/membership/benefits" },
@@ -99,7 +99,7 @@ export default function BenefitsPage() {
     <div className="bg-white">
       <PageHeader
         eyebrow="Membership"
-        title="Membership Benefits"
+        title="Membership benefits"
         description="BRAIN Center members shape the research agenda, access multi-institution talent and resources, and gain structured pathways for technology transfer through the NSF IUCRC model."
       />
 

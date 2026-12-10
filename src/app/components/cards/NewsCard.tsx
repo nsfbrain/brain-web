@@ -62,7 +62,7 @@ export function NewsCard({
 
         <Card.Title
           as="h3"
-          className="mt-2 font-semibold leading-snug text-[var(--midnight-blue)] line-clamp-4 mb-3"
+          className="mt-2 font-semibold text-[var(--midnight-blue)] line-clamp-4 mb-3"
         >
           {title}
         </Card.Title>

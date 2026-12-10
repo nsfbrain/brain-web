@@ -4,7 +4,7 @@ import { members, type MembershipTier } from "../../../data/members";
 import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Industry Members",
+  title: "Industry members",
   alternates: { canonical: "/organization/industry-members" },
 };
 
@@ -20,7 +20,7 @@ export default function MembersPage() {
     <div className="bg-slate-50">
       <PageHeader
         eyebrow="Organization"
-        title="Industry Members"
+        title="Industry members"
         description="Clinical, industry, and government partners collaborating with the BRAIN Center to advance and apply neurotechnology research."
       />
       <section className="shell py-12 md:py-16">

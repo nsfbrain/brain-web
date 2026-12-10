@@ -19,22 +19,18 @@ export default function ExampleProjectsPage() {
         description="Examples of IUCRC-funded projects that contribute to the development of neurotechnologies and regulatory science through the BRAIN Center."
       />
       <section className="shell py-12 md:py-16">
-        <ul role="list" className="space-y-6">
+        <ul role="list" className="border-b border-slate-200">
           {exampleProjects.map((project) => (
-            <li key={project.title}>
-              <Card>
-                <Card.Body>
-                  <Card.Title as="h2">
-                    {project.title}
-                  </Card.Title>
-                  <Card.Meta>
-                    <span className="font-semibold text-ink">
-                      Project leaders:
-                    </span>{" "}
-                    {project.leaders}
-                  </Card.Meta>
-                </Card.Body>
-              </Card>
+            <li key={project.title} className="border-t border-slate-200 py-5">
+              <div className="max-w-[75ch]">
+                <Card.Title as="h2">{project.title}</Card.Title>
+                <Card.Meta>
+                  <span className="font-semibold text-ink">
+                    Project leaders:
+                  </span>{" "}
+                  {project.leaders}
+                </Card.Meta>
+              </div>
             </li>
           ))}
         </ul>

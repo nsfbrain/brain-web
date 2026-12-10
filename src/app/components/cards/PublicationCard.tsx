@@ -14,7 +14,7 @@ export default function PublicationCard({ publication }: { publication: Publicat
   const hasLink = Boolean(href);
 
   const titleClasses = [
-    "text-base font-bold text-[var(--midnight-blue)] leading-snug mb-2 transition-colors",
+    "text-[var(--midnight-blue)] mb-2 transition-colors",
     hasLink && "group-hover:text-[var(--deep-teal)]",
   ].filter(Boolean).join(" ");
 

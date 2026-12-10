@@ -3,7 +3,7 @@ import Image from "next/image";
 import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Industry Advisory Board",
+  title: "Industry advisory board",
   description:
     "Meet the Industry Advisory Board leadership guiding the BRAIN Center's research direction and industry partnerships.",
   alternates: { canonical: "/organization/iab" },
@@ -41,7 +41,7 @@ export default function IABPage() {
     <div className="bg-white">
       <PageHeader
         eyebrow="Organization"
-        title="Industry Advisory Board"
+        title="Industry advisory board"
         description="The Industry Advisory Board (IAB) provides strategic guidance, sets research priorities, and connects the BRAIN Center's work to industry needs across the neurotechnology sector."
       />
 
