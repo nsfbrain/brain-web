@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { Lab } from "@/data/labs";
 import type { ThrustSlug } from "@/data/thrusts";
 import { isSvg } from "@/lib/image";
+import { ScrollRegion } from "./ScrollRegion";
 
 type ResearchThrustMatrixProps = {
   siteName: string;
@@ -24,12 +25,12 @@ const TABLE_WIDTHS =
 const PINNED_CELL =
   "sticky left-0 z-10 px-3 md:px-4 text-left shadow-[inset_-1px_0_0_var(--color-slate-300)]";
 
-function Checkmark() {
+function Checkmark({ className = "mx-auto h-5 w-5" }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="mx-auto h-5 w-5 text-teal-ink"
+      className={`${className} text-teal-ink`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2.5"
@@ -50,7 +51,7 @@ export function ResearchThrustMatrix({
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
       {/* White backing keeps the partner logo in its official colors. */}
-      <div className="flex items-center gap-4 border-b border-slate-200 bg-white px-6 py-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 bg-white px-6 py-4">
         <div className="relative h-12 w-12 shrink-0">
           <Image
             src={logoSrc}
@@ -62,17 +63,14 @@ export function ResearchThrustMatrix({
           />
         </div>
         <h2 className="text-xl font-semibold text-ink">{siteName}</h2>
+        {/* The key sits in the empty right side of the header, beside the table it explains. */}
+        <p className="flex w-full items-center justify-end gap-1.5 text-right text-sm text-slate-600 sm:ml-auto sm:w-auto">
+          <Checkmark className="h-4 w-4 shrink-0" />
+          Laboratory works in that research thrust
+        </p>
       </div>
 
-      {/* Scrolls sideways on narrow screens, and is focusable so keyboard users can scroll it.
-          Positioned so the absolutely positioned sr-only spans stay clipped inside it.
-          Isolated so the sticky cells (z-10) never stack above anything outside the card. */}
-      <div
-        className="relative isolate overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-ink"
-        role="region"
-        aria-label={`${siteName} laboratories and research thrusts`}
-        tabIndex={0}
-      >
+      <ScrollRegion label={`${siteName} laboratories and research thrusts`}>
         <table
           className={`${TABLE_WIDTHS} w-full min-w-[calc(var(--name-col)+var(--lab-count)*var(--lab-col))] table-fixed border-collapse`}
           style={{ "--lab-count": labs.length } as CSSProperties}
@@ -98,7 +96,7 @@ export function ResearchThrustMatrix({
                 <th
                   key={lab.name}
                   scope="col"
-                  className="border-b-2 border-l border-slate-300 border-l-slate-200 px-3 py-3 text-left align-bottom text-sm font-semibold leading-snug text-ink"
+                  className="border-b-2 border-l border-slate-300 border-l-slate-200 px-3 py-3 text-left align-bottom text-sm font-semibold leading-[1.45] text-ink"
                 >
                   {lab.name}
                 </th>
@@ -110,7 +108,7 @@ export function ResearchThrustMatrix({
               <tr key={thrust.slug} className="border-t border-slate-200 bg-white odd:bg-slate-50">
                 <th
                   scope="row"
-                  className={`${PINNED_CELL} bg-inherit py-3 text-sm font-medium leading-snug text-slate-800`}
+                  className={`${PINNED_CELL} bg-inherit py-3 text-sm font-medium leading-[1.45] text-slate-800`}
                 >
                   {thrust.title}
                 </th>
@@ -133,7 +131,7 @@ export function ResearchThrustMatrix({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
     </div>
   );
 }
