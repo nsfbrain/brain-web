@@ -16,7 +16,7 @@ export default function Footer() {
   return (
     <footer className="bg-[var(--midnight-blue)] text-white">
       <div className="shell py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-6 md:gap-8 items-start">
           {/* Contact */}
           <div>
             <h2 className="text-sm font-bold tracking-wide uppercase">Contact</h2>
@@ -45,57 +45,15 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
-
-          {/* Social */}
-          <div>
-            <h2 className="text-sm font-bold tracking-wide uppercase">Follow Us</h2>
-            <ul className="mt-3 flex items-center gap-4">
-              <li>
-                <a
-                  href="https://www.facebook.com/iucrcbraincenter"
-                  aria-label="Facebook"
-                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-                >
-                  {facebookIcon}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.youtube.com/channel/UCgLZUqM4dGilP5EUVtsDBfw"
-                  aria-label="YouTube"
-                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-                >
-                  {youtubeIcon}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/iucrcbraincenter/"
-                  aria-label="Instagram"
-                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-                >
-                  {instagramIcon}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/company/iucrcbraincenter/posts/?feedView=all"
-                  aria-label="LinkedIn"
-                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-                >
-                  {linkedinIcon}
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
       </div>
 
-      {/* Bottom bar: NSF acknowledgment and disclaimer (NSF wording, PAPPG 24-1 Chapter XI.E.4) on the left, copyright on the right */}
+      {/* NSF acknowledgment and disclaimer (NSF wording, PAPPG 24-1 Chapter XI.E.4), spanning the full width.
+          The right padding on wide screens keeps the text clear of the floating scroll-to-top button. */}
       <div className="border-t border-white/10">
-        <div className="shell py-4 pb-24 md:pb-4 flex flex-col md:flex-row items-start justify-between gap-4 text-sm">
+        <div className="shell py-4 md:pr-24 text-sm">
           {/* Full-color seal, no filter or opacity. The text beside it names the agency, so the alt is empty. */}
-          <div className="flex flex-col items-start gap-3 text-white/70 md:max-w-3xl md:flex-row md:items-center">
+          <div className="flex flex-col items-start gap-3 text-white/70 md:flex-row md:items-center">
             <Image src="/nsf-logo.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0" />
             <p className="leading-relaxed">
               This material is based upon work supported by the U.S. National Science Foundation
@@ -111,8 +69,60 @@ export default function Footer() {
               U.S. National Science Foundation.
             </p>
           </div>
-          {/* The right margin keeps the text clear of the floating scroll-to-top button. */}
-          <p className="text-white/60 md:mr-16 md:shrink-0">© {new Date().getFullYear()} BRAIN Center. All rights reserved.</p>
+        </div>
+      </div>
+
+      {/* Bottom row: copyright on the left, social links at the right end. The right padding on wide screens keeps
+          the icons clear of the floating scroll-to-top button, and the bottom padding does the same on phones. */}
+      <div className="border-t border-white/10">
+        <div className="shell py-4 pb-24 md:pb-4 md:pr-24 flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between text-sm">
+          <p className="text-white/60">© {new Date().getFullYear()} BRAIN Center. All rights reserved.</p>
+          <ul aria-label="Social media" className="flex items-center gap-4">
+            <li>
+              <a
+                href="https://www.facebook.com/iucrcbraincenter"
+                aria-label="Facebook (opens in a new tab)"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
+              >
+                {facebookIcon}
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.youtube.com/channel/UCgLZUqM4dGilP5EUVtsDBfw"
+                aria-label="YouTube (opens in a new tab)"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
+              >
+                {youtubeIcon}
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/iucrcbraincenter/"
+                aria-label="Instagram (opens in a new tab)"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
+              >
+                {instagramIcon}
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/company/iucrcbraincenter/posts/?feedView=all"
+                aria-label="LinkedIn (opens in a new tab)"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
+              >
+                {linkedinIcon}
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>
