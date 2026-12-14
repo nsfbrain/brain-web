@@ -5,7 +5,7 @@ import Link from "next/link";
 // Faculty and FAQ stay reachable from the main menu.
 const links = [
   { label: "Join", href: "/join" },
-  { label: "Member benefits", href: "/membership/benefits" },
+  { label: "Benefits", href: "/membership/benefits" },
   { label: "Donate", href: "/donate" },
   { label: "News", href: "/news" },
   { label: "Events", href: "/events" },
@@ -78,50 +78,19 @@ export default function Footer() {
         <div className="shell py-4 pb-24 md:pb-4 md:pr-24 flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between text-sm">
           <p className="text-white/60">© {new Date().getFullYear()} BRAIN Center. All rights reserved.</p>
           <ul aria-label="Social media" className="flex items-center gap-4">
-            <li>
-              <a
-                href="https://www.facebook.com/iucrcbraincenter"
-                aria-label="Facebook (opens in a new tab)"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-              >
-                {facebookIcon}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.youtube.com/channel/UCgLZUqM4dGilP5EUVtsDBfw"
-                aria-label="YouTube (opens in a new tab)"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-              >
-                {youtubeIcon}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.instagram.com/iucrcbraincenter/"
-                aria-label="Instagram (opens in a new tab)"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-              >
-                {instagramIcon}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.linkedin.com/company/iucrcbraincenter/posts/?feedView=all"
-                aria-label="LinkedIn (opens in a new tab)"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-              >
-                {linkedinIcon}
-              </a>
-            </li>
+            {socialLinks.map((socialLink) => (
+              <li key={socialLink.label}>
+                <a
+                  href={socialLink.href}
+                  aria-label={`${socialLink.label} (opens in a new tab)`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
+                >
+                  {socialLink.icon}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -153,3 +122,11 @@ const linkedinIcon = (
     <path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-.9 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H10V9z" />
   </svg>
 );
+
+// Declared after the icons it uses, since a module-level const cannot be read before its definition.
+const socialLinks = [
+  { label: "Facebook", href: "https://www.facebook.com/iucrcbraincenter", icon: facebookIcon },
+  { label: "YouTube", href: "https://www.youtube.com/channel/UCgLZUqM4dGilP5EUVtsDBfw", icon: youtubeIcon },
+  { label: "Instagram", href: "https://www.instagram.com/iucrcbraincenter/", icon: instagramIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/iucrcbraincenter/posts/?feedView=all", icon: linkedinIcon },
+];
