@@ -142,11 +142,11 @@ const MAIN_NAV: NavItem[] = [
     sections: [
       {
         items: [
-          { label: "Media", href: "/media" },
           { label: "NSF IUCRC", href: "/about/iucrc" },
           { label: "Uniqueness", href: "/about/uniqueness" },
           { label: "Intellectual property", href: "/about/intellectual-property" },
           { label: "FAQ", href: "/faq" },
+          { label: "Media", href: "/media" },
         ],
       },
     ],
@@ -233,8 +233,8 @@ const MAIN_NAV: NavItem[] = [
     sections: [
       {
         items: [
-          { label: "Innovation catalysts", href: "/membership/catalysts" },
           { label: "Benefits", href: "/membership/benefits" },
+          { label: "Innovation catalysts", href: "/membership/catalysts" },
           { label: "Join", href: "/join" },
         ],
       },
