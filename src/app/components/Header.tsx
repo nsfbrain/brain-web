@@ -200,6 +200,18 @@ const MAIN_NAV: NavItem[] = [
     ],
   },
   {
+    label: "Membership",
+    sections: [
+      {
+        items: [
+          { label: "Benefits", href: "/membership/benefits" },
+          { label: "Innovation catalysts", href: "/membership/catalysts" },
+          { label: "Join", href: "/join" },
+        ],
+      },
+    ],
+  },
+  {
     label: "Workforce",
     sections: [
       {
@@ -224,18 +236,6 @@ const MAIN_NAV: NavItem[] = [
           },
           { label: "NSAP (post-bacc)", href: "https://www.egr.uh.edu/nsap/about" },
           { label: "REM (research mentoring)", href: "https://reu.egr.uh.edu/rem" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "Membership",
-    sections: [
-      {
-        items: [
-          { label: "Benefits", href: "/membership/benefits" },
-          { label: "Innovation catalysts", href: "/membership/catalysts" },
-          { label: "Join", href: "/join" },
         ],
       },
     ],
