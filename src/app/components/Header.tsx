@@ -429,11 +429,12 @@ export default function Header() {
                       />
                     </button>
 
-                    {/* No side or top padding, so every link runs edge to edge and the whole row is clickable.
+                    {/* No side, top or bottom padding, so every link runs edge to edge and the whole row is clickable.
+                        overflow-hidden rounds the last link's hover tint to the panel corners.
                         -left-5 cancels the link's own padding so its text lines up under the trigger. */}
                     <div
                       id={`nav-menu-${item.label.toLowerCase()}`}
-                      className={`absolute -left-5 top-full w-64 rounded-b-xl border border-t-0 border-white/10 bg-[var(--midnight-blue)] pb-2 shadow-2xl motion-safe:transition-[opacity,scale,translate,visibility] origin-top ${
+                      className={`absolute -left-5 top-full w-64 overflow-hidden rounded-b-xl border border-t-0 border-white/10 bg-[var(--midnight-blue)] shadow-2xl motion-safe:transition-[opacity,scale,translate,visibility] origin-top ${
                         openMenu === item.label
                           ? "motion-safe:duration-200 visible opacity-100 scale-100 translate-y-0"
                           : `invisible opacity-0 scale-95 -translate-y-2 pointer-events-none ${
