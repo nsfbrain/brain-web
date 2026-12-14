@@ -4,20 +4,20 @@ import PortraitCard from "@/app/components/cards/PortraitCard";
 import { people } from "@/data/people";
 
 export const metadata: Metadata = {
-  title: "REU supplement",
+  title: "REU students",
   description: "Providing Research Experiences for Undergraduates through the NSF REU Supplement program.",
-  alternates: { canonical: "/workforce/reu-supplement" },
+  alternates: { canonical: "/workforce/reu-students" },
 };
 
-export default function ReuSupplementPage() {
+export default function ReuStudentsPage() {
   const students = people.filter((person) => person.group.includes("Student"))
 
   return (
     <div className="bg-slate-50 min-h-screen">
       <PageHeader
         eyebrow="Workforce"
-        title="REU Students"
-        description="Providing Research Experiences for Undergraduates to foster the next generation of neurotechnology leaders."
+        title="REU students"
+        description="The NSF Research Experiences for Undergraduates (REU) Supplement funds undergraduate research to foster the next generation of neurotechnology leaders."
       />
       <div className="shell py-12 md:py-16">
         <section className="mb-16 max-w-[65ch]">

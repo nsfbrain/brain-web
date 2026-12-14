@@ -5,7 +5,7 @@ import Link from "next/link";
 // Faculty and FAQ stay reachable from the main menu.
 const links = [
   { label: "Join", href: "/join" },
-  { label: "Member benefits", href: "/membership/benefits" },
+  { label: "Benefits", href: "/membership/benefits" },
   { label: "Donate", href: "/donate" },
   { label: "News", href: "/news" },
   { label: "Events", href: "/events" },
@@ -16,7 +16,7 @@ export default function Footer() {
   return (
     <footer className="bg-[var(--midnight-blue)] text-white">
       <div className="shell py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-6 md:gap-8 items-start">
           {/* Contact */}
           <div>
             <h2 className="text-sm font-bold tracking-wide uppercase">Contact</h2>
@@ -45,57 +45,15 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
-
-          {/* Social */}
-          <div>
-            <h2 className="text-sm font-bold tracking-wide uppercase">Follow Us</h2>
-            <ul className="mt-3 flex items-center gap-4">
-              <li>
-                <a
-                  href="https://www.facebook.com/iucrcbraincenter"
-                  aria-label="Facebook"
-                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-                >
-                  {facebookIcon}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.youtube.com/channel/UCgLZUqM4dGilP5EUVtsDBfw"
-                  aria-label="YouTube"
-                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-                >
-                  {youtubeIcon}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/iucrcbraincenter/"
-                  aria-label="Instagram"
-                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-                >
-                  {instagramIcon}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/company/iucrcbraincenter/posts/?feedView=all"
-                  aria-label="LinkedIn"
-                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition"
-                >
-                  {linkedinIcon}
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
       </div>
 
-      {/* Bottom bar: NSF acknowledgment and disclaimer (NSF wording, PAPPG 24-1 Chapter XI.E.4) on the left, copyright on the right */}
+      {/* NSF acknowledgment and disclaimer (NSF wording, PAPPG 24-1 Chapter XI.E.4), spanning the full width.
+          The right padding on wide screens keeps the text clear of the floating scroll-to-top button. */}
       <div className="border-t border-white/10">
-        <div className="shell py-4 pb-24 md:pb-4 flex flex-col md:flex-row items-start justify-between gap-4 text-sm">
+        <div className="shell py-4 md:pr-24 text-sm">
           {/* Full-color seal, no filter or opacity. The text beside it names the agency, so the alt is empty. */}
-          <div className="flex flex-col items-start gap-3 text-white/70 md:max-w-3xl md:flex-row md:items-center">
+          <div className="flex flex-col items-start gap-3 text-white/70 md:flex-row md:items-center">
             <Image src="/nsf-logo.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0" />
             <p className="leading-relaxed">
               This material is based upon work supported by the U.S. National Science Foundation
@@ -111,8 +69,29 @@ export default function Footer() {
               U.S. National Science Foundation.
             </p>
           </div>
-          {/* The right margin keeps the text clear of the floating scroll-to-top button. */}
-          <p className="text-white/60 md:mr-16 md:shrink-0">© {new Date().getFullYear()} BRAIN Center. All rights reserved.</p>
+        </div>
+      </div>
+
+      {/* Bottom row: copyright on the left, social links at the right end. The right padding on wide screens keeps
+          the icons clear of the floating scroll-to-top button, and the bottom padding does the same on phones. */}
+      <div className="border-t border-white/10">
+        <div className="shell py-4 pb-24 md:pb-4 md:pr-24 flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between text-sm">
+          <p className="text-white/60">© {new Date().getFullYear()} BRAIN Center. All rights reserved.</p>
+          <ul aria-label="Social media" className="flex items-center gap-4">
+            {socialLinks.map((socialLink) => (
+              <li key={socialLink.label}>
+                <a
+                  href={socialLink.href}
+                  aria-label={`${socialLink.label} (opens in a new tab)`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
+                >
+                  {socialLink.icon}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
@@ -143,3 +122,11 @@ const linkedinIcon = (
     <path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-.9 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H10V9z" />
   </svg>
 );
+
+// Declared after the icons it uses, since a module-level const cannot be read before its definition.
+const socialLinks = [
+  { label: "Facebook", href: "https://www.facebook.com/iucrcbraincenter", icon: facebookIcon },
+  { label: "YouTube", href: "https://www.youtube.com/channel/UCgLZUqM4dGilP5EUVtsDBfw", icon: youtubeIcon },
+  { label: "Instagram", href: "https://www.instagram.com/iucrcbraincenter/", icon: instagramIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/iucrcbraincenter/posts/?feedView=all", icon: linkedinIcon },
+];
