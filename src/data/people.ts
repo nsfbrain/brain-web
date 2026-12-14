@@ -996,7 +996,7 @@ export const people: Person[] = [
     affiliation: ["UH"],
   },
   {
-    name: "Sara Wong",
+    name: "Sarah Wong",
     tags: ["Industrial Design (UH) Mentor: Dr. Contreras-Vidal"],
     src: "/people/students/sara-wong.jpg",
     group: ["Student"],
