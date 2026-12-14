@@ -52,7 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Membership
     { url: `${base}/membership/benefits`, changeFrequency: "yearly", priority: 0.6 },
-    { url: `${base}/membership/catalysts`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${base}/membership/member-roles`, changeFrequency: "yearly", priority: 0.6 },
 
     // News
     { url: `${base}/news`, changeFrequency: "weekly", priority: 0.8 },
@@ -76,8 +76,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Workforce
     { url: `${base}/workforce/brain-student-network`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${base}/workforce/information`, changeFrequency: "yearly", priority: 0.6 },
-    { url: `${base}/workforce/reu-supplement`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${base}/workforce/development`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${base}/workforce/reu-students`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${base}/workforce/training`, changeFrequency: "yearly", priority: 0.6 },
 
     // Faculty profile pages (populated once feat/faculty-slug-pages is merged)

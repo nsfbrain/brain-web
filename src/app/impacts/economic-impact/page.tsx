@@ -13,8 +13,8 @@ export default function EconomicImpactPage() {
     <div className="bg-white">
       <PageHeader
         eyebrow="Impacts"
-        title="Improving National Economic Health"
-        description="BRAIN Center research targets the hundreds-of-billions annual burden of neurological disability through advances in treatment, diagnosis, and rehabilitation."
+        title="Economic impact"
+        description="BRAIN Center research is improving national economic health. It targets the hundreds-of-billions annual burden of neurological disability through advances in treatment, diagnosis, and rehabilitation."
       />
 
       <section className="shell py-12 md:py-16">

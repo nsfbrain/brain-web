@@ -185,7 +185,7 @@ const MAIN_NAV: NavItem[] = [
         items: [
           { label: "BRAIN sites", href: "/organization/sites" },
           { label: "Industry members", href: "/organization/industry-members" },
-          { label: "Industry advisory board (IAB)", href: "/organization/iab" },
+          { label: "Industry advisory board", href: "/organization/iab" },
         ],
       },
       {
@@ -205,7 +205,7 @@ const MAIN_NAV: NavItem[] = [
       {
         items: [
           { label: "Benefits", href: "/membership/benefits" },
-          { label: "Innovation catalysts", href: "/membership/catalysts" },
+          { label: "Member roles", href: "/membership/member-roles" },
           { label: "Join", href: "/join" },
         ],
       },
@@ -217,8 +217,8 @@ const MAIN_NAV: NavItem[] = [
       {
         heading: "Information",
         items: [
-          { label: "Overview", href: "/workforce/information" },
-          { label: "REU supplement", href: "/workforce/reu-supplement" },
+          { label: "Workforce development", href: "/workforce/development" },
+          { label: "REU students", href: "/workforce/reu-students" },
           {
             label: "BRAIN student network",
             href: "/workforce/brain-student-network",
@@ -229,12 +229,12 @@ const MAIN_NAV: NavItem[] = [
       {
         heading: "External programs",
         items: [
-          { label: "REU website", href: "https://reu.egr.uh.edu/overview" },
+          { label: "REU program", href: "https://reu.egr.uh.edu/overview" },
           {
             label: "REU regulatory science",
             href: "https://reu.egr.uh.edu/regulatory-science",
           },
-          { label: "NSAP (post-bacc)", href: "https://www.egr.uh.edu/nsap/about" },
+          { label: "NSAP (post-baccalaureate)", href: "https://www.egr.uh.edu/nsap/about" },
           { label: "REM (research mentoring)", href: "https://reu.egr.uh.edu/rem" },
         ],
       },

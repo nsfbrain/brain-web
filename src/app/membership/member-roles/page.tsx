@@ -3,10 +3,10 @@ import Link from "next/link";
 import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Innovation catalysts",
+  title: "Member roles",
   description:
     "How BRAIN Center members act as catalysts—guiding, funding, and accelerating industry-relevant research through the NSF IUCRC model.",
-  alternates: { canonical: "/membership/catalysts" },
+  alternates: { canonical: "/membership/member-roles" },
 };
 
 /* ─── Data ─────────────────────────────────────────────────── */
@@ -91,18 +91,19 @@ const engagements = [
 
 /* ─── Page ──────────────────────────────────────────────────── */
 
-export default function CatalystsPage() {
+export default function MemberRolesPage() {
   return (
     <div className="bg-white">
       <PageHeader
         eyebrow="Membership"
-        title="Catalysts of Technological Development & Innovation"
+        title="Member roles"
         description={
           <>
-            In the NSF IUCRC model, member organizations are more than sponsors—they&apos;re{" "}
-            <span className="font-semibold">catalysts</span>. By partnering with our academic sites,
-            members help shape research roadmaps, accelerate translation of ideas, and develop a
-            skilled workforce aligned with industry needs.
+            In the NSF IUCRC model, members are{" "}
+            <span className="font-semibold">catalysts of technological development and innovation</span>,
+            not just sponsors. By partnering with our academic sites, members help shape research
+            roadmaps, accelerate translation of ideas, and develop a skilled workforce aligned with
+            industry needs.
           </>
         }
       />

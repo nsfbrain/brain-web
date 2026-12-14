@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Workforce development",
   description:
     "How the BRAIN Center develops the next-generation neurotechnology workforce across K–12, undergraduate, graduate, and postdoctoral levels.",
-  alternates: { canonical: "/workforce/information" },
+  alternates: { canonical: "/workforce/development" },
 };
 
 export default function WorkforcePage() {
