@@ -1,14 +1,62 @@
 'use client';
 
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { type Institution, INSTITUTION_NAMES } from '@/data/people';
 import PublicationCard from './cards/PublicationCard';
 import { type Publication } from '@/data/publications';
 
 const INSTITUTION_ORDER: Institution[] = ['UH', 'ASU', 'GT', 'WVU', 'UMBC', 'UMH', 'TEC', 'UAB', 'NEU'];
 
+const CHIP_CLASSES =
+  'inline-flex h-11 items-center gap-2 rounded-full px-4 text-[0.9375rem] font-medium motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2';
+
+function FilterChip({
+  active,
+  count,
+  title,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  count: number;
+  title?: string;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      aria-pressed={active}
+      title={title}
+      className={`${CHIP_CLASSES} ${
+        active ? 'bg-navy text-white' : 'bg-slate-100 text-ink-subtle hover:bg-slate-200'
+      }`}
+    >
+      {children}
+      <span aria-hidden="true" className={`text-xs font-normal ${active ? 'text-white/90' : 'text-ink-subtle'}`}>
+        {count}
+      </span>
+      <span className="sr-only">({count} results)</span>
+    </button>
+  );
+}
+
 export default function FilteredPublicationList({ publications }: { publications: Publication[] }) {
   const [activeFilter, setActiveFilter] = useState<'all' | Institution>('all');
+  const chipGroupRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
+
+  // A shorter list clamps the scroll position to the page bottom. If the chips were pushed above the viewport, bring them back (instant, no motion).
+  useLayoutEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const chipGroup = chipGroupRef.current;
+    if (chipGroup && chipGroup.getBoundingClientRect().top < 0) {
+      chipGroup.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [activeFilter]);
 
   const countByInstitution = publications.reduce<Partial<Record<Institution, number>>>(
     (acc, p) => {
@@ -28,22 +76,24 @@ export default function FilteredPublicationList({ publications }: { publications
       : publications.filter((p) => p.institution?.includes(activeFilter))
   ).slice().sort((a, b) => b.year - a.year);
 
+  const publicationsByYear = filtered.reduce<Map<number, Publication[]>>((groups, pub) => {
+    groups.set(pub.year, [...(groups.get(pub.year) ?? []), pub]);
+    return groups;
+  }, new Map());
+
   return (
     <div>
       {/* Filter chips */}
       <div
+        ref={chipGroupRef}
         role="group"
         aria-label="Filter by institution"
         className="flex flex-wrap gap-2 pb-6 mb-6 border-b border-slate-200"
       >
-        <button
+        <FilterChip
+          active={activeFilter === 'all'}
+          count={publications.length}
           onClick={() => setActiveFilter('all')}
-          aria-pressed={activeFilter === 'all'}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-            activeFilter === 'all'
-              ? 'bg-[var(--teal-ink)] text-white'
-              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-          }`}
         >
           <svg className="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 16 16">
             <rect x="1" y="1" width="6" height="6" rx="1" />
@@ -52,30 +102,18 @@ export default function FilteredPublicationList({ publications }: { publications
             <rect x="9" y="9" width="6" height="6" rx="1" />
           </svg>
           All
-          <span aria-hidden="true" className={`text-xs font-normal ${activeFilter === 'all' ? 'text-white/70' : 'text-slate-400'}`}>
-            {publications.length}
-          </span>
-          <span className="sr-only">— {publications.length} results</span>
-        </button>
+        </FilterChip>
 
         {activeInstitutions.map((id) => (
-          <button
+          <FilterChip
             key={id}
-            onClick={() => setActiveFilter(id)}
-            aria-pressed={activeFilter === id}
+            active={activeFilter === id}
+            count={countByInstitution[id] ?? 0}
             title={INSTITUTION_NAMES[id]}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-              activeFilter === id
-                ? 'bg-[var(--teal-ink)] text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
+            onClick={() => setActiveFilter(id)}
           >
             {id}
-            <span aria-hidden="true" className={`text-xs font-normal ${activeFilter === id ? 'text-white/70' : 'text-slate-400'}`}>
-              {countByInstitution[id]}
-            </span>
-            <span className="sr-only">— {countByInstitution[id]} results</span>
-          </button>
+          </FilterChip>
         ))}
       </div>
 
@@ -87,22 +125,26 @@ export default function FilteredPublicationList({ publications }: { publications
       </div>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center">
-          <svg className="w-12 h-12 text-slate-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-          </svg>
-          <p className="text-slate-500 text-sm">No results found.</p>
+        <div className="flex flex-wrap items-center gap-2 py-8">
+          <p className="text-sm text-ink-subtle">No publications match this filter.</p>
           <button
             onClick={() => setActiveFilter('all')}
-            className="mt-3 text-sm text-[var(--deep-teal)] hover:underline"
+            className="inline-flex h-11 items-center rounded-md px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
           >
             Show all
           </button>
         </div>
       ) : (
-        <div className="flex flex-col gap-6">
-          {filtered.map((pub) => (
-            <PublicationCard key={pub.id} publication={pub} />
+        <div className="max-w-[75ch] space-y-12">
+          {[...publicationsByYear].map(([year, yearPublications]) => (
+            <section key={year} className="space-y-6">
+              <h2 className="text-2xl font-semibold tracking-tight text-ink">{year}</h2>
+              <div className="flex flex-col gap-6">
+                {yearPublications.map((pub) => (
+                  <PublicationCard key={pub.id} publication={pub} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       )}
