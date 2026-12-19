@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProseSection } from "@/app/components/ProseSection";
 import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
@@ -8,38 +9,46 @@ export const metadata: Metadata = {
   alternates: { canonical: "/impacts/academic-assessments" },
 };
 
+const kirkpatrickLevels = [
+  { title: "Reaction", blurb: "What students thought and felt about the training." },
+  { title: "Learning", blurb: "The resulting increase in knowledge or capability." },
+  {
+    title: "Outcomes",
+    blurb: "Behavior change, capability improvement, and institutional impact resulting from trainee performance.",
+  },
+];
+
 export default function AcademicAssessmentsPage() {
   return (
-    <div className="bg-white">
+    <>
       <PageHeader
         eyebrow="Impacts"
         title="Academic assessments"
         description="Each Center site evaluates education plans and participant impact semi-annually using the Kirkpatrick Evaluation Model across three levels: Reaction, Learning, and Outcomes."
       />
 
-      {/* Four dimensions */}
-      <section className="py-12 md:py-16">
-        <div className="shell">
-          <div className="flex flex-col gap-3 max-w-[65ch]">
-            <AssessCard
-              step="01"
-              title="Reaction"
-              blurb="What students thought and felt about the training."
-            />
-            <AssessCard
-              step="02"
-              title="Learning"
-              blurb="The resulting increase in knowledge or capability."
-            />
-            <AssessCard
-              step="03"
-              title="Outcomes"
-              blurb="Behavior change, capability improvement, and institutional impact resulting from trainee performance."
-            />
-          </div>
+      <section className="shell py-12 md:py-16">
+        <div className="max-w-[65ch] space-y-12">
+          <ProseSection title="Three levels of evaluation">
+            <ol role="list" className="space-y-6">
+              {kirkpatrickLevels.map(({ title, blurb }, levelIndex) => (
+                <li key={title} className="flex gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-semibold text-white"
+                  >
+                    {levelIndex + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold text-ink">{title}</h3>
+                    <p className="mt-1 text-base leading-relaxed text-ink-muted">{blurb}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </ProseSection>
 
-          {/* Process copy */}
-          <div className="mt-12 max-w-[65ch] text-sm sm:text-base text-slate-900 space-y-4">
+          <ProseSection title="How the assessment works">
             <p>
               The Education/Outreach coordinator consolidates site data and conducts internal
               reviews semi-annually with input from the Academic Advisory Board (AAB). The AAB
@@ -58,34 +67,9 @@ export default function AcademicAssessmentsPage() {
               participate in a mandatory course on <span className="font-semibold">Ethics in
               Science and Engineering</span>.
             </p>
-          </div>
+          </ProseSection>
         </div>
       </section>
-    </div>
-  );
-}
-
-/** Kirkpatrick level card — stepped, editorial style */
-function AssessCard({ step, title, blurb }: { step: string; title: string; blurb: string }) {
-  return (
-    <div
-      className="relative overflow-hidden rounded-lg px-6 py-5"
-      style={{
-        borderLeft: "3px solid var(--deep-teal)",
-        background: "linear-gradient(to right, color-mix(in srgb, var(--deep-teal) 6%, white), white)",
-      }}
-    >
-      {/* Content */}
-      <div className="relative">
-        <p
-          className="mb-1 text-[11px] font-bold uppercase tracking-widest"
-          style={{ color: "var(--deep-teal)" }}
-        >
-          Level {step}
-        </p>
-        <h3 className="text-base font-bold text-[var(--midnight-blue)]">{title}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{blurb}</p>
-      </div>
-    </div>
+    </>
   );
 }
