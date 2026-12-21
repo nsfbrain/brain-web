@@ -52,7 +52,7 @@ function ContactBlock({ contact }: { contact: FacultyFrontmatter["contact"] }) {
           <dd>
             <a
               href={`mailto:${contact.email}`}
-              className="text-teal-ink underline underline-offset-2 break-all"
+              className="inline-flex min-h-[30px] items-center text-teal-ink underline underline-offset-2 break-all"
             >
               {contact.email}
             </a>
@@ -103,7 +103,7 @@ export default async function FacultyProfilePage({ params }: Props) {
               <li>
                 <Link
                   href="/organization/faculty"
-                  className="text-teal-ink hover:underline transition-colors"
+                  className="inline-flex min-h-[30px] items-center text-teal-ink hover:underline motion-safe:transition-colors"
                 >
                   Faculty
                 </Link>
@@ -222,8 +222,8 @@ export default async function FacultyProfilePage({ params }: Props) {
                       rel="noopener noreferrer"
                       className={
                         i === 0
-                          ? "inline-flex justify-center items-center gap-1.5 h-11 px-5 rounded-md text-sm font-semibold bg-teal-ink text-white hover:bg-teal-ink-hover motion-safe:transition-colors sm:w-auto"
-                          : "inline-flex justify-center items-center gap-1.5 h-11 px-5 rounded-md text-sm font-medium border border-slate-300 text-ink-muted hover:border-teal-ink hover:text-teal-ink motion-safe:transition-colors sm:w-auto"
+                          ? "inline-flex justify-center items-center gap-1.5 h-11 px-5 rounded-md text-sm font-semibold bg-teal-ink text-white hover:bg-teal-ink-hover motion-safe:transition-colors sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
+                          : "inline-flex justify-center items-center gap-1.5 h-11 px-5 rounded-md text-sm font-medium border border-slate-300 text-ink-muted hover:border-teal-ink hover:text-teal-ink motion-safe:transition-colors sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
                       }
                     >
                       {link.label}
