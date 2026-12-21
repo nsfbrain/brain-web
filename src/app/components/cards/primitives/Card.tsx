@@ -34,9 +34,9 @@ function CardRoot({
     ? [
         // Only linked cards carry `group`, so descendants' group-hover:* styles never fire on unlinked cards.
         "group hover:shadow-md hover:border-slate-300 motion-safe:transition-[box-shadow,border-color] duration-150 focus:outline-hidden",
-        // Teal, not --luminous-mint: cards sit on white, where mint is
-        // 1.48:1 and fails WCAG 1.4.11 (3:1 for non-text). Teal is 5.57:1.
-        // Mint stays the focus colour on --midnight-blue surfaces (Header).
+        // Teal ink, not brand teal: cards sit on white, where brand teal is
+        // 2.99:1 and fails WCAG 1.4.11 (3:1 for non-text). Teal ink is 5.57:1.
+        // White is the focus colour on --midnight-blue surfaces (Header).
         "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--teal-ink)]",
       ].join(" ")
     : "";

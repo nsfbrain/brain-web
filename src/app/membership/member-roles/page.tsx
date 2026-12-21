@@ -160,7 +160,7 @@ export default function MemberRolesPage() {
                   className={`relative flex gap-6 sm:gap-8 ${i < engagements.length - 1 ? "pb-10 mb-10" : ""}`}
                 >
                   <div className="flex flex-col items-center shrink-0 w-10 sm:w-12">
-                    <span aria-hidden="true" className="text-2xl sm:text-3xl font-extrabold leading-none select-none bg-gradient-to-b from-[#00A79D]/40 to-[#5EEAD4]/60 bg-clip-text text-transparent">
+                    <span aria-hidden="true" className="text-2xl sm:text-3xl font-extrabold leading-none select-none bg-gradient-to-b from-[#00A79D]/40 to-[#00A79D]/60 bg-clip-text text-transparent">
                       {item.index}
                     </span>
                     {i < engagements.length - 1 && (
@@ -205,7 +205,7 @@ export default function MemberRolesPage() {
             </p>
             <Link
               href="/join"
-              className="mt-6 inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-lg bg-[var(--teal-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
+              className="mt-6 inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-lg bg-[var(--teal-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
             >
               Join the Center
             </Link>

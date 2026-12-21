@@ -96,7 +96,7 @@ function LogoGroup() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-4 sm:gap-5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] rounded-md"
+      className="flex items-center gap-4 sm:gap-5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white rounded-md"
     >
       <Image
         src="/brain-center.png"
@@ -245,21 +245,21 @@ const MAIN_NAV: NavItem[] = [
 ];
 
 const focusRing =
-  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)]";
+  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white";
 
 // Inside a dropdown panel the ring sits inside the link so the panel edge does not clip it.
 const panelLinkFocus =
-  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--luminous-mint)]";
+  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white";
 
 // Donate keeps a solid teal-ink fill (the owner chose it over the guide's outlined B6.4 variant).
-// Shared by the header bar and the phone menu. The ring offset keeps the mint focus ring off the teal.
+// Shared by the header bar and the phone menu. The ring offset keeps the white focus ring off the teal.
 const donateButton = `inline-flex h-11 items-center justify-center rounded-md bg-teal-ink px-5 text-[0.9375rem] font-semibold text-white hover:bg-teal-ink-hover motion-safe:transition-colors ${focusRing} focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]`;
 
 // Sub-link styles: desktop dropdown panels and the mobile accordion.
 // The link fills the whole row, highlight included, so there is no dead space beside it.
 // Section headings and dividers use the same 20px inset so they line up with the link text.
 const panelLink = `flex min-h-11 items-center justify-between gap-2 px-5 text-[15px] motion-safe:transition-colors hover:bg-white/5 hover:text-white ${panelLinkFocus}`;
-const accordionLink = `-mx-2 flex min-h-11 items-center gap-2 rounded-md px-2 text-[15px] hover:text-[var(--luminous-mint)] ${focusRing}`;
+const accordionLink = `-mx-2 flex min-h-11 items-center gap-2 rounded-md px-2 text-[15px] hover:text-[var(--deep-teal)] ${focusRing}`;
 
 function SubLink({
   item,
@@ -406,7 +406,7 @@ export default function Header() {
                 {isNavGroup(item) ? (
                   <>
                     <button
-                      className="-mx-2 flex min-h-11 items-center gap-1 px-2 py-2 group motion-safe:transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] rounded-md"
+                      className="-mx-2 flex min-h-11 items-center gap-1 px-2 py-2 group motion-safe:transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white rounded-md"
                       aria-expanded={openMenu === item.label}
                       aria-controls={`nav-menu-${item.label.toLowerCase()}`}
                       onClick={() => setOpenMenu((v) => (v === item.label ? null : item.label))}
@@ -414,8 +414,8 @@ export default function Header() {
                       <span
                         className={
                           openMenu === item.label
-                            ? "text-[var(--luminous-mint)]"
-                            : "text-white/90 group-hover:text-[var(--luminous-mint)]"
+                            ? "text-[var(--deep-teal)]"
+                            : "text-white/90 group-hover:text-[var(--deep-teal)]"
                         }
                       >
                         {item.label}
@@ -423,8 +423,8 @@ export default function Header() {
                       <ChevronDown
                         className={`w-[0.7em] h-[0.7em] motion-safe:transition-transform ${openMenu === item.label ? "rotate-180" : ""} ${
                           openMenu === item.label
-                            ? "text-[var(--luminous-mint)]"
-                            : "text-white/90 group-hover:text-[var(--luminous-mint)]"
+                            ? "text-[var(--deep-teal)]"
+                            : "text-white/90 group-hover:text-[var(--deep-teal)]"
                         }`}
                       />
                     </button>
@@ -479,11 +479,11 @@ export default function Header() {
                     rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
                     onClick={closeDropdown}
                   >
-                    <span className="text-white/90 group-hover:text-[var(--luminous-mint)]">
+                    <span className="text-white/90 group-hover:text-[var(--deep-teal)]">
                       {item.label}
                     </span>
                     {isExternal(item.href) && (
-                      <ExternalMark className="w-3 h-3 text-white/60 group-hover:text-[var(--luminous-mint)] motion-safe:transition-colors" />
+                      <ExternalMark className="w-3 h-3 text-white/60 group-hover:text-[var(--deep-teal)] motion-safe:transition-colors" />
                     )}
                   </Link>
                 )}
@@ -529,7 +529,7 @@ export default function Header() {
                       if (e.currentTarget.open) e.currentTarget.scrollIntoView({ block: "nearest" });
                     }}
                   >
-                    <summary className={`-mx-2 flex min-h-11 cursor-pointer items-center justify-between rounded-md px-2 py-2 sm:py-3 text-lg font-semibold text-white/90 hover:text-[var(--luminous-mint)] active:text-[var(--luminous-mint)] motion-safe:transition-colors ${focusRing}`}>
+                    <summary className={`-mx-2 flex min-h-11 cursor-pointer items-center justify-between rounded-md px-2 py-2 sm:py-3 text-lg font-semibold text-white/90 hover:text-[var(--deep-teal)] active:text-[var(--deep-teal)] motion-safe:transition-colors ${focusRing}`}>
                       {item.label}
                       <ChevronDown className="w-5 h-5 motion-safe:transition-transform group-open:rotate-180 text-white/60" />
                     </summary>

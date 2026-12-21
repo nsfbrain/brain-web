@@ -135,7 +135,7 @@ export default function BenefitsPage() {
                 >
                   {/* Left spine: index + vertical line */}
                   <div className="flex flex-col items-center shrink-0 w-10 sm:w-12">
-                    <span aria-hidden="true" className="text-2xl sm:text-3xl font-extrabold leading-none select-none bg-gradient-to-b from-[#00A79D]/40 to-[#5EEAD4]/60 bg-clip-text text-transparent">
+                    <span aria-hidden="true" className="text-2xl sm:text-3xl font-extrabold leading-none select-none bg-gradient-to-b from-[#00A79D]/40 to-[#00A79D]/60 bg-clip-text text-transparent">
                       {group.index}
                     </span>
                     {i < benefitGroups.length - 1 && (
@@ -211,7 +211,7 @@ export default function BenefitsPage() {
                 </p>
                 <Link
                   href="/join"
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--teal-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--teal-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
                 >
                   Join the Center
                 </Link>

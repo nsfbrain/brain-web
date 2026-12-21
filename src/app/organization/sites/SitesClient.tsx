@@ -100,7 +100,7 @@ function SitesMap() {
       <div className="shell relative z-10 mb-8 sm:mb-12">
         <div className="text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Our global <span className="text-[var(--luminous-mint)]">neuro-network</span>
+            Our global <span className="text-[var(--deep-teal)]">neuro-network</span>
           </h2>
           <p className="text-white/80 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
             <span className="hidden sm:inline">Hover over</span><span className="sm:hidden">Tap</span> our collaborating universities to explore the BRAIN Center&apos;s worldwide ecosystem.
@@ -171,7 +171,7 @@ function SitesMap() {
                   key={`line-${site.id}`}
                   from={leadSite.coordinates as any}
                   to={site.coordinates as any}
-                  stroke={isHoveredPath ? "var(--luminous-mint)" : "var(--deep-teal)"}
+                  stroke={isHoveredPath ? "#FFFFFF" : "var(--deep-teal)"}
                   strokeWidth={isHoveredPath ? 2.5 : 1}
                   strokeOpacity={isHoveredPath ? 0.9 : 0.3}
                   strokeLinecap="round"
@@ -184,7 +184,7 @@ function SitesMap() {
           {validSites.map((site) => {
             const isHovered = hoveredSite === site.id;
             const isLead = site.id === "uh";
-            const baseColor = isLead ? "var(--luminous-mint)" : "#E2E8F0";
+            const baseColor = isLead ? "var(--deep-teal)" : "#E2E8F0";
 
             return (
               <Marker
@@ -263,13 +263,13 @@ function SitesMap() {
                 y: popoverPos.position === "above" ? "calc(-100% - 12px)" : "12px",
               } as any}
             >
-              <div className="w-[240px] p-4 rounded-xl bg-slate-900/95 border border-[var(--luminous-mint)] shadow-2xl relative">
+              <div className="w-[240px] p-4 rounded-xl bg-slate-900/95 border border-[var(--deep-teal)] shadow-2xl relative">
                 {/* Dynamic Arrow — offset so it always points at the marker */}
                 <div
                   className={`absolute w-3 h-3 bg-slate-900 ${
                     popoverPos.position === "above"
-                      ? "-bottom-1.5 border-r border-b border-[var(--luminous-mint)]"
-                      : "-top-1.5 border-l border-t border-[var(--luminous-mint)]"
+                      ? "-bottom-1.5 border-r border-b border-[var(--deep-teal)]"
+                      : "-top-1.5 border-l border-t border-[var(--deep-teal)]"
                   }`}
                   style={{
                     left: `calc(50% - ${popoverPos.offsetX}px)`,
@@ -289,7 +289,7 @@ function SitesMap() {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs uppercase tracking-wider font-bold text-[var(--luminous-mint)] mb-0.5">
+                    <p className="text-xs uppercase tracking-wider font-bold text-[var(--deep-teal)] mb-0.5">
                       {hoveredSiteData.category}
                     </p>
                     <h3 className="text-white font-bold text-sm leading-tight">
@@ -306,7 +306,7 @@ function SitesMap() {
                   href={hoveredSiteData.link}
                   target="_blank" rel="noopener noreferrer"
                   aria-label={`Visit ${hoveredSiteData.name} website (opens in new tab)`}
-                  className="flex w-full h-11 items-center justify-center rounded-md bg-teal-ink hover:bg-[var(--luminous-mint)] hover:text-[var(--midnight-blue)] text-white text-sm font-semibold motion-safe:transition-colors"
+                  className="flex w-full h-11 items-center justify-center rounded-md bg-teal-ink hover:bg-teal-ink-hover text-white text-sm font-semibold motion-safe:transition-colors"
                 >
                   Visit website
                 </a>
