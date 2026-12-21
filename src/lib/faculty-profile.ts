@@ -1,11 +1,22 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { marked } from "marked";
+import { Marked } from "marked";
 import { people, type Person } from "@/data/people";
 import { toSlug } from "@/lib/slug";
 
 const CONTENT_DIR = path.join(process.cwd(), "src/content/faculty");
+
+// Bio headings are demoted one level: the page already has an h2 ("Biography") above the bio,
+// so a markdown "##" must render as h3 to keep heading order.
+const bioMarkdown = new Marked({
+  renderer: {
+    heading({ tokens, depth }) {
+      const level = Math.min(depth + 1, 6);
+      return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>\n`;
+    },
+  },
+});
 
 export type FacultyFrontmatter = {
   /** Primary academic title, e.g. "Distinguished Professor of ECE" */
@@ -58,7 +69,7 @@ export function getProfileBySlug(slug: string): FacultyProfile | null {
 
   const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
-  const contentHtml = marked.parse(content, { async: false }) as string;
+  const contentHtml = bioMarkdown.parse(content, { async: false }) as string;
 
   return {
     person,

@@ -260,7 +260,7 @@ export default async function FacultyProfilePage({ params }: Props) {
             {/* Biography */}
             {contentHtml && (
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-widest text-teal-ink mb-6">
+                <h2 className="text-2xl font-semibold text-ink mb-6">
                   Biography
                 </h2>
                 {/*
@@ -270,7 +270,7 @@ export default async function FacultyProfilePage({ params }: Props) {
                   sanitize with DOMPurify before passing to dangerouslySetInnerHTML.
                 */}
                 <div
-                  className="prose prose-slate prose-base max-w-prose [&_p]:leading-relaxed [&_p]:mb-5 [&_a]:text-teal-ink [&_a]:underline [&_a]:underline-offset-2"
+                  className="prose prose-slate prose-base max-w-prose [&_p]:leading-relaxed [&_p]:mb-5 [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_a]:text-teal-ink [&_a]:underline [&_a]:underline-offset-2"
                   dangerouslySetInnerHTML={{ __html: contentHtml }}
                 />
               </div>
@@ -279,7 +279,7 @@ export default async function FacultyProfilePage({ params }: Props) {
             {/* Research interests */}
             {frontmatter.researchInterests && frontmatter.researchInterests.length > 0 && (
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-widest text-teal-ink mb-6">
+                <h2 className="text-2xl font-semibold text-ink mb-6">
                   Research interests
                 </h2>
                 <div className="flex flex-wrap gap-2">
