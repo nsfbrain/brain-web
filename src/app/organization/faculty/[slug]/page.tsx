@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getProfileBySlug, getAllFacultyProfileSlugs, type FacultyFrontmatter } from "@/lib/faculty-profile";
 import { INSTITUTION_NAMES } from "@/data/people";
+import PersonInitials from "@/app/components/cards/PersonInitials";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,13 +46,13 @@ function ContactBlock({ contact }: { contact: FacultyFrontmatter["contact"] }) {
     <dl className="space-y-4 text-sm">
       {contact.email && (
         <div>
-          <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">
+          <dt className="text-xs font-bold uppercase tracking-widest text-ink-subtle mb-0.5">
             Email
           </dt>
           <dd>
             <a
               href={`mailto:${contact.email}`}
-              className="text-[var(--deep-teal)] hover:underline break-all"
+              className="text-teal-ink underline underline-offset-2 break-all"
             >
               {contact.email}
             </a>
@@ -60,7 +61,7 @@ function ContactBlock({ contact }: { contact: FacultyFrontmatter["contact"] }) {
       )}
       {contact.office && (
         <div>
-          <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">
+          <dt className="text-xs font-bold uppercase tracking-widest text-ink-subtle mb-0.5">
             Office
           </dt>
           <dd className="text-slate-600 leading-relaxed">{contact.office}</dd>
@@ -68,7 +69,7 @@ function ContactBlock({ contact }: { contact: FacultyFrontmatter["contact"] }) {
       )}
       {contact.phone && (
         <div>
-          <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">
+          <dt className="text-xs font-bold uppercase tracking-widest text-ink-subtle mb-0.5">
             Phone
           </dt>
           <dd className="text-slate-600">{contact.phone}</dd>
@@ -93,14 +94,7 @@ export default async function FacultyProfilePage({ params }: Props) {
     <div className="bg-white">
 
       {/* ── Hero band ────────────────────────────────────────────────────── */}
-      {/*
-        Gradient: light-slate (#E6FAF8) fading to white — same cool teal tint
-        used for PageHeader. Feels alive without being loud.
-      */}
-      <section
-        className="border-b border-slate-200"
-        style={{ background: "linear-gradient(160deg, var(--light-slate) 0%, #ffffff 65%)" }}
-      >
+      <section className="border-b border-slate-200 bg-surface-tint">
         <div className="shell py-12 md:py-16">
 
           {/* Breadcrumb */}
@@ -109,12 +103,12 @@ export default async function FacultyProfilePage({ params }: Props) {
               <li>
                 <Link
                   href="/organization/faculty"
-                  className="text-[var(--deep-teal)] hover:underline transition-colors"
+                  className="text-teal-ink hover:underline transition-colors"
                 >
                   Faculty
                 </Link>
               </li>
-              <li aria-hidden="true" className="text-slate-300">›</li>
+              <li aria-hidden="true" className="text-ink-subtle">›</li>
               <li>
                 <span className="text-slate-700">{person.name}</span>
               </li>
@@ -139,16 +133,7 @@ export default async function FacultyProfilePage({ params }: Props) {
                       priority
                     />
                   ) : (
-                    <div className="flex items-center justify-center w-full h-full bg-slate-200">
-                      <svg
-                        className="w-20 h-20 text-slate-300"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
-                      </svg>
-                    </div>
+                    <PersonInitials name={person.name} />
                   )}
                 </div>
               </div>
@@ -176,16 +161,16 @@ export default async function FacultyProfilePage({ params }: Props) {
 
               {/* Department */}
               {frontmatter.department ? (
-                <p className="text-base text-slate-500 mb-5">
+                <p className="text-base text-ink-subtle mb-5">
                   {frontmatter.department}
                 </p>
               ) : institution ? (
-                <p className="text-base text-slate-500 mb-5">{institution}</p>
+                <p className="text-base text-ink-subtle mb-5">{institution}</p>
               ) : null}
 
               {/* Honors — plain text, comma-separated */}
               {frontmatter.honors && frontmatter.honors.length > 0 && (
-                <p className="text-sm text-slate-500 mb-5">
+                <p className="text-sm text-ink-subtle mb-5">
                   {frontmatter.honors.join(" · ")}
                 </p>
               )}
@@ -193,7 +178,7 @@ export default async function FacultyProfilePage({ params }: Props) {
               {/* Leadership roles */}
               {frontmatter.leadership && frontmatter.leadership.length > 0 && (
                 <div className="mb-7">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+                  <p className="text-xs font-bold uppercase tracking-widest text-ink-subtle mb-2">
                     Leadership
                   </p>
                   <ul className="space-y-1.5">
@@ -217,7 +202,7 @@ export default async function FacultyProfilePage({ params }: Props) {
                     <p
                       key={pos}
                       className={
-                        i === 0 ? "text-xl font-light text-slate-700" : "text-sm text-slate-500"
+                        i === 0 ? "text-xl font-light text-slate-700" : "text-sm text-ink-subtle"
                       }
                     >
                       {pos}
@@ -226,7 +211,7 @@ export default async function FacultyProfilePage({ params }: Props) {
                 </div>
               )}
 
-              {/* CTA links — primary uses deep-teal, secondary uses outline */}
+              {/* CTA links — primary uses teal-ink, secondary uses outline */}
               {frontmatter.links && frontmatter.links.length > 0 && (
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-2">
                   {frontmatter.links.map((link, i) => (
@@ -237,12 +222,13 @@ export default async function FacultyProfilePage({ params }: Props) {
                       rel="noopener noreferrer"
                       className={
                         i === 0
-                          ? "inline-flex justify-center items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold bg-[var(--teal-ink)] text-white hover:bg-teal-ink-hover transition-colors shadow-sm sm:w-auto"
-                          : "inline-flex justify-center items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium border border-slate-300 text-slate-600 hover:border-[var(--teal-ink)] hover:text-[var(--teal-ink)] transition-colors sm:w-auto"
+                          ? "inline-flex justify-center items-center gap-1.5 h-11 px-5 rounded-md text-sm font-semibold bg-teal-ink text-white hover:bg-teal-ink-hover motion-safe:transition-colors sm:w-auto"
+                          : "inline-flex justify-center items-center gap-1.5 h-11 px-5 rounded-md text-sm font-medium border border-slate-300 text-ink-muted hover:border-teal-ink hover:text-teal-ink motion-safe:transition-colors sm:w-auto"
                       }
                     >
                       {link.label}
                       <ExternalArrow />
+                      <span className="sr-only">(opens in new tab)</span>
                     </a>
                   ))}
                 </div>
@@ -274,33 +260,33 @@ export default async function FacultyProfilePage({ params }: Props) {
             {/* Biography */}
             {contentHtml && (
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[var(--deep-teal)] mb-6">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-teal-ink mb-6">
                   Biography
-                </p>
+                </h2>
                 {/*
                   Safe: contentHtml is produced at build time by marked.parse() from
-                  repository-committed MDX files — not user input. If this ever changes
+                  repository-committed MDX files, not user input. If this ever changes
                   to pull content at request time from a CMS or user-supplied source,
                   sanitize with DOMPurify before passing to dangerouslySetInnerHTML.
                 */}
                 <div
-                  className="prose prose-slate prose-base max-w-prose [&_p]:leading-relaxed [&_p]:mb-5 [&_a]:text-[var(--deep-teal)] [&_a:hover]:underline"
+                  className="prose prose-slate prose-base max-w-prose [&_p]:leading-relaxed [&_p]:mb-5 [&_a]:text-teal-ink [&_a]:underline [&_a]:underline-offset-2"
                   dangerouslySetInnerHTML={{ __html: contentHtml }}
                 />
               </div>
             )}
 
-            {/* Research Interests */}
+            {/* Research interests */}
             {frontmatter.researchInterests && frontmatter.researchInterests.length > 0 && (
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[var(--deep-teal)] mb-6">
-                  Research Interests
-                </p>
+                <h2 className="text-xs font-bold uppercase tracking-widest text-teal-ink mb-6">
+                  Research interests
+                </h2>
                 <div className="flex flex-wrap gap-2">
                   {frontmatter.researchInterests.map((interest) => (
                     <span
                       key={interest}
-                      className="px-3 py-1.5 rounded-full bg-teal-50 text-teal-900 text-sm leading-snug border border-teal-100"
+                      className="px-3 py-1.5 rounded-full bg-surface-tint text-ink text-sm leading-snug border border-slate-200"
                     >
                       {interest}
                     </span>

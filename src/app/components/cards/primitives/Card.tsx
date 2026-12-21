@@ -8,6 +8,11 @@ type BaseCardProps = {
   children: ReactNode;
 };
 
+// A card href is external when it is set and is not a site-relative path.
+export function isExternalHref(href: string | undefined): boolean {
+  return href !== undefined && !href.startsWith("/");
+}
+
 function CardRoot({
   as = "article",
   href,
@@ -48,6 +53,7 @@ function CardRoot({
         .join(" ")}
     >
       {children}
+      {href && external && <span className="sr-only">(opens in new tab)</span>}
     </Cmp>
   );
 }
