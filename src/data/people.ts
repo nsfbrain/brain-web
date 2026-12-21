@@ -310,6 +310,14 @@ export const people: Person[] = [
     affiliation: ["UMH"],
   },
   {
+    name: "Vicente Quiles Zamora",
+    tags: ["PhD Student (UMH), Brain-Machine Interface Systems Lab"],
+    src: "/people/students/vicente-quiles-zamora.jpg",
+    group: ["Student"],
+    affiliation: ["UMH"],
+    href: "https://bmi.edu.umh.es/portfolio-item/vicente-quiles/",
+  },
+  {
     name: "Diego E. Arias",
     tags: ["BME (ASU) Mentor: Dr. Christopher Buneo"],
     src: "/people/students/diego-e-arias.jpg",
@@ -609,6 +617,7 @@ export const people: Person[] = [
     src: "/people/students/mauricio-ramirez.png",
     group: ["Student"],
     affiliation: ["UH"],
+    slugOverride: "mauricio-ramirez-student",
   },
   {
     name: "Pavel Govyadinov",
@@ -1758,6 +1767,13 @@ export const people: Person[] = [
     name: "Stuart Long",
     tags: ["Faculty"],
     src: "/people/faculty/stuart-long.jpg",
+    group: ["Faculty"],
+    affiliation: ["UH"],
+  },
+  {
+    name: "Elham Morshedzadeh",
+    tags: ["Associate Professor", "Faculty"],
+    src: "/people/faculty/elham-morshedzadeh.jpg",
     group: ["Faculty"],
     affiliation: ["UH"],
   },
