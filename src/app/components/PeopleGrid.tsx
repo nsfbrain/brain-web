@@ -77,15 +77,15 @@ export default function PeopleGrid({ people, variant = 'student', profileSlugs, 
 
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 text-center">
-          <svg className="w-12 h-12 text-ink-subtle mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <svg aria-hidden="true" className="w-12 h-12 text-ink-subtle mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
           </svg>
           <p className="text-ink-subtle text-sm">No results found.</p>
           <button
             onClick={() => { setActiveFilter('all'); setQuery(''); }}
-            className="mt-3 text-sm text-teal-ink hover:underline"
+            className="mt-3 inline-flex min-h-11 items-center rounded-md px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
           >
-            Show all
+            Clear filters
           </button>
         </div>
       ) : (
