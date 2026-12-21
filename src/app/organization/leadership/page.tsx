@@ -27,14 +27,14 @@ export default function LeadershipPage() {
       <PageHeader
         eyebrow="Organization"
         title="Leadership"
-        description="Meet the directors, investigators, and staff leading the BRAIN Center across its partner institutions."
+        description="Meet the directors and co-investigators leading the BRAIN Center across its partner institutions."
       />
 
       <section className="py-12 md:py-16">
         <div className="shell space-y-12">
           <section>
             <h2 className="text-2xl font-semibold tracking-tight text-ink mb-8 lg:mb-10">
-              Center directors
+              Center and site directors
             </h2>
             <PersonGrid people={leadership} />
           </section>
