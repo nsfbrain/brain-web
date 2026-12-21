@@ -19,7 +19,7 @@ const MembershipSection: FC<MembershipSectionProps> = ({ tier, members }) => {
   return (
     <section className="space-y-4">
       <header>
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h2 className="text-2xl font-semibold tracking-tight text-ink">
           {meta.label}
         </h2>
         {meta.description && (

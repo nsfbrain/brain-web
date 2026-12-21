@@ -54,7 +54,7 @@ export default function IABPage() {
                 className="overflow-hidden rounded-xl border border-slate-200 bg-white flex flex-col md:flex-row"
               >
                 {/* Photo */}
-                <div className="relative w-full aspect-[2/3] md:aspect-auto md:w-48 md:shrink-0 md:self-stretch bg-stone-100">
+                <div className="relative w-full aspect-[2/3] md:aspect-auto md:w-48 md:shrink-0 md:self-stretch bg-slate-100">
                   <Image
                     src={member.imageSrc}
                     alt={member.name}
@@ -66,16 +66,16 @@ export default function IABPage() {
 
                 {/* Text */}
                 <div className="flex flex-col p-8">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--deep-teal)]">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-teal-ink">
                     {member.role}
                   </p>
-                  <h2 className="mt-1.5 text-2xl font-semibold text-slate-900">
+                  <h2 className="mt-1.5 text-2xl font-semibold text-ink">
                     {member.name}
                   </h2>
                   <p className="mt-1.5 text-sm text-slate-600 leading-snug">
                     {cleanTitle(member.title)}
                   </p>
-                  <div className="mt-8 text-[0.9375rem] leading-relaxed text-slate-500">
+                  <div className="mt-8 text-[0.9375rem] leading-relaxed text-ink-subtle">
                     {member.bio.split('\n\n').map((paragraph, idx) => (
                       <p key={idx} className={idx > 0 ? 'mt-4' : ''}>
                         {paragraph}

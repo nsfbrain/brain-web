@@ -17,7 +17,7 @@ const orderedTiers: MembershipTier[] = [
 
 export default function MembersPage() {
   return (
-    <div className="bg-slate-50">
+    <div className="bg-white">
       <PageHeader
         eyebrow="Organization"
         title="Industry members"

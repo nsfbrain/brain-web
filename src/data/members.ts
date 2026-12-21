@@ -203,22 +203,22 @@ export const tierMetadata: Record<
   { label: string; description?: string }
 > = {
   full: {
-    label: "Full Members",
+    label: "Full members",
     description:
       "Organizations providing full membership support and actively collaborating on center research projects.",
   },
   associate: {
-    label: "Associate Members",
+    label: "Associate members",
     description:
       "Partners with a focused engagement in specific projects or activities.",
   },
   "in-kind": {
-    label: "In-Kind Contributors",
+    label: "In-kind contributors",
     description:
       "Organizations contributing technology, data, or services in support of research activities.",
   },
   affiliate: {
-    label: "Affiliate Partners",
+    label: "Affiliate partners",
     description:
       "Governmental and regulatory bodies that collaborate with the center on policy and translational impact.",
   },

@@ -11,7 +11,6 @@ import {
 } from "@vnedyalk0v/react19-simple-maps";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 import { sites, Site } from "@/data/sites";
 import { isSvg } from "@/lib/image";
 
@@ -97,14 +96,13 @@ function SitesMap() {
 
   return (
     <section className="bg-[var(--midnight-blue)] py-16 md:py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[var(--midnight-blue)] via-[#0B2336] to-[var(--midnight-blue)] pointer-events-none" />
 
       <div className="shell relative z-10 mb-8 sm:mb-12">
         <div className="text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Our Global <span className="text-[var(--luminous-mint)]">Neuro-Network</span>
+            Our global <span className="text-[var(--luminous-mint)]">neuro-network</span>
           </h2>
-          <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+          <p className="text-white/80 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
             <span className="hidden sm:inline">Hover over</span><span className="sm:hidden">Tap</span> our collaborating universities to explore the BRAIN Center&apos;s worldwide ecosystem.
           </p>
         </div>
@@ -291,7 +289,7 @@ function SitesMap() {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[9px] uppercase tracking-wider font-bold text-[var(--luminous-mint)] mb-0.5">
+                    <p className="text-xs uppercase tracking-wider font-bold text-[var(--luminous-mint)] mb-0.5">
                       {hoveredSiteData.category}
                     </p>
                     <h3 className="text-white font-bold text-sm leading-tight">
@@ -300,17 +298,18 @@ function SitesMap() {
                   </div>
                 </div>
 
-                <p className="text-slate-300 text-[11px] mb-3 leading-relaxed border-t border-white/10 pt-2 line-clamp-3">
+                <p className="text-white/80 text-xs mb-3 leading-relaxed border-t border-white/10 pt-2 line-clamp-3">
                   {hoveredSiteData.description}
                 </p>
 
-                <Link
+                <a
                   href={hoveredSiteData.link}
-                  target="_blank"
-                  className="block w-full py-2 text-center rounded bg-[var(--teal-ink)] hover:bg-[var(--luminous-mint)] hover:text-[var(--midnight-blue)] text-white text-[10px] font-bold uppercase tracking-wide transition-all"
+                  target="_blank" rel="noopener noreferrer"
+                  aria-label={`Visit ${hoveredSiteData.name} website (opens in new tab)`}
+                  className="flex w-full h-11 items-center justify-center rounded-md bg-teal-ink hover:bg-[var(--luminous-mint)] hover:text-[var(--midnight-blue)] text-white text-sm font-semibold motion-safe:transition-colors"
                 >
-                  Visit Website
-                </Link>
+                  Visit website
+                </a>
               </div>
             </motion.div>
           )}
