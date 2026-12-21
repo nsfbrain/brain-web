@@ -29,15 +29,19 @@ const MembershipSection: FC<MembershipSectionProps> = ({ tier, members }) => {
         )}
       </header>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <div className="flex flex-wrap justify-center gap-6">
         {members.map((member) => (
-          <MemberLogoCard
+          <div
             key={member.id}
-            name={member.name}
-            logoSrc={member.logoSrc}
-            website={member.website}
-            alt={member.alt}
-          />
+            className="flex w-[calc((100%-1.5rem)/2)] sm:w-[calc((100%-3rem)/3)] md:w-[calc((100%-4.5rem)/4)] lg:w-[calc((100%-6rem)/5)]"
+          >
+            <MemberLogoCard
+              name={member.name}
+              logoSrc={member.logoSrc}
+              website={member.website}
+              alt={member.alt}
+            />
+          </div>
         ))}
       </div>
     </section>
