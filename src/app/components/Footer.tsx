@@ -77,7 +77,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="shell py-4 pb-24 md:pb-4 md:pr-24 flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between text-sm">
           <p className="text-white/60">© {new Date().getFullYear()} BRAIN Center. All rights reserved.</p>
-          <ul aria-label="Social media" className="flex items-center gap-4">
+          <ul aria-label="Social media" className="flex flex-wrap items-center gap-4">
             {socialLinks.map((socialLink) => (
               <li key={socialLink.label}>
                 <a
