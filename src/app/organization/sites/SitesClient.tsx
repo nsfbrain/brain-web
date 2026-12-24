@@ -72,8 +72,10 @@ function SitesMap() {
     Promise.all([load(geoUrl), load(usGeoUrl)])
       .then(([world, us]) => !cancelled && setTopology({ world, us }))
       .catch((err) => {
+        // Leaving the page aborts the requests on purpose. Only a real failure or the timeout is an error.
+        if (cancelled) return;
         console.error("Map Load Error:", err);
-        if (!cancelled) setTopology("error");
+        setTopology("error");
       })
       .finally(() => clearTimeout(timeout));
     return () => {
@@ -231,7 +233,7 @@ function SitesMap() {
   }, [activeId, closePopover]);
 
   return (
-    <section className="bg-[var(--midnight-blue)] py-16 md:py-24 relative overflow-x-clip">
+    <section id="map" className="bg-[var(--midnight-blue)] py-16 md:py-24 relative overflow-x-clip">
 
       <div className="shell relative z-10 mb-8 sm:mb-12">
         <div className="text-center">
