@@ -13,28 +13,21 @@ const iabMembers = [
   {
     role: "IAB Chair",
     name: "Stanley Chang",
-    title: "BRAIN I/U CRC IAB Chair, President and Chief Product Officer, Scialiva",
+    title: "President and Chief Product Officer, Scialiva",
     imageSrc: "/images/people/stanley-chang.jpg",
     bio: "Stanley brings a distinctive blend of biotechnology, high-tech, and legal expertise. As an executive, entrepreneur, investor, and co-founder in biotech and high-tech ventures, he managed business operations and P&L responsibilities while strategically integrating diverse disciplines while driving innovation. Stanley has hands-on experience in areas critical to the IUCRC-BRAIN mission, including diagnostic tests, AI-driven algorithms, encryption, and error correction systems. Additionally, his legal background as an attorney specializing in intellectual property and transactional matters positions him to navigate complex industry-academic collaborations.",
   },
   {
     role: "IAB Co-Chair",
     name: "Craig Mermel",
-    title: "BRAIN I/U CRC IAB Co-Chair, MD, PhD, President and Chief Product Officer, Precision Neuroscience",
+    credentials: "MD, PhD",
+    title: "President and Chief Product Officer, Precision Neuroscience",
     imageSrc: "/images/people/craig-mermel.png",
     bio: `"Everyone deserves an unrestricted life. Restoring freedom through brain-computer interfaces, AI, smart exoskeletons, and other neuroengineering innovations can help provide breakthrough treatments to people with neurological conditions. At the IUCRC BRAIN – a leading industry-university-government partnership – industry members collaborate with world class researchers at premier institutions worldwide to advance the state of the art in neurotechnology.
 
-A modest investment into BRAIN membership gives industry members the leverage and big returns that would not be possible otherwise. We get to work side by side with billion-dollar neurotech firms, interact with federal regulatory agencies, hire highly skilled students, have a say in selecting cutting edge projects, have the choice to commercialize novel devices and be a part of the neurotechnology revolution: Neuroengineered for What's is Next."`,
+A modest investment into BRAIN membership gives industry members the leverage and big returns that would not be possible otherwise. We get to work side by side with billion-dollar neurotech firms, interact with federal regulatory agencies, hire highly skilled students, have a say in selecting cutting edge projects, have the choice to commercialize novel devices and be a part of the neurotechnology revolution: Neuroengineered for What's Next."`,
   },
 ];
-
-// Strip the redundant IAB role prefix from the title field before display.
-// Prefixes follow the pattern "BRAIN I/U CRC IAB <Role>" plus optional credential
-// suffixes like ", MD, PhD", then a comma separating the actual job title.
-function cleanTitle(title: string): string {
-  const match = title.match(/^BRAIN I\/U CRC IAB [^,]+(?:,\s*(?:MD|PhD|MS|DO))*,\s*(.+)$/i);
-  return match ? match[1] : title;
-}
 
 export default function IABPage() {
   return (
@@ -71,9 +64,10 @@ export default function IABPage() {
                   </p>
                   <h2 className="mt-1.5 text-2xl font-semibold text-ink">
                     {member.name}
+                    {member.credentials && `, ${member.credentials}`}
                   </h2>
                   <p className="mt-1.5 text-sm text-slate-600 leading-snug">
-                    {cleanTitle(member.title)}
+                    {member.title}
                   </p>
                   <div className="mt-8 text-[0.9375rem] leading-relaxed text-ink-subtle">
                     {member.bio.split('\n\n').map((paragraph, idx) => (
