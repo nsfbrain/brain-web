@@ -28,7 +28,7 @@ export default function PersonCard({ name, role, university, src, href, ratio, t
         {src ? (
           <Image
             src={src}
-            alt={href ? "" : name}
+            alt=""
             fill
             preload={preload}
             sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"

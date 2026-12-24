@@ -10,13 +10,15 @@ type Props = {
   profileSlugs?: Set<string>;
   /** h3 when the grid sits under a section h2 (leadership). */
   titleAs?: 'h2' | 'h3';
+  /** Preload the first row of photos. Turn off for a grid that starts below the fold. */
+  preloadFirstRow?: boolean;
 };
 
 /** Cards in the widest first row (xl shows 5 across). Their photos are preloaded for LCP. */
 const FIRST_ROW = 5;
 
 /** The people card grid shared by PeopleGrid (filterable lists) and the leadership page. */
-export default function PeopleCardGrid({ people, ratio, profileSlugs, titleAs }: Props) {
+export default function PeopleCardGrid({ people, ratio, profileSlugs, titleAs, preloadFirstRow = true }: Props) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-5 gap-y-8">
       {people.map((person, index) => (
@@ -29,7 +31,7 @@ export default function PeopleCardGrid({ people, ratio, profileSlugs, titleAs }:
           href={personProfileHref(person, profileSlugs)}
           ratio={ratio}
           titleAs={titleAs}
-          preload={index < FIRST_ROW}
+          preload={preloadFirstRow && index < FIRST_ROW}
         />
       ))}
     </div>

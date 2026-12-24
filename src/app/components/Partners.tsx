@@ -68,7 +68,6 @@ function Logo({ site }: { site: Site }) {
             unoptimized={isSvg(site.logos.full)}
           />
         </div>
-        <span className="sr-only">(opens in new tab)</span>
       </Card>
     </li>
   );

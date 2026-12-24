@@ -155,9 +155,21 @@ function SitesMap() {
       closePopover();
     };
 
+    // The popover is placed once, in pixels. If the map changes size (rotating a phone,
+    // resizing the window, crossing the compact breakpoint) it would point at the wrong spot.
+    const container = containerRef.current;
+    const initialWidth = container?.offsetWidth;
+    const observer = container
+      ? new ResizeObserver(() => {
+          if (container.offsetWidth !== initialWidth) closePopover();
+        })
+      : null;
+    observer?.observe(container!);
+
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
     return () => {
+      observer?.disconnect();
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };

@@ -41,7 +41,7 @@ export default function LeadershipPage() {
           <h2 className="text-2xl font-semibold tracking-tight text-ink mb-8 lg:mb-10">
             Co-investigators
           </h2>
-          <PeopleCardGrid people={coInvestigators} ratio="3/4" profileSlugs={profileSlugs} titleAs="h3" />
+          <PeopleCardGrid people={coInvestigators} ratio="3/4" profileSlugs={profileSlugs} titleAs="h3" preloadFirstRow={false} />
         </section>
       </section>
     </div>
