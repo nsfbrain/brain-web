@@ -71,6 +71,14 @@ function validateFrontmatter(slug: string, data: Record<string, unknown>): Facul
   return data as FacultyFrontmatter;
 }
 
+const slugOf = (p: Person) => p.slugOverride ?? toSlug(p.name);
+
+/** Only the groups shown on the faculty and leadership pages get a profile page. Students and staff
+ *  cards never link to one, so a page for them would be published and listed in the sitemap with
+ *  nothing pointing at it. */
+const PROFILE_GROUPS: Person["group"] = ["Faculty", "Leadership", "Professor", "Associate Professor"];
+const hasProfilePage = (p: Person) => p.group.some((g) => PROFILE_GROUPS.includes(g));
+
 export function getAllFacultyProfileSlugs(): string[] {
   if (!fs.existsSync(CONTENT_DIR)) return [];
   const fileSlugs = fs
@@ -78,18 +86,14 @@ export function getAllFacultyProfileSlugs(): string[] {
     .filter((f) => f.endsWith(".mdx") || f.endsWith(".md"))
     .map((f) => f.replace(/\.(mdx|md)$/, ""));
 
-  // Only emit slugs that have a matching Person — keeps generateStaticParams honest
-  // and surfaces mismatches at build time rather than producing silent 404s.
-  return fileSlugs.filter((slug) =>
-    people.some((p) => (p.slugOverride ?? toSlug(p.name)) === slug)
-  );
+  // Only emit slugs that have a matching Faculty or Leadership person. Keeps generateStaticParams
+  // honest and surfaces mismatches at build time rather than producing silent 404s.
+  return fileSlugs.filter((slug) => people.some((p) => hasProfilePage(p) && slugOf(p) === slug));
 }
 
 export function getProfileBySlug(slug: string): FacultyProfile | null {
   // Find the person whose derived slug (or override) matches
-  const person = people.find(
-    (p) => (p.slugOverride ?? toSlug(p.name)) === slug
-  );
+  const person = people.find((p) => hasProfilePage(p) && slugOf(p) === slug);
   if (!person) return null;
 
   // Find the MDX file
