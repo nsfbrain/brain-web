@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Card from "./primitives/Card";
+import PersonInitials from "./PersonInitials";
 
 export interface PortraitCardProps {
   name: string;
@@ -22,7 +23,7 @@ export default function PortraitCard({
 }: PortraitCardProps) {
   return (
     <Card href={href} className="flex flex-col">
-      <Card.Media ratio="4/5" className={src ? "bg-white" : "bg-slate-100 flex items-center justify-center"}>
+      <Card.Media ratio="4/5" className="bg-slate-100">
         {src ? (
           <Image
             src={src}
@@ -32,9 +33,7 @@ export default function PortraitCard({
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw"
           />
         ) : (
-          <span className="text-slate-600 text-xs uppercase font-bold tracking-widest">
-            No Photo
-          </span>
+          <PersonInitials name={name} />
         )}
       </Card.Media>
       <Card.Body className="flex flex-col flex-1">

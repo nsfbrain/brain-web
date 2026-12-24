@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Partners from "@/app/components/Partners";
 import SitesClient from "./SitesClient";
 
 export const metadata: Metadata = {
@@ -9,5 +10,11 @@ export const metadata: Metadata = {
 };
 
 export default function SitesPage() {
-  return <SitesClient />;
+  return (
+    <>
+      <SitesClient />
+      {/* The map is not reachable by every user, so the same sites are listed here as plain links. */}
+      <Partners />
+    </>
+  );
 }

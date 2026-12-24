@@ -19,7 +19,7 @@ const partnershipRoles = [
     description:
       "Provides funding for research and insight for industrially relevant projects.",
     ringPatternClasses:
-      "border-dotted border-[var(--mint)] text-[var(--mint)]",
+      "border-dotted border-[var(--deep-teal)] text-[var(--deep-teal)]",
     iconPathData:
       "M6 20V4h12v16 M3 20h18 M9.5 8h1 M13.5 8h1 M9.5 12h1 M13.5 12h1 M10.5 20v-3h3v3",
   },
@@ -108,12 +108,12 @@ export default function IucrcPartnershipDiagram() {
             strokeWidth="3"
             strokeDasharray="0.01 7.99"
             strokeLinecap="round"
-            className="text-[var(--mint)]"
+            className="text-[var(--deep-teal)]"
           />
 
           <path
             fill="currentColor"
-            className="text-[var(--mint)]"
+            className="text-[var(--deep-teal)]"
             d="M160 135 L164.41 145.93 L176.17 146.75 L167.13 154.32 L169.99 165.75 L160 159.5 L150.01 165.75 L152.87 154.32 L143.83 146.75 L155.59 145.93 Z"
           />
 
@@ -145,7 +145,7 @@ export default function IucrcPartnershipDiagram() {
             x="160"
             y="190"
             textAnchor="middle"
-            className="fill-current font-sans text-[1.0625rem] font-semibold text-[var(--mint)]"
+            className="fill-current font-sans text-[1.0625rem] font-semibold text-[var(--deep-teal)]"
           >
             IUCRC
           </text>
@@ -159,7 +159,7 @@ export default function IucrcPartnershipDiagram() {
 
       <div className="mt-10">
         <div className="relative pt-8">
-          <p className="absolute left-1/4 top-0 flex items-center gap-2 whitespace-nowrap text-base font-semibold text-[var(--mint)]">
+          <p className="absolute left-1/4 top-0 flex items-center gap-2 whitespace-nowrap text-base font-semibold text-[var(--deep-teal)]">
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
@@ -174,7 +174,7 @@ export default function IucrcPartnershipDiagram() {
           <div aria-hidden="true" className="relative h-5">
             <div className="absolute left-0 top-1/2 w-1/4 -translate-y-1/2 border-t-2 border-dashed border-white/50 forced-colors:border-[CanvasText]" />
             <div className="absolute right-0 top-1/2 w-1/2 -translate-y-1/2 border-t-2 border-dashed border-white/50 forced-colors:border-[CanvasText]" />
-            <div className="absolute left-1/4 top-1/2 h-5 w-1/4 -translate-y-1/2 rounded-md bg-[var(--mint)] forced-colors:bg-[CanvasText]" />
+            <div className="absolute left-1/4 top-1/2 h-5 w-1/4 -translate-y-1/2 rounded-md bg-[var(--deep-teal)] forced-colors:bg-[CanvasText]" />
             <div className="absolute left-0 top-1/2 size-4 -translate-y-1/2 rounded-full bg-white forced-colors:bg-[CanvasText]" />
             <div className="absolute right-0 top-1/2 size-4 -translate-y-1/2 rounded-full bg-white forced-colors:bg-[CanvasText]" />
           </div>
@@ -184,7 +184,7 @@ export default function IucrcPartnershipDiagram() {
           <p className="text-[0.9375rem] font-medium text-white/80">
             Early stage research
           </p>
-          <p className="order-last col-span-2 text-base font-semibold text-[var(--mint)] md:order-none md:col-span-1 md:text-center">
+          <p className="order-last col-span-2 text-base font-semibold text-[var(--deep-teal)] md:order-none md:col-span-1 md:text-center">
             Technology readiness
           </p>
           <p className="text-right text-[0.9375rem] font-medium text-white/80">

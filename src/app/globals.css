@@ -25,7 +25,6 @@
      aliases kept while call sites migrate, then deleted. */
   --navy: #02111B;            /* deeper, cleaner navy. Ink and dark surfaces */
   --teal: #00A79D;            /* bright saturated teal. For fills paired with dark text, large icons/graphics, and any use on --navy backgrounds. Only ~3:1 on white/light-slate, so do not pair with white text or use as small text/icon color on light surfaces */
-  --mint: #5EEAD4;            /* vivid mint accent. Dark backgrounds only, pairs with dark text */
   --ink: var(--navy);         /* headings and body text on light surfaces */
   --ink-muted: #334155;       /* slate-700, secondary body copy */
   --ink-subtle: #475569;      /* slate-600, captions and meta. The floor for text on white */
@@ -33,7 +32,6 @@
 
   --midnight-blue: var(--navy);
   --deep-teal: var(--teal);
-  --luminous-mint: var(--mint);
   --light-slate: var(--surface-tint);
 
   --teal-ink: #00756E;        /* same hue, darkened (5.57:1 on white, 5.14:1 on light-slate). Use for teal text, links, eyebrows, and as a CTA fill with white text on light surfaces */
@@ -53,7 +51,6 @@
   --foreground: var(--midnight-blue); /* main text dark navy for contrast */
 
   --accent-primary: var(--deep-teal);
-  --accent-secondary: var(--luminous-mint);
 }
 
 /* 40rem is Tailwind's sm, where the logo in Header.tsx steps up to 52px. Keeping the step here, not at the
@@ -76,7 +73,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent-primary: var(--accent-primary);
-  --color-accent-secondary: var(--accent-secondary);
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-serif: var(--font-merriweather), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -135,11 +131,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  letter-spacing: 0.01em; /* subtle authority */
 }
 
 /* Tighter headings, relaxed body for readability */

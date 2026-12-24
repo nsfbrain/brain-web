@@ -33,13 +33,13 @@ export default function Partners() {
               <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-600 mb-6">
                 {label}
               </h3>
-              <div className={LAYOUT}>
+              <ul role="list" className={LAYOUT}>
                 {sites
                   .filter((site) => site.category === category)
                   .map((site) => (
                     <Logo key={site.id} site={site} />
                   ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
@@ -50,24 +50,25 @@ export default function Partners() {
 
 function Logo({ site }: { site: Site }) {
   return (
-    <Card
-      href={site.link}
-      external
-      className="flex w-[calc(50%-0.75rem)] items-center justify-center p-4 sm:w-56"
-    >
-      {/* The Card primitive guarantees the white background: partner marks always sit on white, never
-          a teal or navy panel. Hover feedback lives on the tile, not the image. */}
-      <div className="relative h-24 w-full">
-        <Image
-          src={site.logos.full}
-          alt={site.name}
-          fill
-          className="object-contain"
-          sizes="224px"
-          unoptimized={isSvg(site.logos.full)}
-        />
-      </div>
-      <span className="sr-only">(opens in new tab)</span>
-    </Card>
+    <li className="w-[calc(50%-0.75rem)] sm:w-56">
+      <Card
+        href={site.link}
+        external
+        className="flex h-full w-full items-center justify-center p-4"
+      >
+        {/* The Card primitive guarantees the white background: partner marks always sit on white, never
+            a teal or navy panel. Hover feedback lives on the tile, not the image. */}
+        <div className="relative h-24 w-full">
+          <Image
+            src={site.logos.full}
+            alt={site.name}
+            fill
+            className="object-contain"
+            sizes="224px"
+            unoptimized={isSvg(site.logos.full)}
+          />
+        </div>
+      </Card>
+    </li>
   );
 }

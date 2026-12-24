@@ -17,7 +17,8 @@ export type PersonGroup = "Leadership" | "Faculty" | "Staff" | "Student" | "Asso
 export type Person = {
   name: string;
   tags: string[];
-  src: string;
+  /** Headshot path. Leave out when there is no photo (cards show initials). */
+  src?: string;
   group: PersonGroup[];
   affiliation: Institution[];
   href?: string;
@@ -27,14 +28,14 @@ export type Person = {
 export const people: Person[] = [
   {
     name: "Jose Luis Contreras-Vidal",
-    tags: ["Center Director & Site Director"],
+    tags: ["Center Director and Site Director"],
     src: "/people/faculty/pepe.png",
     group: ["Faculty", "Leadership"],
     affiliation: ["UH"],
   },
   {
     name: "Marco Santello",
-    tags: ["Center Co-Director & ASU Founder"],
+    tags: ["Center Co-Director and ASU Founder"],
     src: "/people/faculty/marco-santello.jpeg",
     group: ["Faculty", "Leadership"],
     affiliation: ["ASU"],
@@ -182,7 +183,6 @@ export const people: Person[] = [
   {
     name: "Vanina Nguemmsop",
     tags: ["Office Assistant"],
-    src: "",
     group: ["Staff"],
     affiliation: ["UH"],
   },
@@ -308,6 +308,14 @@ export const people: Person[] = [
     src: "/people/students/carlos-garcia.png",
     group: ["Student"],
     affiliation: ["UMH"],
+  },
+  {
+    name: "Vicente Quiles Zamora",
+    tags: ["PhD Student (UMH), Brain-Machine Interface Systems Lab"],
+    src: "/people/students/vicente-quiles-zamora.jpg",
+    group: ["Student"],
+    affiliation: ["UMH"],
+    href: "https://bmi.umh.es/portfolio-item/vicente-quiles/",
   },
   {
     name: "Diego E. Arias",
@@ -609,6 +617,7 @@ export const people: Person[] = [
     src: "/people/students/mauricio-ramirez.png",
     group: ["Student"],
     affiliation: ["UH"],
+    slugOverride: "mauricio-ramirez-student",
   },
   {
     name: "Pavel Govyadinov",
@@ -655,28 +664,24 @@ export const people: Person[] = [
   {
     name: "Bikram Koirala",
     tags: ["ME (UH) Mentor: Prof. Weihang Zhu"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Tres Bodet",
     tags: ["PSY (UH)"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Ruijiao Sun",
     tags: ["ECE (UH) Mentor: Dr. David Mayerich"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Kyoseung Sim",
     tags: ["UH"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
@@ -718,7 +723,6 @@ export const people: Person[] = [
   {
     name: "Tian Tong",
     tags: ["ECE (UH) Mentor: Dr. Jiming Bao"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
@@ -732,28 +736,24 @@ export const people: Person[] = [
   {
     name: "Subhalakshmi Chandrasekaran",
     tags: ["HHP (UH) Mentor: Dr. Charles Layne"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Dhaivat Solanki",
     tags: ["MSE (UH) Mentor: Dr. Francisco Robles"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Anirudht Arunkumar, F'18",
     tags: ["Now @ Hyperfine, BME (UH)"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Juan Pablo Robayo",
     tags: ["ASU"],
-    src: "",
     group: ["Student"],
     affiliation: ["ASU"],
   },
@@ -809,28 +809,24 @@ export const people: Person[] = [
   {
     name: "Nathaly Andrea Castaneda Quintero",
     tags: ["ME (UH) Mentor: Dr. Francisco Robles"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Eric Todd",
     tags: ["ECE (UH) Mentor: Dr. Jose Contreras-Vidal"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Rubiano Alejandro",
     tags: ["BME (UH) Mentor: Dr. Jose Contreras-Vidal"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Genevieve Johnson",
     tags: ["ECE (UH) Mentor: Dr. Jose Contreras-Vidal"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
@@ -879,21 +875,18 @@ export const people: Person[] = [
   {
     name: "Haoran Zhao",
     tags: ["ECE (UH) Mentor: Dr. Aaron Becker"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Bradford Day",
     tags: ["UH"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Ryan Thackston",
     tags: ["ECE (UH) Mentor: Dr. Jose Contreras-Vidal"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
@@ -942,21 +935,18 @@ export const people: Person[] = [
   {
     name: "Mohammad Sultan",
     tags: ["ECE (UH) Mentor: Dr. Aaron Becker"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
-    name: "Leila Saadatifard. PhD (S'19)",
+    name: "Leila Saadatifard, PhD (S'19)",
     tags: ["Now @ GE Aviation, ECE (UH)"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Muhammad Hussain",
     tags: ["ME (UH) Mentor: Prof. Weihang Zhu"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
@@ -1012,14 +1002,12 @@ export const people: Person[] = [
   {
     name: "Javier Garcia",
     tags: ["ECE (UH) Mentor: Dr. Aaron Becker"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
   {
     name: "Daniel Mesa",
     tags: ["UH"],
-    src: "",
     group: ["Student"],
     affiliation: ["UH"],
   },
@@ -1051,13 +1039,6 @@ export const people: Person[] = [
     src: "/people/faculty/alba-roldn-romero.png",
     group: ["Faculty"],
     affiliation: ["UMH"],
-  },
-  {
-    name: "Simone Fani",
-    tags: ["Associate Professor", "Faculty"],
-    src: "/people/faculty/simone-fani.jpg",
-    group: ["Faculty"],
-    affiliation: ["ASU"],
   },
   {
     name: "Adam Thrasher",
@@ -1762,6 +1743,13 @@ export const people: Person[] = [
     affiliation: ["UH"],
   },
   {
+    name: "Elham Morshedzadeh",
+    tags: ["Associate Professor", "Faculty"],
+    src: "/people/faculty/elham-morshedzadeh.jpg",
+    group: ["Faculty"],
+    affiliation: ["UH"],
+  },
+  {
     name: "Levi Wood",
     tags: ["Associate Professor", "Faculty"],
     src: "/people/faculty/levi-wood.jpg",
@@ -1878,58 +1866,44 @@ export const people: Person[] = [
   {
     name: "Carlos Albaladejo Garcia",
     tags: [],
-    src: "",
     group: [],
     affiliation: ["UMH"],
   },
   {
     name: "Fernando Garcia Aguilar",
     tags: [],
-    src: "",
     group: [],
     affiliation: ["UMH"],
   },
   {
     name: "Juan Arturo Ballester Ferrer",
     tags: [],
-    src: "",
     group: [],
     affiliation: ["UMH"],
   },
   {
     name: "Laura Carbonell Hernandez",
     tags: [],
-    src: "",
     group: [],
     affiliation: ["UMH"],
   },
   {
     name: "Laura Ferrero Montes",
     tags: [],
-    src: "",
     group: [],
     affiliation: ["UMH"],
   },
   {
     name: "Pablo Asencio Vicedo",
     tags: [],
-    src: "",
     group: [],
     affiliation: ["UMH"],
   },
 
   // Added from WordPress backup - University of Houston
   {
-    name: "Jenny Fula Torrijos",
-    tags: [],
-    src: "",
-    group: [],
-    affiliation: ["UH"],
-  },
-  {
     name: "Maria Alvarado",
     tags: [],
-    src: "",
     group: [],
     affiliation: ["UH"],
   },
@@ -1938,7 +1912,6 @@ export const people: Person[] = [
   {
     name: "Mauricio Adolfo Ramirez Moreno",
     tags: [],
-    src: "",
     group: [],
     affiliation: ["TEC"],
   },
@@ -1947,7 +1920,6 @@ export const people: Person[] = [
   {
     name: "Sridhar Madala",
     tags: [],
-    src: "",
     group: [],
     affiliation: ["ASU"],
   },

@@ -6,7 +6,7 @@ import { people } from "@/data/people";
 export const metadata: Metadata = {
   title: "Students",
   description:
-    "Meet the students driving innovation and conducting research at the BRAIN Center.",
+    "Browse BRAIN Center student researchers by name or partner institution.",
   alternates: { canonical: "/organization/students" },
 };
 

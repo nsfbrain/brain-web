@@ -1,45 +1,10 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { type Institution, INSTITUTION_NAMES } from '@/data/people';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { type Institution } from '@/data/people';
+import InstitutionFilter from './InstitutionFilter';
 import PublicationCard from './cards/PublicationCard';
 import { type Publication } from '@/data/publications';
-
-const INSTITUTION_ORDER: Institution[] = ['UH', 'ASU', 'GT', 'WVU', 'UMBC', 'UMH', 'TEC', 'UAB', 'NEU'];
-
-const CHIP_CLASSES =
-  'inline-flex h-11 items-center gap-2 rounded-full px-4 text-[0.9375rem] font-medium motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2';
-
-function FilterChip({
-  active,
-  count,
-  title,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  count: number;
-  title?: string;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      aria-pressed={active}
-      title={title}
-      className={`${CHIP_CLASSES} ${
-        active ? 'bg-navy text-white' : 'bg-slate-100 text-ink-subtle hover:bg-slate-200'
-      }`}
-    >
-      {children}
-      <span aria-hidden="true" className={`text-xs font-normal ${active ? 'text-white/90' : 'text-ink-subtle'}`}>
-        {count}
-      </span>
-      <span className="sr-only">({count} results)</span>
-    </button>
-  );
-}
 
 export default function FilteredPublicationList({ publications }: { publications: Publication[] }) {
   const [activeFilter, setActiveFilter] = useState<'all' | Institution>('all');
@@ -68,8 +33,6 @@ export default function FilteredPublicationList({ publications }: { publications
     {}
   );
 
-  const activeInstitutions = INSTITUTION_ORDER.filter((id) => countByInstitution[id]);
-
   const filtered = (
     activeFilter === 'all'
       ? publications
@@ -83,39 +46,13 @@ export default function FilteredPublicationList({ publications }: { publications
 
   return (
     <div>
-      {/* Filter chips */}
-      <div
-        ref={chipGroupRef}
-        role="group"
-        aria-label="Filter by institution"
-        className="flex flex-wrap gap-2 pb-6 mb-6 border-b border-slate-200"
-      >
-        <FilterChip
-          active={activeFilter === 'all'}
-          count={publications.length}
-          onClick={() => setActiveFilter('all')}
-        >
-          <svg className="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 16 16">
-            <rect x="1" y="1" width="6" height="6" rx="1" />
-            <rect x="9" y="1" width="6" height="6" rx="1" />
-            <rect x="1" y="9" width="6" height="6" rx="1" />
-            <rect x="9" y="9" width="6" height="6" rx="1" />
-          </svg>
-          All
-        </FilterChip>
-
-        {activeInstitutions.map((id) => (
-          <FilterChip
-            key={id}
-            active={activeFilter === id}
-            count={countByInstitution[id] ?? 0}
-            title={INSTITUTION_NAMES[id]}
-            onClick={() => setActiveFilter(id)}
-          >
-            {id}
-          </FilterChip>
-        ))}
-      </div>
+      <InstitutionFilter
+        active={activeFilter}
+        onChange={setActiveFilter}
+        total={publications.length}
+        countByInstitution={countByInstitution}
+        groupRef={chipGroupRef}
+      />
 
       {/* Live region for screen readers */}
       <div aria-live="polite" aria-atomic="true" className="sr-only">
@@ -128,8 +65,12 @@ export default function FilteredPublicationList({ publications }: { publications
         <div className="flex flex-wrap items-center gap-2 py-8">
           <p className="text-sm text-ink-subtle">No publications match this filter.</p>
           <button
-            onClick={() => setActiveFilter('all')}
-            className="inline-flex h-11 items-center rounded-md px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
+            onClick={() => {
+              setActiveFilter('all');
+              // This button unmounts when the list refills, so hand focus to the first chip (All).
+              chipGroupRef.current?.querySelector('button')?.focus();
+            }}
+            className="inline-flex h-11 items-center rounded-full px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
           >
             Show all
           </button>

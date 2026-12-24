@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getProfileBySlug, getAllFacultyProfileSlugs, type FacultyFrontmatter } from "@/lib/faculty-profile";
 import { INSTITUTION_NAMES } from "@/data/people";
+import PersonInitials from "@/app/components/cards/PersonInitials";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,10 +15,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const profile = getProfileBySlug(slug);
-  if (!profile) return {};
+  if (!profile) return { title: "Page not found" };
+  const { person, frontmatter } = profile;
+  const role = frontmatter.title ?? frontmatter.positions?.[0];
+  const institution = person.affiliation[0] ? INSTITUTION_NAMES[person.affiliation[0]] : undefined;
+  const summary = [role, institution].filter(Boolean).join(", ");
   return {
-    title: profile.person.name,
-    description: profile.frontmatter.title ?? profile.frontmatter.positions?.[0],
+    title: person.name,
+    description: summary ? `${summary}. Faculty profile at the NSF BRAIN Center.` : "Faculty profile at the NSF BRAIN Center.",
+    alternates: { canonical: `/organization/faculty/${slug}` },
   };
 }
 
@@ -38,20 +44,18 @@ function ExternalArrow() {
   );
 }
 
-// Contact info block — rendered below portrait on desktop, after CTAs on mobile
+// Contact info block, rendered in the card under the hero band
 function ContactBlock({ contact }: { contact: FacultyFrontmatter["contact"] }) {
   if (!contact) return null;
   return (
-    <dl className="space-y-4 text-sm">
+    <dl className="space-y-3 text-sm">
       {contact.email && (
         <div>
-          <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">
-            Email
-          </dt>
+          <dt className="font-semibold text-ink-muted">Email</dt>
           <dd>
             <a
               href={`mailto:${contact.email}`}
-              className="text-[var(--deep-teal)] hover:underline break-all"
+              className="inline-flex min-h-11 items-center text-teal-ink underline underline-offset-2 break-all"
             >
               {contact.email}
             </a>
@@ -60,23 +64,32 @@ function ContactBlock({ contact }: { contact: FacultyFrontmatter["contact"] }) {
       )}
       {contact.office && (
         <div>
-          <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">
-            Office
-          </dt>
-          <dd className="text-slate-600 leading-relaxed">{contact.office}</dd>
-        </div>
-      )}
-      {contact.phone && (
-        <div>
-          <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">
-            Phone
-          </dt>
-          <dd className="text-slate-600">{contact.phone}</dd>
+          <dt className="font-semibold text-ink-muted">Office</dt>
+          <dd className="text-ink-subtle leading-relaxed">{contact.office}</dd>
         </div>
       )}
     </dl>
   );
 }
+
+// Label above a plain list in the navy band (honors, leadership)
+function BandList({ label, items }: { label: string; items: string[] }) {
+  return (
+    <div>
+      <h2 className="text-xs font-bold uppercase tracking-widest text-[var(--deep-teal)] mb-2">{label}</h2>
+      <ul role="list" className="space-y-1.5">
+        {items.map((item) => (
+          <li key={item} className="text-[0.9375rem] leading-snug text-white">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const ctaBase =
+  "inline-flex justify-center items-center gap-1.5 h-11 px-5 rounded-full text-[0.9375rem] font-semibold motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy";
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
@@ -88,147 +101,96 @@ export default async function FacultyProfilePage({ params }: Props) {
   const { person, frontmatter, contentHtml } = profile;
   const institutionKey = person.affiliation[0];
   const institution = institutionKey ? INSTITUTION_NAMES[institutionKey] : null;
+  const hasContact = Boolean(frontmatter.contact?.email || frontmatter.contact?.office);
+  const interests = frontmatter.researchInterests ?? [];
+  const hasCard = hasContact || interests.length > 0;
 
   return (
     <div className="bg-white">
 
-      {/* ── Hero band ────────────────────────────────────────────────────── */}
-      {/*
-        Gradient: light-slate (#E6FAF8) fading to white — same cool teal tint
-        used for PageHeader. Feels alive without being loud.
-      */}
-      <section
-        className="border-b border-slate-200"
-        style={{ background: "linear-gradient(160deg, var(--light-slate) 0%, #ffffff 65%)" }}
-      >
-        <div className="shell py-12 md:py-16">
+      {/* ── Navy summary band ────────────────────────────────────────────── */}
+      <section className="bg-navy text-white">
+        <div className="shell pt-6 pb-9 md:pt-8 md:pb-14">
 
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-8">
+          <nav aria-label="Breadcrumb" className="mb-5 md:mb-7">
             <ol className="flex items-center gap-1.5 text-sm">
               <li>
                 <Link
                   href="/organization/faculty"
-                  className="text-[var(--deep-teal)] hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center text-[var(--deep-teal)] hover:underline motion-safe:transition-colors"
                 >
                   Faculty
                 </Link>
               </li>
               <li aria-hidden="true" className="text-slate-300">›</li>
               <li>
-                <span className="text-slate-700">{person.name}</span>
+                <span aria-current="page" className="text-slate-300">{person.name}</span>
               </li>
             </ol>
           </nav>
 
-          <div className="flex flex-col md:flex-row gap-10 md:gap-14 items-start">
+          {/* Phone: photo beside the name, rest below. lg: photo column on the left, text column on the right. */}
+          <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-4 lg:grid-cols-[16rem_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-12 lg:gap-y-0">
 
-            {/* ── Portrait column ─────────────────────────────────────── */}
-            <div className="w-full md:w-auto flex-shrink-0 flex flex-col items-center md:items-start gap-6">
-
-              {/* Photo */}
-              <div className="relative">
-                <div className="relative w-56 h-72 rounded-xl overflow-hidden bg-slate-100 ring-1 ring-slate-200">
-                  {person.src ? (
-                    <Image
-                      src={person.src}
-                      alt={person.name}
-                      fill
-                      sizes="224px"
-                      className="object-cover object-top"
-                      priority
-                    />
-                  ) : (
-                    <div className="flex items-center justify-center w-full h-full bg-slate-200">
-                      <svg
-                        className="w-20 h-20 text-slate-300"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
-                      </svg>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Contact — desktop only (below portrait) */}
-              <div className="hidden md:block w-56 pt-1">
-                <ContactBlock contact={frontmatter.contact} />
-              </div>
+            {/* Photo */}
+            <div className="relative col-start-1 row-start-1 aspect-[3/4] w-full self-start overflow-hidden rounded-xl bg-slate-100 lg:row-span-3">
+              {person.src ? (
+                <Image
+                  src={person.src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 256px, 88px"
+                  className="object-cover object-top"
+                  preload
+                />
+              ) : (
+                <PersonInitials name={person.name} />
+              )}
             </div>
 
-            {/* ── Name + credentials + CTAs ───────────────────────────── */}
-            <div className="flex-1 min-w-0 w-full">
+            {/* Name */}
+            <h1 className="col-start-2 row-start-1 min-w-0 text-[1.75rem] font-semibold leading-tight tracking-tight text-white sm:text-[2.5rem] lg:text-[2.75rem]">
+              {person.name}
+            </h1>
 
-              {/* Name */}
-              <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--midnight-blue)] leading-tight mb-3">
-                {person.name}
-              </h1>
-
-              {/* Primary title */}
+            {/* Title and department */}
+            <div className="col-span-2 row-start-2 lg:col-span-1 lg:col-start-2 lg:mt-1">
               {frontmatter.title && (
-                <p className="text-lg font-medium text-slate-700 leading-snug mb-1">
+                <p className="text-base font-medium leading-snug text-slate-200 md:text-lg">
                   {frontmatter.title}
                 </p>
               )}
-
-              {/* Department */}
               {frontmatter.department ? (
-                <p className="text-base text-slate-500 mb-5">
-                  {frontmatter.department}
-                </p>
+                <p className="mt-1 text-[0.9375rem] text-slate-300 md:text-base">{frontmatter.department}</p>
               ) : institution ? (
-                <p className="text-base text-slate-500 mb-5">{institution}</p>
+                <p className="mt-1 text-[0.9375rem] text-slate-300 md:text-base">{institution}</p>
               ) : null}
-
-              {/* Honors — plain text, comma-separated */}
-              {frontmatter.honors && frontmatter.honors.length > 0 && (
-                <p className="text-sm text-slate-500 mb-5">
-                  {frontmatter.honors.join(" · ")}
-                </p>
-              )}
-
-              {/* Leadership roles */}
-              {frontmatter.leadership && frontmatter.leadership.length > 0 && (
-                <div className="mb-7">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
-                    Leadership
-                  </p>
-                  <ul className="space-y-1.5">
-                    {frontmatter.leadership.map((role) => (
-                      <li key={role} className="flex items-start gap-2 text-sm text-slate-700">
-                        <span
-                          className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[var(--deep-teal)] flex-shrink-0"
-                          aria-hidden="true"
-                        />
-                        {role}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
 
               {/* Fallback: legacy flat positions */}
               {!frontmatter.title && frontmatter.positions && frontmatter.positions.length > 0 && (
-                <div className="mb-7 space-y-1.5">
+                <div className="space-y-1.5">
                   {frontmatter.positions.map((pos, i) => (
-                    <p
-                      key={pos}
-                      className={
-                        i === 0 ? "text-xl font-light text-slate-700" : "text-sm text-slate-500"
-                      }
-                    >
+                    <p key={pos} className={i === 0 ? "text-lg text-slate-200" : "text-[0.9375rem] text-slate-300"}>
                       {pos}
                     </p>
                   ))}
                 </div>
               )}
+            </div>
 
-              {/* CTA links — primary uses deep-teal, secondary uses outline */}
+            {/* Honors, leadership, links */}
+            <div className="col-span-2 row-start-3 mt-2 space-y-6 lg:col-span-1 lg:col-start-2 lg:mt-6">
+              {frontmatter.honors && frontmatter.honors.length > 0 && (
+                <BandList label="Honors" items={frontmatter.honors} />
+              )}
+              {frontmatter.leadership && frontmatter.leadership.length > 0 && (
+                <BandList label="Leadership" items={frontmatter.leadership} />
+              )}
+
+              {/* CTA links: first is teal ink with white text, the rest are outlined */}
               {frontmatter.links && frontmatter.links.length > 0 && (
-                <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-2">
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                   {frontmatter.links.map((link, i) => (
                     <a
                       key={`${link.href}-${i}`}
@@ -237,21 +199,17 @@ export default async function FacultyProfilePage({ params }: Props) {
                       rel="noopener noreferrer"
                       className={
                         i === 0
-                          ? "inline-flex justify-center items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold bg-[var(--teal-ink)] text-white hover:bg-teal-ink-hover transition-colors shadow-sm sm:w-auto"
-                          : "inline-flex justify-center items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium border border-slate-300 text-slate-600 hover:border-[var(--teal-ink)] hover:text-[var(--teal-ink)] transition-colors sm:w-auto"
+                          ? `${ctaBase} border border-transparent bg-teal-ink text-white hover:bg-teal-ink-hover`
+                          : `${ctaBase} border border-white/50 text-white hover:bg-white/10`
                       }
                     >
                       {link.label}
                       <ExternalArrow />
+                      <span className="sr-only">(opens in new tab)</span>
                     </a>
                   ))}
                 </div>
               )}
-
-              {/* Contact — mobile only (after CTAs) */}
-              <div className="md:hidden mt-8">
-                <ContactBlock contact={frontmatter.contact} />
-              </div>
             </div>
           </div>
         </div>
@@ -259,56 +217,57 @@ export default async function FacultyProfilePage({ params }: Props) {
 
       {/* ── Content body ─────────────────────────────────────────────────── */}
       <section className="py-12 md:py-16">
-        <div className="shell">
-          {/*
-            Three-column grid mirrors the hero layout:
-              col-1 = spacer (matches portrait width)
-              col-2 = biography prose
-              col-3 = research interests sidebar
-          */}
-          <div className="grid grid-cols-1 lg:grid-cols-[14rem_2fr_1fr] gap-x-16 gap-y-14">
-
-            {/* Spacer — desktop only, aligns content under portrait */}
-            <div className="hidden lg:block" />
-
-            {/* Biography */}
-            {contentHtml && (
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[var(--deep-teal)] mb-6">
-                  Biography
-                </p>
-                {/*
-                  Safe: contentHtml is produced at build time by marked.parse() from
-                  repository-committed MDX files — not user input. If this ever changes
-                  to pull content at request time from a CMS or user-supplied source,
-                  sanitize with DOMPurify before passing to dangerouslySetInnerHTML.
-                */}
-                <div
-                  className="prose prose-slate prose-base max-w-prose [&_p]:leading-relaxed [&_p]:mb-5 [&_a]:text-[var(--deep-teal)] [&_a:hover]:underline"
-                  dangerouslySetInnerHTML={{ __html: contentHtml }}
-                />
-              </div>
-            )}
-
-            {/* Research Interests */}
-            {frontmatter.researchInterests && frontmatter.researchInterests.length > 0 && (
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[var(--deep-teal)] mb-6">
-                  Research Interests
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {frontmatter.researchInterests.map((interest) => (
-                    <span
-                      key={interest}
-                      className="px-3 py-1.5 rounded-full bg-teal-50 text-teal-900 text-sm leading-snug border border-teal-100"
-                    >
-                      {interest}
-                    </span>
-                  ))}
-                </div>
-              </div>
+        <div
+          className={`shell grid grid-cols-1 gap-12 ${hasCard ? "lg:grid-cols-[16rem_minmax(0,1fr)]" : ""}`}
+        >
+          {/* Biography (after the card on lg, before it on phones) */}
+          <div className={`min-w-0 lg:col-start-2 lg:row-start-1 ${hasCard ? "lg:pt-[calc(1.25rem+1px)]" : ""}`}>
+            <h2 className="text-2xl font-semibold text-ink mb-6">Biography</h2>
+            {contentHtml ? (
+              /*
+                Safe: contentHtml is produced at build time by marked.parse() from
+                repository-committed MDX files, not user input. If this ever changes
+                to pull content at request time from a CMS or user-supplied source,
+                sanitize with DOMPurify before passing to dangerouslySetInnerHTML.
+              */
+              <div
+                className="max-w-prose [&_p]:leading-relaxed [&_p]:mb-5 [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_a]:text-teal-ink [&_a]:underline [&_a]:underline-offset-2"
+                dangerouslySetInnerHTML={{ __html: contentHtml }}
+              />
+            ) : (
+              <p className="max-w-prose text-ink-subtle">
+                No biography has been added for this profile yet.
+              </p>
             )}
           </div>
+
+          {/* Contact and research interests card */}
+          {hasCard && (
+            <aside className="min-w-0 self-start rounded-xl border border-slate-200 bg-white p-5 space-y-6 lg:col-start-1 lg:row-start-1">
+              {hasContact && (
+                <div>
+                  <h2 className="text-2xl font-semibold text-ink mb-4">Contact</h2>
+                  <ContactBlock contact={frontmatter.contact} />
+                </div>
+              )}
+              {hasContact && interests.length > 0 && <hr className="border-slate-200" />}
+              {interests.length > 0 && (
+                <div>
+                  <h2 className="text-2xl font-semibold text-ink mb-4">Research interests</h2>
+                  <ul role="list" className="flex flex-wrap gap-2">
+                    {interests.map((interest) => (
+                      <li
+                        key={interest}
+                        className="rounded-full bg-navy px-3 py-1.5 text-sm leading-snug text-white"
+                      >
+                        {interest}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </aside>
+          )}
         </div>
       </section>
 

@@ -267,7 +267,7 @@ const CONTACTS = [
 
 function FaqItem({ question, body }: Faq) {
   return (
-    <details className="group border-b border-slate-200">
+    <details className="group">
       <summary className="-mx-2 flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-md px-2 py-3 text-[1.0625rem] font-semibold leading-snug text-ink hover:text-teal-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
         <span>{question}</span>
         <svg
@@ -307,7 +307,7 @@ export default function FaqPage() {
               <h2 className="mb-4 text-2xl font-semibold leading-tight text-ink">
                 {group.title}
               </h2>
-              <div className="border-t border-slate-200">
+              <div className="divide-y divide-slate-200">
                 {group.faqs.map((faq) => (
                   <FaqItem key={faq.question} {...faq} />
                 ))}

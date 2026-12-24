@@ -45,7 +45,7 @@ export default function BroaderImpactsPage() {
           <dl className="grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-4">
             {impactStatistics.map(({ label, figure }) => (
               <div key={label} className="flex flex-col-reverse justify-end">
-                <dt className="mt-4 text-base font-medium text-[var(--luminous-mint)]">{label}</dt>
+                <dt className="mt-4 text-base font-medium text-[var(--deep-teal)]">{label}</dt>
                 <dd className="text-5xl font-semibold tabular-nums leading-none tracking-tight text-white md:text-6xl">{figure}</dd>
               </div>
             ))}

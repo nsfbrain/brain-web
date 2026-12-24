@@ -37,7 +37,7 @@ export default function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="hover:text-[var(--luminous-mint)] transition-colors"
+                    className="hover:text-[var(--deep-teal)] transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -60,7 +60,7 @@ export default function Footer() {
               under Award No.{" "}
               <a
                 href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2137255"
-                className="rounded-md underline underline-offset-2 transition-colors hover:text-[var(--luminous-mint)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)]"
+                className="rounded-md underline underline-offset-2 transition-colors hover:text-[var(--deep-teal)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white"
               >
                 2137255
               </a>
@@ -77,7 +77,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="shell py-4 pb-24 md:pb-4 md:pr-24 flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between text-sm">
           <p className="text-white/60">© {new Date().getFullYear()} BRAIN Center. All rights reserved.</p>
-          <ul aria-label="Social media" className="flex items-center gap-4">
+          <ul aria-label="Social media" className="flex flex-wrap items-center gap-4">
             {socialLinks.map((socialLink) => (
               <li key={socialLink.label}>
                 <a
@@ -85,7 +85,7 @@ export default function Footer() {
                   aria-label={`${socialLink.label} (opens in a new tab)`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--luminous-mint)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
+                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--midnight-blue)] hover:text-teal-ink transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]"
                 >
                   {socialLink.icon}
                 </a>

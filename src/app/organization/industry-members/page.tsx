@@ -5,6 +5,8 @@ import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Industry members",
+  description:
+    "Clinical, industry, and government partners that fund and guide BRAIN Center research, listed by membership tier.",
   alternates: { canonical: "/organization/industry-members" },
 };
 
@@ -17,7 +19,7 @@ const orderedTiers: MembershipTier[] = [
 
 export default function MembersPage() {
   return (
-    <div className="bg-slate-50">
+    <div className="bg-white">
       <PageHeader
         eyebrow="Organization"
         title="Industry members"

@@ -1,5 +1,3 @@
-// src/components/organization/members/MembershipSection.tsx
-
 import type { FC } from "react";
 import MemberLogoCard from "../../../components/cards/MemberLogoCard";
 import type { MemberOrg, MembershipTier } from "../../../../data/members";
@@ -17,9 +15,9 @@ const MembershipSection: FC<MembershipSectionProps> = ({ tier, members }) => {
   const meta = tierMetadata[tier];
 
   return (
-    <section className="space-y-4">
-      <header>
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+    <section>
+      <header className="mb-8 lg:mb-10">
+        <h2 className="text-2xl font-semibold tracking-tight text-ink">
           {meta.label}
         </h2>
         {meta.description && (
