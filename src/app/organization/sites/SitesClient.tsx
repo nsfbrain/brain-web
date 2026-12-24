@@ -433,6 +433,7 @@ function SitesMap() {
                 <a
                   href={activeSiteData.link}
                   target="_blank" rel="noopener noreferrer"
+                  aria-describedby="site-popover-hint"
                   ref={(el) => {
                     if (el && focusPopoverOnOpen.current) {
                       focusPopoverOnOpen.current = false;
@@ -444,6 +445,10 @@ function SitesMap() {
                   Visit website
                   <span className="sr-only"> for {activeSiteData.name} (opens in new tab)</span>
                 </a>
+                {/* Read as the link's description when focus moves in. Tab leaves the map and closes the popover. */}
+                <span id="site-popover-hint" className="sr-only">
+                  Press Escape to close and return to the map.
+                </span>
               </div>
             </motion.div>
           )}

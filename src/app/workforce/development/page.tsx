@@ -75,7 +75,7 @@ export default function WorkforcePage() {
                   href="/join"
                   className="inline-flex items-center rounded-full border border-[var(--teal-ink)] px-4 py-2 text-sm font-semibold text-[var(--teal-ink)] hover:bg-[var(--teal-ink)] hover:text-white transition-colors"
                 >
-                  CLICK HERE
+                  Contact the Center
                 </Link>
               </div>
             </div>
