@@ -31,7 +31,7 @@ export type FacultyFrontmatter = {
   positions?: string[];
   researchInterests?: string[];
   links?: { label: string; href: string }[];
-  contact?: { email?: string; office?: string; phone?: string };
+  contact?: { email?: string; office?: string };
 };
 
 export type FacultyProfile = {
@@ -39,6 +39,37 @@ export type FacultyProfile = {
   frontmatter: FacultyFrontmatter;
   contentHtml: string;
 };
+
+const isStringList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x === "string");
+
+/** Fail the build on a frontmatter value of the wrong type, instead of rendering it wrongly. */
+function validateFrontmatter(slug: string, data: Record<string, unknown>): FacultyFrontmatter {
+  const bad = (field: string, want: string) => {
+    throw new Error(`Faculty profile "${slug}": frontmatter "${field}" must be ${want}.`);
+  };
+  for (const key of ["title", "department"] as const) {
+    if (data[key] !== undefined && typeof data[key] !== "string") bad(key, "a string");
+  }
+  for (const key of ["honors", "leadership", "positions", "researchInterests"] as const) {
+    if (data[key] !== undefined && !isStringList(data[key])) bad(key, "a list of strings");
+  }
+  const links = data.links;
+  if (links !== undefined) {
+    const ok =
+      Array.isArray(links) &&
+      links.every((l) => l && typeof l.label === "string" && typeof l.href === "string");
+    if (!ok) bad("links", "a list of { label, href } strings");
+  }
+  const contact = data.contact as Record<string, unknown> | undefined;
+  if (contact !== undefined) {
+    const ok =
+      typeof contact === "object" &&
+      contact !== null &&
+      Object.values(contact).every((v) => typeof v === "string");
+    if (!ok) bad("contact", "an object of strings (email, office)");
+  }
+  return data as FacultyFrontmatter;
+}
 
 export function getAllFacultyProfileSlugs(): string[] {
   if (!fs.existsSync(CONTENT_DIR)) return [];
@@ -73,7 +104,7 @@ export function getProfileBySlug(slug: string): FacultyProfile | null {
 
   return {
     person,
-    frontmatter: data as FacultyFrontmatter,
+    frontmatter: validateFrontmatter(slug, data),
     contentHtml,
   };
 }
