@@ -14,15 +14,36 @@ import Image from "next/image";
 import { sites, Site } from "@/data/sites";
 import { isSvg } from "@/lib/image";
 
-const geoUrl = "https://unpkg.com/world-atlas@2.0.2/countries-110m.json";
-const usGeoUrl = "https://unpkg.com/us-atlas@3.0.0/states-10m.json";
+// Same-origin copies of world-atlas 2.0.2 and us-atlas 3.0.0.
+const geoUrl = "/geo/countries-110m.json";
+const usGeoUrl = "/geo/states-10m.json";
 
 type PopoverPosition = "above" | "below";
 
 const POPOVER_ID = "site-popover";
+const MAP_DATA_TIMEOUT_MS = 8000;
+const MAP_DRAW_TIMEOUT_MS = 3000;
+
+/** Renders nothing. Tells the map that the layer it sits in has been drawn. */
+function LayerReady({ onReady }: { onReady: () => void }) {
+  useEffect(onReady, [onReady]);
+  return null;
+}
 
 function SitesMap() {
   const [mounted, setMounted] = useState(false);
+  // The map data is fetched here, and the map draws only once both files are in, so the land,
+  // the lines and the markers appear together. Left to the map library, each layer loaded on
+  // its own and the markers and lines showed up over an empty frame. "error" draws the markers
+  // alone, which still works because the list below is the same content.
+  const [topology, setTopology] = useState<{ world: any; us: any } | "error" | null>(null);
+  // The map library draws each layer a moment after it receives the data. The lines and markers
+  // wait until both layers are on screen.
+  const [worldDrawn, setWorldDrawn] = useState(false);
+  const [usDrawn, setUsDrawn] = useState(false);
+  const markWorldDrawn = useCallback(() => setWorldDrawn(true), []);
+  const markUsDrawn = useCallback(() => setUsDrawn(true), []);
+  const overlayReady = topology === "error" || (worldDrawn && usDrawn);
   // activeId is the site whose popover is showing. pinnedId is set by a click, tap or
   // Enter/Space, and keeps the popover open until the user dismisses it. Plain mouse
   // hover shows the popover without pinning it.
@@ -37,6 +58,40 @@ function SitesMap() {
   // Phones get a tighter projection. The wide one puts Arizona State off the left edge
   // below about 460px, so that marker could not be seen or tapped.
   const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    // A stalled request must not leave the map blank: give up after a few seconds and show the markers alone.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), MAP_DATA_TIMEOUT_MS);
+    const load = (url: string) =>
+      fetch(url, { signal: controller.signal }).then((r) => {
+        if (!r.ok) throw new Error(`${url}: ${r.status}`);
+        return r.json();
+      });
+    Promise.all([load(geoUrl), load(usGeoUrl)])
+      .then(([world, us]) => !cancelled && setTopology({ world, us }))
+      .catch((err) => {
+        console.error("Map Load Error:", err);
+        if (!cancelled) setTopology("error");
+      })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      cancelled = true;
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, []);
+
+  // If the land never reports as drawn (for example a layer with no shapes), show the markers anyway.
+  useEffect(() => {
+    if (!topology || topology === "error") return;
+    const timeout = setTimeout(() => {
+      setWorldDrawn(true);
+      setUsDrawn(true);
+    }, MAP_DRAW_TIMEOUT_MS);
+    return () => clearTimeout(timeout);
+  }, [topology]);
 
   useEffect(() => {
     setMounted(true);
@@ -190,7 +245,7 @@ function SitesMap() {
       </div>
 
       <div ref={containerRef} className="relative w-full max-w-7xl mx-auto" style={compact ? { aspectRatio: "800/575" } : { aspectRatio: "2/1", minHeight: "280px", maxHeight: "700px" }}>
-        {!mounted ? null : <ComposableMap
+        {!mounted || !topology ? null : <ComposableMap
           projection="geoMercator"
           width={800}
           height={compact ? 575 : 600}
@@ -204,12 +259,11 @@ function SitesMap() {
           aria-label="Map of BRAIN Center sites"
         >
           {/* LAYER 1: World Countries */}
-          <Geographies
-            geography={geoUrl}
-            onGeographyError={(err) => console.error("Map Load Error:", err)}
-          >
-            {({ geographies }) =>
-              geographies.map((geo, index) => (
+          {topology !== "error" && <Geographies geography={topology.world}>
+            {({ geographies }) => (
+              <>
+              <LayerReady onReady={markWorldDrawn} />
+              {geographies.map((geo, index) => (
                 <Geography
                   key={(geo as any).rsmKey ?? `world-geo-${index}`}
                   geography={geo}
@@ -224,14 +278,17 @@ function SitesMap() {
                     pressed: { outline: "none" },
                   }}
                 />
-              ))
-            }
-          </Geographies>
+              ))}
+              </>
+            )}
+          </Geographies>}
 
           {/* LAYER 2: US States Overlay */}
-          <Geographies geography={usGeoUrl}>
-            {({ geographies }) =>
-              geographies.map((geo, index) => (
+          {topology !== "error" && <Geographies geography={topology.us}>
+            {({ geographies }) => (
+              <>
+              <LayerReady onReady={markUsDrawn} />
+              {geographies.map((geo, index) => (
                 <Geography
                   key={(geo as any).rsmKey ?? `us-geo-${index}`}
                   geography={geo}
@@ -246,12 +303,13 @@ function SitesMap() {
                     pressed: { outline: "none", pointerEvents: "none" },
                   }}
                 />
-              ))
-            }
-          </Geographies>
+              ))}
+              </>
+            )}
+          </Geographies>}
 
           {/* CONNECTION LINES */}
-          {leadSite &&
+          {overlayReady && leadSite &&
             validSites.map((site) => {
               if (site.id === leadSite.id) return null;
               const isHoveredPath = activeId === site.id || activeId === leadSite.id;
@@ -271,7 +329,7 @@ function SitesMap() {
             })}
 
           {/* MARKERS */}
-          {validSites.map((site) => {
+          {overlayReady && validSites.map((site) => {
             const isActive = activeId === site.id;
             const isLead = site.id === "uh";
             const baseColor = isLead ? "var(--deep-teal)" : "#E2E8F0";
