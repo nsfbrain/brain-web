@@ -96,7 +96,7 @@
   .section { @apply w-full py-12; }
 
   /* Hero scrim over the background video. Opacity comes from --scrim-opacity,
-     set by BrainVideo.tsx. Uses --midnight-blue so the scrim tracks the brand
+     set by HeroSlideshow.tsx. Uses --midnight-blue so the scrim tracks the brand
      navy; this replaced a hardcoded #071724, a ~7/255 per-channel shift. */
   .hero-scrim {
     /* rgb of --midnight-blue (#02111B), written literally on purpose. Deriving

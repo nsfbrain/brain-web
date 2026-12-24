@@ -233,7 +233,7 @@ function SitesMap() {
   }, [activeId, closePopover]);
 
   return (
-    <section className="bg-[var(--midnight-blue)] py-16 md:py-24 relative overflow-x-clip">
+    <section id="map" className="bg-[var(--midnight-blue)] py-16 md:py-24 relative overflow-x-clip">
 
       <div className="shell relative z-10 mb-8 sm:mb-12">
         <div className="text-center">

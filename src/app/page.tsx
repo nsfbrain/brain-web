@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Hero from "./components/Hero";
-import MissionSummary from "./components/MissionSummary"
-import Partners from "./components/Partners"
-import JoinUs from "./components/JoinUs";
+import StatsStrip from "./components/StatsStrip";
+import MissionSummary from "./components/MissionSummary";
+import ResearchThrusts from "./components/ResearchThrusts";
+import Partners from "./components/Partners";
+import JoinBand from "./components/JoinBand";
 import NewsWidget from "./components/news/NewsWidget";
 import React from "react";
 
@@ -64,10 +66,12 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
+      <StatsStrip />
       <MissionSummary />
+      <ResearchThrusts />
       <NewsWidget />
-      <JoinUs />
-      <Partners />
+      <Partners showMapLink />
+      <JoinBand />
     </div>
   );
 }

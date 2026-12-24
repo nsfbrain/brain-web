@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Card from "./cards/primitives/Card";
 import {
   SITE_CATEGORY_LABELS,
@@ -16,7 +17,7 @@ const GROUP_ENTRIES = Object.entries(SITE_CATEGORY_LABELS) as [
   string,
 ][];
 
-export default function Partners() {
+export default function Partners({ showMapLink = false }: { showMapLink?: boolean }) {
   return (
     <section className="bg-white py-12 md:py-16">
       <div className="shell text-center">
@@ -43,6 +44,15 @@ export default function Partners() {
             </div>
           ))}
         </div>
+
+        {showMapLink && (
+          <Link
+            href="/organization/sites#map"
+            className="mt-12 inline-flex h-12 items-center rounded-full border-2 border-[var(--midnight-blue)] px-7 text-base font-semibold text-[var(--midnight-blue)] transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal-ink)]"
+          >
+            Open the interactive map <span aria-hidden="true" className="ml-2">&rarr;</span>
+          </Link>
+        )}
       </div>
     </section>
   );
