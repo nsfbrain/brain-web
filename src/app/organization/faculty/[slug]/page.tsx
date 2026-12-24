@@ -142,7 +142,7 @@ export default async function FacultyProfilePage({ params }: Props) {
                   fill
                   sizes="(min-width: 1024px) 256px, 88px"
                   className="object-cover object-top"
-                  priority
+                  preload
                 />
               ) : (
                 <PersonInitials name={person.name} />

@@ -315,7 +315,7 @@ export const people: Person[] = [
     src: "/people/students/vicente-quiles-zamora.jpg",
     group: ["Student"],
     affiliation: ["UMH"],
-    href: "https://bmi.edu.umh.es/portfolio-item/vicente-quiles/",
+    href: "https://bmi.umh.es/portfolio-item/vicente-quiles/",
   },
   {
     name: "Diego E. Arias",

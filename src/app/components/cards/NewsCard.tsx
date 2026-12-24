@@ -2,7 +2,7 @@
 import Image from "next/image";
 import type { ElementType } from "react";
 import Card from "./primitives/Card";
-import { ExternalLinkIcon, ExternalLinkNote } from "../ExternalLinkIcon";
+import { ExternalLinkIcon } from "../ExternalLinkIcon";
 
 export type NewsCardProps = {
   title: string;
@@ -72,10 +72,7 @@ export function NewsCard({
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--teal-ink)] leading-snug">
               Read more
               {isExternal ? (
-                <>
-                  <ExternalLinkIcon />
-                  <ExternalLinkNote />
-                </>
+                <ExternalLinkIcon />
               ) : (
                 <span className="transition group-hover:translate-x-0.5">→</span>
               )}

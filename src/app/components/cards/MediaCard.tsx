@@ -2,7 +2,7 @@
 import Image from "next/image";
 import type { ElementType } from "react";
 import Card from "./primitives/Card";
-import { ExternalLinkIcon, ExternalLinkNote } from "../ExternalLinkIcon";
+import { ExternalLinkIcon } from "../ExternalLinkIcon";
 
 export type MediaCardProps = {
   title: string;
@@ -64,7 +64,6 @@ export function MediaCard({
               {external && (
                 <>
                   <ExternalLinkIcon className="h-3.5 w-3.5" />
-                  <ExternalLinkNote />
                 </>
               )}
             </span>
