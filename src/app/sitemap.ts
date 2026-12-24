@@ -80,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/workforce/reu-students`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${base}/workforce/training`, changeFrequency: "yearly", priority: 0.6 },
 
-    // Faculty profile pages (populated once feat/faculty-slug-pages is merged)
+    // Faculty profile pages
     ...facultyProfileUrls,
     ...newsArticleUrls,
   ];

@@ -53,7 +53,7 @@ function CardRoot({
         .join(" ")}
     >
       {children}
-      {href && external && <span className="sr-only">(opens in new tab)</span>}
+      {href && external && <span className="sr-only"> (opens in a new tab)</span>}
     </Cmp>
   );
 }

@@ -21,6 +21,8 @@ const usGeoUrl = "/geo/states-10m.json";
 type PopoverPosition = "above" | "below";
 
 const POPOVER_ID = "site-popover";
+const MAP_DATA_TIMEOUT_MS = 8000;
+const MAP_DRAW_TIMEOUT_MS = 3000;
 
 /** Renders nothing. Tells the map that the layer it sits in has been drawn. */
 function LayerReady({ onReady }: { onReady: () => void }) {
@@ -59,8 +61,11 @@ function SitesMap() {
 
   useEffect(() => {
     let cancelled = false;
+    // A stalled request must not leave the map blank: give up after a few seconds and show the markers alone.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), MAP_DATA_TIMEOUT_MS);
     const load = (url: string) =>
-      fetch(url).then((r) => {
+      fetch(url, { signal: controller.signal }).then((r) => {
         if (!r.ok) throw new Error(`${url}: ${r.status}`);
         return r.json();
       });
@@ -69,11 +74,24 @@ function SitesMap() {
       .catch((err) => {
         console.error("Map Load Error:", err);
         if (!cancelled) setTopology("error");
-      });
+      })
+      .finally(() => clearTimeout(timeout));
     return () => {
       cancelled = true;
+      clearTimeout(timeout);
+      controller.abort();
     };
   }, []);
+
+  // If the land never reports as drawn (for example a layer with no shapes), show the markers anyway.
+  useEffect(() => {
+    if (!topology || topology === "error") return;
+    const timeout = setTimeout(() => {
+      setWorldDrawn(true);
+      setUsDrawn(true);
+    }, MAP_DRAW_TIMEOUT_MS);
+    return () => clearTimeout(timeout);
+  }, [topology]);
 
   useEffect(() => {
     setMounted(true);

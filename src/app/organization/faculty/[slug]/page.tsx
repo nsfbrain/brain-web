@@ -205,7 +205,7 @@ export default async function FacultyProfilePage({ params }: Props) {
                     >
                       {link.label}
                       <ExternalArrow />
-                      <span className="sr-only">(opens in new tab)</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ))}
                 </div>
