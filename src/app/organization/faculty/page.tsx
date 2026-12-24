@@ -7,7 +7,7 @@ import { getAllFacultyProfileSlugs } from "@/lib/faculty-profile";
 export const metadata: Metadata = {
   title: "Faculty",
   description:
-    "Meet the BRAIN Center faculty driving neurotechnology research and innovation.",
+    "Browse BRAIN Center faculty by name or partner institution and read their research profiles.",
   alternates: { canonical: "/organization/faculty" },
 };
 
@@ -20,7 +20,7 @@ export default function FacultyPage() {
 
   return (
     <div className="bg-white">
-      <PageHeader eyebrow="Organization" title="Faculty" description="Researchers and investigators driving neurotechnology innovation across BRAIN Center sites." />
+      <PageHeader eyebrow="Organization" title="Faculty" description="Researchers and investigators working on neurotechnology across BRAIN Center sites." />
       <section className="shell py-12 md:py-16">
         <PeopleGrid people={facultyPeople} variant="faculty" profileSlugs={profileSlugs} />
       </section>

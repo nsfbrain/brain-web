@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import PersonCard from './cards/PersonCard';
+import PeopleCardGrid from './PeopleCardGrid';
 import InstitutionFilter, { INSTITUTION_ORDER } from './InstitutionFilter';
-import { type Person, type Institution, INSTITUTION_NAMES } from '@/data/people';
-import { personListKey, personProfileHref } from '@/lib/slug';
+import { type Person, type Institution } from '@/data/people';
+import { foldText } from '@/lib/slug';
 
 type Props = {
   people: Person[];
@@ -21,7 +21,7 @@ export default function PeopleGrid({ people, variant = 'student', profileSlugs, 
 
   const filtered = people.filter((p) => {
     const matchesInstitution = activeFilter === 'all' || p.affiliation.includes(activeFilter);
-    const matchesQuery = query === '' || p.name.toLowerCase().includes(query.toLowerCase());
+    const matchesQuery = query === '' || foldText(p.name).includes(foldText(query));
     return matchesInstitution && matchesQuery;
   });
 
@@ -50,7 +50,7 @@ export default function PeopleGrid({ people, variant = 'student', profileSlugs, 
               <button
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="flex size-11 -my-3 -mr-3 shrink-0 items-center justify-center rounded-full text-ink-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-teal-ink"
+                className="flex size-11 -my-3 -mr-3 shrink-0 items-center justify-center rounded-full text-ink-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
               >
                 <svg className="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -76,32 +76,21 @@ export default function PeopleGrid({ people, variant = 'student', profileSlugs, 
       </div>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center">
-          <svg aria-hidden="true" className="w-12 h-12 text-ink-subtle mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-          </svg>
+        <div className="flex flex-col items-center justify-center py-12 text-center">
           <p className="text-ink-subtle text-sm">No results found.</p>
           <button
             onClick={() => { setActiveFilter('all'); setQuery(''); }}
-            className="mt-3 inline-flex min-h-11 items-center rounded-md px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
+            className="mt-3 inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
           >
             Clear filters
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-5 gap-y-8">
-          {filtered.map((person) => (
-            <PersonCard
-              key={personListKey(person)}
-              name={person.name}
-              role={person.tags[0]}
-              university={person.affiliation[0] ? INSTITUTION_NAMES[person.affiliation[0]] : undefined}
-              src={person.src}
-              href={variant === 'faculty' ? personProfileHref(person, profileSlugs) : person.href}
-              ratio={variant === 'faculty' ? '3/4' : '4/5'}
-            />
-          ))}
-        </div>
+        <PeopleCardGrid
+          people={filtered}
+          ratio={variant === 'faculty' ? '3/4' : '4/5'}
+          profileSlugs={variant === 'faculty' ? profileSlugs : undefined}
+        />
       )}
     </div>
   );

@@ -27,11 +27,11 @@ function FilterChip({
       aria-pressed={active}
       title={title}
       className={`${CHIP_CLASSES} ${
-        active ? 'bg-navy text-white' : 'bg-slate-100 text-ink-subtle hover:bg-slate-200'
+        active ? 'bg-navy text-white' : 'bg-slate-100 text-ink hover:bg-slate-200'
       }`}
     >
       {children}
-      <span aria-hidden="true" className={`text-xs font-normal ${active ? 'text-white/90' : 'text-ink-subtle'}`}>
+      <span aria-hidden="true" className={`text-xs font-medium ${active ? 'text-white/90' : 'text-ink-subtle'}`}>
         {count}
       </span>
       <span className="sr-only">({count} results)</span>

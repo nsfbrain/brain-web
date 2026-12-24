@@ -15,7 +15,7 @@ const staffMembers = people
 
 export default function StaffPage() {
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white">
       <PageHeader
         eyebrow="Organization"
         title="Staff"
