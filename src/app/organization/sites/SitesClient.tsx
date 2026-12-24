@@ -72,8 +72,10 @@ function SitesMap() {
     Promise.all([load(geoUrl), load(usGeoUrl)])
       .then(([world, us]) => !cancelled && setTopology({ world, us }))
       .catch((err) => {
+        // Leaving the page aborts the requests on purpose. Only a real failure or the timeout is an error.
+        if (cancelled) return;
         console.error("Map Load Error:", err);
-        if (!cancelled) setTopology("error");
+        setTopology("error");
       })
       .finally(() => clearTimeout(timeout));
     return () => {
