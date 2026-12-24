@@ -1,6 +1,4 @@
 
-// src/components/organization/members/MemberLogoCard.tsx
-
 import Image from "next/image";
 import type { FC } from "react";
 import Card from "./primitives/Card";
@@ -19,7 +17,7 @@ const MemberLogoCard: FC<MemberLogoCardProps> = ({
     <Card
       href={website}
       external={!!website}
-      className="flex items-center justify-center p-4 sm:p-5"
+      className="flex items-center justify-center p-2 sm:p-5"
     >
       <div className="relative flex w-full items-center justify-center">
         <Image

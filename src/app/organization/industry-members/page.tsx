@@ -5,6 +5,8 @@ import PageHeader from "@/app/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Industry members",
+  description:
+    "Clinical, industry, and government partners that fund and guide BRAIN Center research, listed by membership tier.",
   alternates: { canonical: "/organization/industry-members" },
 };
 

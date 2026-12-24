@@ -16,7 +16,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/barrow-neurological-institute.png",
     website: "https://www.barrowneuro.org/",
     tier: "full",
-    alt: "Barrow Neurological Institute logo",
+    alt: "Barrow Neurological Institute",
   },
   {
     id: "hopco",
@@ -24,7 +24,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/hopco.png",
     website: "https://hopco.com/",
     tier: "full",
-    alt: "HOPCo logo",
+    alt: "HOPCo",
   },
   {
     id: "indus",
@@ -32,7 +32,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/indus.png",
     website: "https://indusinstruments.com/",
     tier: "full",
-    alt: "Indus Instruments logo",
+    alt: "Indus Instruments",
   },
   {
     id: "ferguson",
@@ -40,7 +40,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/ferguson-control-systems.png",
     website: "https://fcs-embedded.com/",
     tier: "full",
-    alt: "Ferguson Control Systems logo",
+    alt: "Ferguson Control Systems",
   },
   {
     id: "brainwave-science",
@@ -48,7 +48,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/brainwave-science.png",
     website: "https://www.brainwavescience.com/",
     tier: "full",
-    alt: "Brainwave Science logo",
+    alt: "Brainwave Science",
   },
   {
     id: "precision",
@@ -56,7 +56,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/precision.png",
     website: "https://www.precisionneuro.io/",
     tier: "full",
-    alt: "Precision Neuroscience logo",
+    alt: "Precision Neuroscience",
   },
   {
     id: "scialiva",
@@ -64,7 +64,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/scialiva.png",
     website: "https://www.scialiva.com/",
     tier: "full",
-    alt: "Scialiva logo",
+    alt: "Scialiva",
   },
   {
     id: "cook-childrens",
@@ -72,7 +72,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/cook-childrens.svg",
     website: "https://www.cookchildrens.org/",
     tier: "full",
-    alt: "Cook Children's logo",
+    alt: "Cook Children's",
   },
   {
     id: "intellect-logic-systems",
@@ -80,7 +80,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/intellect-logic-systems.png",
     website: "https://intellect-ls.com/",
     tier: "full",
-    alt: "Intellect Logic Systems logo",
+    alt: "Intellect Logic Systems",
   },
 
   {
@@ -89,7 +89,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/brain-products.png",
     website: "https://www.brainproducts.com/",
     tier: "associate",
-    alt: "Brain Products logo",
+    alt: "Brain Products",
   },
   {
     id: "md-anderson",
@@ -97,7 +97,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/md-anderson.svg",
     website: "https://www.mdanderson.org/",
     tier: "associate",
-    alt: "MD Anderson Cancer Center logo",
+    alt: "MD Anderson Cancer Center",
   },
   {
     id: "cognixion",
@@ -105,7 +105,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/cognixion.png",
     website: "https://www.cognixion.com/",
     tier: "associate",
-    alt: "Cognixion logo",
+    alt: "Cognixion",
   },
   {
     id: "seniors-rising",
@@ -113,7 +113,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/seniors-rising.png",
     website: "https://seniorsrising.us/",
     tier: "associate",
-    alt: "Seniors Rising logo",
+    alt: "Seniors Rising",
   },
   {
     id: "positive-impact",
@@ -121,7 +121,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/positive-impact-alliance.png",
     website: "https://rechargeroom.io/",
     tier: "associate",
-    alt: "Positive Impact Alliance logo",
+    alt: "Positive Impact Alliance",
   },
   {
     id: "voxel-systems",
@@ -129,7 +129,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/voxel-systems.png",
     website: "https://www.voxelsystems.com/",
     tier: "associate",
-    alt: "Voxel Systems logo",
+    alt: "Voxel Systems",
   },
   {
     id: "black-horse-health",
@@ -137,7 +137,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/black-horse-health.webp",
     website: "https://blackhorsehealth.com/locations/houston/",
     tier: "associate",
-    alt: "Black Horse Health logo",
+    alt: "Black Horse Health",
   },
   {
     id: "myna-voice-labs",
@@ -145,7 +145,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/myna-voice-labs.png",
     website: "https://mynapd.com/",
     tier: "associate",
-    alt: "Myna Voice Labs logo",
+    alt: "Myna Voice Labs",
   },
   {
     id: "ferguson-in-kind",
@@ -153,7 +153,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/ferguson-control-systems.png",
     website: "https://fcs-embedded.com/",
     tier: "in-kind",
-    alt: "Ferguson Control Systems logo",
+    alt: "Ferguson Control Systems",
   },
   {
     id: "cognixion",
@@ -161,7 +161,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/cognixion.png",
     website: "https://www.cognixion.com/",
     tier: "in-kind",
-    alt: "Cognixion logo",
+    alt: "Cognixion",
   },
   {
     id: "matrix-one",
@@ -169,7 +169,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/matrix-one.svg",
     website: "https://matrixone.health/",
     tier: "in-kind",
-    alt: "Matrix One logo",
+    alt: "Matrix One",
   },
   {
     id: "myactome",
@@ -177,7 +177,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/myactome.png",
     website: "https://myactome.com/",
     tier: "in-kind",
-    alt: "MyActome logo",
+    alt: "MyActome",
   },
   {
     id: "saraca",
@@ -185,7 +185,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/saraca.png",
     website: "https://www.saracasolutions.com/about-us",
     tier: "in-kind",
-    alt: "Saraca logo",
+    alt: "Saraca",
   },
 
   {
@@ -194,7 +194,7 @@ export const members: MemberOrg[] = [
     logoSrc: "/logos/members/fda.png",
     website: "https://www.fda.gov/",
     tier: "affiliate",
-    alt: "FDA logo",
+    alt: "FDA",
   },
 ];
 
