@@ -138,7 +138,7 @@ export default async function FacultyProfilePage({ params }: Props) {
               {person.src ? (
                 <Image
                   src={person.src}
-                  alt={person.name}
+                  alt=""
                   fill
                   sizes="(min-width: 1024px) 256px, 88px"
                   className="object-cover object-top"
