@@ -939,7 +939,7 @@ export const people: Person[] = [
     affiliation: ["UH"],
   },
   {
-    name: "Leila Saadatifard. PhD (S'19)",
+    name: "Leila Saadatifard, PhD (S'19)",
     tags: ["Now @ GE Aviation, ECE (UH)"],
     group: ["Student"],
     affiliation: ["UH"],

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import PeopleCardGrid from './PeopleCardGrid';
 import InstitutionFilter, { INSTITUTION_ORDER } from './InstitutionFilter';
 import { type Person, type Institution } from '@/data/people';
@@ -18,6 +18,7 @@ type Props = {
 export default function PeopleGrid({ people, variant = 'student', profileSlugs, showControls = true }: Props) {
   const [activeFilter, setActiveFilter] = useState<'all' | Institution>('all');
   const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const filtered = people.filter((p) => {
     const matchesInstitution = activeFilter === 'all' || p.affiliation.includes(activeFilter);
@@ -39,6 +40,7 @@ export default function PeopleGrid({ people, variant = 'student', profileSlugs, 
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
             </svg>
             <input
+              ref={searchRef}
               type="search"
               placeholder="Search by name…"
               value={query}
@@ -48,7 +50,7 @@ export default function PeopleGrid({ people, variant = 'student', profileSlugs, 
             />
             {query && (
               <button
-                onClick={() => setQuery('')}
+                onClick={() => { setQuery(''); searchRef.current?.focus(); }}
                 aria-label="Clear search"
                 className="flex size-11 -my-3 -mr-3 shrink-0 items-center justify-center rounded-full text-ink-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
               >
@@ -79,7 +81,7 @@ export default function PeopleGrid({ people, variant = 'student', profileSlugs, 
         <div className="flex flex-col items-center justify-center py-12 text-center">
           <p className="text-ink-subtle text-sm">No results found.</p>
           <button
-            onClick={() => { setActiveFilter('all'); setQuery(''); }}
+            onClick={() => { setActiveFilter('all'); setQuery(''); searchRef.current?.focus(); }}
             className="mt-3 inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
           >
             Clear filters

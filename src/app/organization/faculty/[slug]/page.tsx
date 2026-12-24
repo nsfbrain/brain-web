@@ -254,16 +254,16 @@ export default async function FacultyProfilePage({ params }: Props) {
               {interests.length > 0 && (
                 <div>
                   <h2 className="text-2xl font-semibold text-ink mb-4">Research interests</h2>
-                  <div className="flex flex-wrap gap-2">
+                  <ul role="list" className="flex flex-wrap gap-2">
                     {interests.map((interest) => (
-                      <span
+                      <li
                         key={interest}
                         className="rounded-full bg-navy px-3 py-1.5 text-sm leading-snug text-white"
                       >
                         {interest}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )}
             </aside>

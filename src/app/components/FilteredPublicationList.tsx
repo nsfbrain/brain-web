@@ -65,7 +65,11 @@ export default function FilteredPublicationList({ publications }: { publications
         <div className="flex flex-wrap items-center gap-2 py-8">
           <p className="text-sm text-ink-subtle">No publications match this filter.</p>
           <button
-            onClick={() => setActiveFilter('all')}
+            onClick={() => {
+              setActiveFilter('all');
+              // This button unmounts when the list refills, so hand focus to the first chip (All).
+              chipGroupRef.current?.querySelector('button')?.focus();
+            }}
             className="inline-flex h-11 items-center rounded-full px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
           >
             Show all

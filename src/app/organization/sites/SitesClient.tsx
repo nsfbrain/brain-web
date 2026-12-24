@@ -220,7 +220,7 @@ function SitesMap() {
                   strokeWidth={0.7}
                   style={{
                     default: { outline: "none" },
-                    hover: { fill: "rgba(255,255,255,0.3)", outline: "none", transition: "all 0.3s" },
+                    hover: { fill: "rgba(255,255,255,0.3)", outline: "none", transition: reduceMotion ? "none" : "all 0.3s" },
                     pressed: { outline: "none" },
                   }}
                 />
@@ -265,7 +265,7 @@ function SitesMap() {
                   strokeWidth={isHoveredPath ? 2.5 : 1}
                   strokeOpacity={isHoveredPath ? 0.9 : 0.3}
                   strokeLinecap="round"
-                  style={{ transition: "all 0.3s ease-in-out" }}
+                  style={{ transition: reduceMotion ? "none" : "all 0.3s ease-in-out" }}
                 />
               );
             })}
@@ -374,15 +374,20 @@ function SitesMap() {
               role="dialog"
               aria-label={activeSiteData.name}
               data-site-popover
+              // Lets a click on the popover text keep focus inside it, instead of falling to <main>.
+              tabIndex={-1}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: reduceMotion ? 0 : 0.2 }}
-              className="absolute z-20"
+              className="absolute z-20 focus:outline-hidden"
               onMouseEnter={clearLeaveTimeout}
               onMouseLeave={handlePopoverMouseLeave}
               onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) closePopover();
+                // A null relatedTarget is a click on non-focusable popover text. Outside clicks
+                // are handled by the document pointerdown listener.
+                const next = e.relatedTarget as Node | null;
+                if (next && !e.currentTarget.contains(next)) closePopover();
               }}
               style={{
                 left: popoverPos.x + popoverPos.offsetX,
