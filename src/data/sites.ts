@@ -55,7 +55,7 @@ export const sites: Site[] = [
     category: "BRAIN Site",
     link: "https://www.gatech.edu",
     logos: { full: "/partners/git.png", small: "/logos/sites/gt.png" },
-    description: "Prospective partner expanding our technical expertise.",
+    description: "A BRAIN Center site, in Atlanta.",
     coordinates: [-84.3963, 33.7756]
   },
   {
@@ -104,7 +104,7 @@ export const sites: Site[] = [
   // --- International Affiliate Sites ---
   {
     id: "umh",
-    name: "Miguel Hernández University of Elche",
+    name: "Universidad Miguel Hernández de Elche",
     abbreviation: "UMH",
     category: "International Affiliate Site",
     link: "https://www.umh.es",
