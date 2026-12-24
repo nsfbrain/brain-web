@@ -108,7 +108,7 @@ export default async function NewsArticlePage({ params }: Props) {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-md bg-teal-ink px-5 py-3 font-semibold text-white hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 motion-safe:transition-colors motion-safe:duration-150"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-teal-ink px-5 py-3 font-semibold text-white hover:bg-teal-ink-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2 motion-safe:transition-colors motion-safe:duration-150"
                       >
                         {link.label}
                         <ExternalLinkIcon className="h-4 w-4" />

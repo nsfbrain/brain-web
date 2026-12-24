@@ -253,7 +253,7 @@ const panelLinkFocus =
 
 // Donate keeps a solid teal-ink fill (the owner chose it over the guide's outlined B6.4 variant).
 // Shared by the header bar and the phone menu. The ring offset keeps the white focus ring off the teal.
-const donateButton = `inline-flex h-11 items-center justify-center rounded-md bg-teal-ink px-5 text-[0.9375rem] font-semibold text-white hover:bg-teal-ink-hover motion-safe:transition-colors ${focusRing} focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]`;
+const donateButton = `inline-flex h-11 items-center justify-center rounded-full bg-teal-ink px-5 text-[0.9375rem] font-semibold text-white hover:bg-teal-ink-hover motion-safe:transition-colors ${focusRing} focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--midnight-blue)]`;
 
 // Sub-link styles: desktop dropdown panels and the mobile accordion.
 // The link fills the whole row, highlight included, so there is no dead space beside it.
@@ -499,7 +499,7 @@ export default function Header() {
           </Link>
           <button
             ref={menuButtonRef}
-            className={`inline-flex h-11 w-11 flex-none items-center justify-center rounded-md border border-white/20 text-white hover:bg-white/10 xl:hidden ${focusRing}`}
+            className={`inline-flex h-11 w-11 flex-none items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 xl:hidden ${focusRing}`}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-controls={mobileOpen ? "mobile-nav" : undefined}

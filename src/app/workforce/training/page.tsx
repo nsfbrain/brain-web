@@ -90,7 +90,7 @@ export default function TrainingPage() {
               <div className="flex gap-3">
                 <Link
                   href="/join"
-                  className="inline-flex items-center rounded-md border border-[var(--teal-ink)] px-4 py-2 text-sm font-semibold text-[var(--teal-ink)] hover:bg-[var(--teal-ink)] hover:text-white transition-colors"
+                  className="inline-flex items-center rounded-full border border-[var(--teal-ink)] px-4 py-2 text-sm font-semibold text-[var(--teal-ink)] hover:bg-[var(--teal-ink)] hover:text-white transition-colors"
                 >
                   Contact the Center
                 </Link>
@@ -99,7 +99,7 @@ export default function TrainingPage() {
                   href="/docs/training-outline.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+                  className="inline-flex items-center rounded-full border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
                 >
                   View Outline (PDF)
                 </Link> */}

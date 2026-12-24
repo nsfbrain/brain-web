@@ -66,7 +66,7 @@ export default function FilteredPublicationList({ publications }: { publications
           <p className="text-sm text-ink-subtle">No publications match this filter.</p>
           <button
             onClick={() => setActiveFilter('all')}
-            className="inline-flex h-11 items-center rounded-md px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
+            className="inline-flex h-11 items-center rounded-full px-4 text-[0.9375rem] font-semibold text-teal-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-ink focus-visible:ring-offset-2"
           >
             Show all
           </button>

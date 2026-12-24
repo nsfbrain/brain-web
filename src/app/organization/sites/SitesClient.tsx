@@ -306,7 +306,7 @@ function SitesMap() {
                   href={hoveredSiteData.link}
                   target="_blank" rel="noopener noreferrer"
                   aria-label={`Visit ${hoveredSiteData.name} website (opens in new tab)`}
-                  className="flex w-full h-11 items-center justify-center rounded-md bg-teal-ink hover:bg-teal-ink-hover text-white text-sm font-semibold motion-safe:transition-colors"
+                  className="flex w-full h-11 items-center justify-center rounded-full bg-teal-ink hover:bg-teal-ink-hover text-white text-sm font-semibold motion-safe:transition-colors"
                 >
                   Visit website
                 </a>
