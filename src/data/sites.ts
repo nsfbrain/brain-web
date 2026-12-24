@@ -35,7 +35,7 @@ export const sites: Site[] = [
     category: "BRAIN Site",
     link: "https://www.uh.edu",
     logos: { full: "/partners/uh.png", small: "/logos/sites/uh.png" },
-    description: "Lead site driving neurotechnology research and innovation.",
+    description: "Lead site of the BRAIN Center, in Houston.",
     coordinates: [-95.3584, 29.7199]
   },
   {
