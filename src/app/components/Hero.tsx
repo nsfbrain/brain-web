@@ -3,10 +3,10 @@ import HeroSlideshow from "./HeroSlideshow";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[34rem] w-full items-center overflow-hidden text-white md:min-h-[40rem]">
+    <section className="relative flex min-h-[34rem] w-full items-center overflow-hidden text-white md:min-h-[40rem] lg:min-h-0 lg:flex-1">
       <HeroSlideshow />
 
-      <div className="shell relative z-10 py-16 md:py-24">
+      <div className="shell relative z-10 py-16 md:py-24 lg:py-12">
         <div className="max-w-3xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--deep-teal)]">
             NSF IUCRC BRAIN Center
