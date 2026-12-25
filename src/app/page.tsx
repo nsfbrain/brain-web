@@ -65,8 +65,10 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero />
-      <StatsStrip />
+      <div className="lg:flex lg:min-h-[min(100svh_-_var(--header-h),54rem)] lg:flex-col">
+        <Hero />
+        <StatsStrip />
+      </div>
       <MissionSummary />
       <ResearchThrusts />
       <NewsWidget />
